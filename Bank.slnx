@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="DataAccessLayer/DataAccessLayer.csproj" />
+  <Project Path="Services/Services.csproj" />
   <Project Path="Web/Web.csproj" />
 </Solution>
