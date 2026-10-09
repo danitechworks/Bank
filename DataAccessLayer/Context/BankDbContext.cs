@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using DataAccessLayer.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
-namespace DataAccessLayer.Models;
+namespace DataAccessLayer.Context;
 
-public partial class BankDbContext : DbContext
+public partial class BankDbContext : IdentityDbContext
 {
     public BankDbContext(DbContextOptions<BankDbContext> options)
         : base(options)
@@ -25,10 +27,11 @@ public partial class BankDbContext : DbContext
 
     public virtual DbSet<Transaction> Transactions { get; set; }
 
-    public virtual DbSet<User> Users { get; set; }
+    //public virtual DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Account>(entity =>
         {
             entity.HasKey(e => e.AccountId).HasName("PK_account");
@@ -140,20 +143,20 @@ public partial class BankDbContext : DbContext
                 .HasConstraintName("FK_Transactions_Accounts");
         });
 
-        modelBuilder.Entity<User>(entity =>
-        {
-            entity.HasKey(e => e.UserId).HasName("PK_User_UserID");
+        //modelBuilder.Entity<User>(entity =>
+        //{
+        //    entity.HasKey(e => e.UserId).HasName("PK_User_UserID");
 
-            entity.ToTable("User");
+        //    entity.ToTable("User");
 
-            entity.Property(e => e.UserId).HasColumnName("UserID");
-            entity.Property(e => e.FirstName).HasMaxLength(40);
-            entity.Property(e => e.LastName).HasMaxLength(40);
-            entity.Property(e => e.LoginName).HasMaxLength(40);
-            entity.Property(e => e.PasswordHash)
-                .HasMaxLength(64)
-                .IsFixedLength();
-        });
+        //    entity.Property(e => e.UserId).HasColumnName("UserID");
+        //    entity.Property(e => e.FirstName).HasMaxLength(40);
+        //    entity.Property(e => e.LastName).HasMaxLength(40);
+        //    entity.Property(e => e.LoginName).HasMaxLength(40);
+        //    entity.Property(e => e.PasswordHash)
+        //        .HasMaxLength(64)
+        //        .IsFixedLength();
+        //});
 
         OnModelCreatingPartial(modelBuilder);
     }
