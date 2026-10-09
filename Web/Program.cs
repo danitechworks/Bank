@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using DataAccessLayer.Context;
 using DataAccessLayer.Initialization;
+using Services.Interfaces;
+using Services.Implementations;
 
 namespace Web
 {
@@ -31,6 +33,9 @@ namespace Web
             builder.Services.AddRazorPages();
 
             builder.Services.AddTransient<DataInitializer>();
+
+            builder.Services.AddScoped<IStatisticsService, StatisticsService>();
+            builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(Program).Assembly));
 
             var app = builder.Build();
 
