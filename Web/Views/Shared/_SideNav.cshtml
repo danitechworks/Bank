@@ -1,0 +1,14 @@
+﻿<nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+    <div class="sb-sidenav-menu">
+        <div class="nav">
+            <div class="sb-sidenav-menu-heading">General</div>
+            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                Dashboard
+            </a>
+            @* Later: wrap the Cashier and Admin sections in
+               @if (User.IsInRole("Cashier")) { ... } and @if (User.IsInRole("Admin")) { ... }
+               Hiding links is cosmetic only; [Authorize(Roles = "...")] does the real protection. *@
+        </div>
+    </div>
+</nav>
