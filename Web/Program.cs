@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using DataAccessLayer.Context;
+using DataAccessLayer.Initialization;
 
 namespace Web
 {
@@ -27,9 +28,18 @@ namespace Web
                 .AddEntityFrameworkStores<BankDbContext>();
 
             builder.Services.AddControllersWithViews();
-            builder.Services.AddRazorPages(); 
+            builder.Services.AddRazorPages();
+
+            builder.Services.AddTransient<DataInitializer>();
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                scope.ServiceProvider
+                    .GetRequiredService<DataInitializer>()
+                    .SeedData();
+            }
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())

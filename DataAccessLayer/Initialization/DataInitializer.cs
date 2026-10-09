@@ -38,7 +38,11 @@ namespace DataAccessLayer.Initialization
             var role = _dbContext.Roles.FirstOrDefault(r => r.Name == roleName);
             if (role == null)
             {
-                _dbContext.Roles.Add(new IdentityRole { Name = roleName, NormalizedName = roleName });
+                _dbContext.Roles.Add(new IdentityRole
+                {
+                    Name = roleName,
+                    NormalizedName = roleName.ToUpperInvariant()
+                });
                 _dbContext.SaveChanges();
             }
         }
