@@ -1,14 +1,33 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using Web.Models;
+using AutoMapper;
+using Services.Interfaces;
+using Web.ViewModels.Home;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Web.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly IStatisticsService _statistics;
+        private readonly IMapper _mapper;
+
+        public HomeController(IStatisticsService statistics, IMapper mapper)
         {
-            return View();
+            _statistics = statistics;
+            _mapper = mapper;
+        }
+        public async Task<IActionResult> Index()
+        {
+            var dtos = await _statistics.GetCountryStatsAsync();
+
+            var vm = new HomeIndexViewModel
+            {
+                Countries = _mapper.Map<List<CountryStatsViewModel>>(dtos)
+            };
+
+            return View(vm);
         }
 
         public IActionResult Privacy()
