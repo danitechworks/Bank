@@ -1,36 +1,48 @@
-﻿const canvas = document.getElementById('customersChart');
-const dataElement = document.getElementById('customer-chart-data');
+﻿const dataElement = document.getElementById('customer-chart-data');
 
-if (canvas && dataElement) {
-    const chartData = JSON.parse(dataElement.textContent);
+if (dataElement) {
+    const data = JSON.parse(dataElement.textContent);
 
-    new Chart(canvas, {
-        type: 'bar',
-        data: {
-            labels: chartData.labels,
-            datasets: [{
-                label: 'Customers',
-                backgroundColor: 'rgba(2,117,216,1)',
-                borderColor: 'rgba(2,117,216,1)',
-                data: chartData.values
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                xAxes: [{
-                    gridLines: { display: false }
-                }],
-                yAxes: [{
-                    ticks: {
-                        beginAtZero: true,
-                        maxTicksLimit: 5
-                    },
-                    gridLines: { display: true }
+    function createBarChart(canvasId, label, values, color) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+
+        new Chart(canvas, {
+            type: 'bar',
+            data: {
+                labels: data.labels,
+                datasets: [{
+                    label: label,
+                    data: values,
+                    backgroundColor: color,
+                    borderColor: color
                 }]
             },
-            legend: { display: false }
-        }
-    });
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    xAxes: [{
+                        gridLines: { display: false }
+                    }],
+                    yAxes: [{
+                        ticks: {
+                            beginAtZero: true,
+                            maxTicksLimit: 5
+                        }
+                    }]
+                },
+                legend: { display: false }
+            }
+        });
+    }
+
+    createBarChart(
+        'customersChart', 'Customers', data.customers, '#0275d8');
+
+    createBarChart(
+        'accountsChart', 'Accounts', data.accounts, '#198754');
+
+    createBarChart(
+        'balancesChart', 'Total balance', data.balances, '#ffc107');
 }

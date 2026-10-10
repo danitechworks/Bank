@@ -15,13 +15,37 @@
         </div>
     </div>
 </div>
+<div class="card mb-4 customer-chart-card">
+    <div class="card-header">
+        <i class="fas fa-chart-bar me-1"></i>
+        Number of Accounts per Country
+    </div>
+    <div class="card-body">
+        <div class="customer-chart-container">
+            <canvas id="accountsChart"></canvas>
+        </div>
+    </div>
+</div>
+<div class="card mb-4 customer-chart-card">
+    <div class="card-header">
+        <i class="fas fa-chart-bar me-1"></i>
+        Sum of Accounts per Country
+    </div>
+    <div class="card-body">
+        <div class="customer-chart-container">
+            <canvas id="balancesChart"></canvas>
+        </div>
+    </div>
+</div>
 
 
 @section Scripts {
     <script id="customer-chart-data" type="application/json">
         @Json.Serialize(new {
             labels = Model.Countries.Select(c => c.Country),
-            values = Model.Countries.Select(c => c.CustomerCount)
+            customers = Model.Countries.Select(c => c.CustomerCount),
+            accounts = Model.Countries.Select(c => c.AccountCount),
+            balances = Model.Countries.Select(c => c.TotalBalance)
         })
     </script>
 

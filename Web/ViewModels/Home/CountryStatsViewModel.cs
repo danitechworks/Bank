@@ -10,5 +10,11 @@ namespace Web.ViewModels.Home
 
         [Display(Name = "Customer Count")]
         public int CustomerCount { get; set; }
+
+        [Display(Name = "Account Count")]
+        public int AccountCount { get; set; }
+
+        [Display(Name = "Total Balance")]
+        public decimal TotalBalance { get; set; }
     }
 }
