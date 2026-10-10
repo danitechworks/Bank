@@ -37,6 +37,8 @@ namespace Web
             builder.Services.AddScoped<IStatisticsService, StatisticsService>();
             builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(Program).Assembly));
 
+            builder.Services.AddResponseCaching();
+
             var app = builder.Build();
 
             using (var scope = app.Services.CreateScope())
@@ -63,6 +65,8 @@ namespace Web
 
             app.UseAuthentication();
             app.UseAuthorization();
+
+            app.UseResponseCaching();
 
             app.MapStaticAssets();
             app.MapControllerRoute(

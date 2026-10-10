@@ -52,5 +52,27 @@ namespace Services.Implementations
                 })
                 .ToList();
         }
+
+
+        public async Task<List<TopCustomerDTO>>GetTopCustomersByCountryAsync(string country)
+        {
+            return await _dbContext.Customers
+                .AsNoTracking()
+                .Where(c => c.Country == country)
+                .Select(c => new TopCustomerDTO
+                {
+                    CustomerId = c.CustomerId,
+                    Name = c.Givenname + " " + c.Surname,
+                    TotalBalance = c.Dispositions
+                        .Where(d => d.Type == "OWNER")
+                        .Select(d => d.Account)
+                        .Distinct()
+                        .Sum(a => (decimal?)a.Balance) ?? 0m
+                })
+                .OrderByDescending(c => c.TotalBalance)
+                .ThenBy(c => c.CustomerId)
+                .Take(10)
+                .ToListAsync();
+        }
     }
 }
