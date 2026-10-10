@@ -19,16 +19,38 @@ namespace Services.Implementations
 
         public async Task<List<CountryStatsDTO>> GetCountryStatsAsync()
         {
-            var countryStats = await _dbContext.Customers
-                .GroupBy(c => c.Country)
-                .Select(g => new CountryStatsDTO
+            var customers = await _dbContext.Customers
+        .AsNoTracking()
+        .GroupBy(c => c.Country)
+        .Select(g => new { Country = g.Key, Count = g.Count() })
+        .ToListAsync();
+
+            var accounts = await _dbContext .Dispositions
+                .AsNoTracking()
+                .Where(d => d.Type == "OWNER")
+                .GroupBy(d => d.Customer.Country)
+                .Select(g => new
                 {
                     Country = g.Key,
-                    CustomerCount = g.Count()
+                    Count = g.Count(),
+                    Balance = g.Sum(d => d.Account.Balance)
                 })
                 .ToListAsync();
 
-            return countryStats;
+            return customers
+                .OrderBy(c => c.Country)
+                .Select(c =>
+                {
+                    var a = accounts.FirstOrDefault(x => x.Country == c.Country);
+                    return new CountryStatsDTO
+                    {
+                        Country = c.Country,
+                        CustomerCount = c.Count,
+                        AccountCount = a?.Count ?? 0,
+                        TotalBalance = a?.Balance ?? 0m
+                    };
+                })
+                .ToList();
         }
     }
 }
