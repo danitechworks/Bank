@@ -1,0 +1,11 @@
+
+/*Customer-Chart*/
+
+.customer-chart-card {
+    max-width: 700px;
+}
+
+.customer-chart-container {
+    position: relative;
+    height: 250px;
+}

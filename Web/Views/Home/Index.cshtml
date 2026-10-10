@@ -4,41 +4,28 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="card mb-4">
+<div class="card mb-4 customer-chart-card">
     <div class="card-header">
-        <i class="fas fa-table me-1"></i>
+        <i class="fas fa-chart-bar me-1"></i>
         Customers per country
     </div>
     <div class="card-body">
-        @if (!Model.Countries.Any())
-        {
-            <p class="mb-0 text-muted">No customers found.</p>
-        }
-        else
-        {
-            <table class="table table-striped">
-                <thead>
-                    <tr>
-                        <th>Country</th>
-                        <th class="text-end">Customers</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var c in Model.Countries)
-                    {
-                        <tr>
-                            <td>@c.Country</td>
-                            <td class="text-end">@c.CustomerCount.ToString("N0")</td>
-                        </tr>
-                    }
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <th>Total</th>
-                        <th class="text-end">@Model.TotalCustomers.ToString("N0")</th>
-                    </tr>
-                </tfoot>
-            </table>
-        }
+        <div class="customer-chart-container">
+            <canvas id="customersChart"></canvas>
+        </div>
     </div>
 </div>
+
+
+@section Scripts {
+    <script id="customer-chart-data" type="application/json">
+        @Json.Serialize(new {
+            labels = Model.Countries.Select(c => c.Country),
+            values = Model.Countries.Select(c => c.CustomerCount)
+        })
+    </script>
+
+    <script src="~/lib/chart.js/Chart.min.js"></script>
+    <script src="~/js/customer-chart.js"
+            asp-append-version="true"></script>
+}
