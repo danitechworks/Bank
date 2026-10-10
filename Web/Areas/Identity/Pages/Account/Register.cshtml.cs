@@ -20,6 +20,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Web.Areas.Identity.Pages.Account;
 
+[Authorize(Roles = "Admin")]
 public class RegisterModel : PageModel
 {
     private readonly SignInManager<IdentityUser> _signInManager;
@@ -100,7 +101,7 @@ public class RegisterModel : PageModel
 
 
     public async Task OnGetAsync(string? returnUrl = null)
-    {
+    {        
         ReturnUrl = returnUrl;
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
     }
