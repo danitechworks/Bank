@@ -1,0 +1,55 @@
+﻿@model Web.ViewModels.Customers.TopCustomersByCountryViewModel
+
+@{
+    ViewData["Title"] = $"Top 10 Customers — {Model.Country}";
+}
+
+<div class="card mb-4">
+    <div class="card-header">
+        <i class="fas fa-trophy me-1"></i>
+        Customers with the highest total balance
+    </div>
+
+    <div class="card-body">
+        @if (Model.Customers.Count == 0)
+        {
+            <p class="text-muted mb-0">No customers found for this country.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">Customer number</th>
+                            <th scope="col">Name</th>
+                            <th scope="col" class="text-end">Total balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var i = 0; i < Model.Customers.Count; i++)
+                        {
+                            var customer = Model.Customers[i];
+
+                            <tr>
+                                <td>@(i + 1)</td>
+                                <td>@customer.CustomerId</td>
+                                <td>@customer.Name</td>
+                                <td class="text-end">
+                                    @customer.TotalBalance.ToString("N2")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+<a asp-controller="Home" asp-action="Index"
+   class="btn btn-outline-primary">
+    <i class="fas fa-arrow-left me-1"></i>
+    Back to statistics
+</a>

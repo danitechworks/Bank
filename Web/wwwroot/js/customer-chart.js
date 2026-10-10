@@ -19,6 +19,16 @@ if (dataElement) {
                 }]
             },
             options: {
+                onClick: function (event) {
+                const bars = this.getElementAtEvent(event);
+                if (!bars.length) return;
+
+                const country = this.data.labels[bars[0]._index];
+
+                window.location.href =
+                    '/Customers/TopByCountry?country=' +
+                    encodeURIComponent(country);
+},
                 responsive: true,
                 maintainAspectRatio: false,
                 scales: {

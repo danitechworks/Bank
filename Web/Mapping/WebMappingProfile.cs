@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DataAccessLayer.DTOs;
 using Web.ViewModels.Home;
+using Web.ViewModels.Customers;
 
 namespace Web.Mapping
 {
@@ -9,6 +10,7 @@ namespace Web.Mapping
         public WebMappingProfile()
         {
             CreateMap<CountryStatsDTO, CountryStatsViewModel>();
+            CreateMap<TopCustomerDTO, TopCustomerViewModel>();
         }
     }
 }
