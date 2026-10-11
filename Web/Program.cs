@@ -4,6 +4,8 @@ using DataAccessLayer.Context;
 using DataAccessLayer.Initialization;
 using Services.Interfaces;
 using Services.Implementations;
+using DataAccessLayer.Interfaces;
+using DataAccessLayer.Repositories;
 
 namespace Web
 {
@@ -34,8 +36,10 @@ namespace Web
 
             builder.Services.AddTransient<DataInitializer>();
 
-            builder.Services.AddScoped<IStatisticsService, StatisticsService>();
             builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(Program).Assembly));
+
+            builder.Services.AddScoped<IStatisticsRepository, StatisticsRepository>();
+            builder.Services.AddScoped<IStatisticsService, StatisticsService>();
 
             builder.Services.AddResponseCaching();
 
