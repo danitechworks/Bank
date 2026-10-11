@@ -6,30 +6,33 @@
                 <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                 Dashboard
             </a>
-            @* Later: wrap the Cashier and Admin sections in
-               @if (User.IsInRole("Cashier")) { ... } and @if (User.IsInRole("Admin")) { ... }
-               Hiding links is cosmetic only; [Authorize(Roles = "...")] does the real protection. *@
-               @if (User.IsInRole("Admin"))
-               {
-                    <div class="sb-sidenav-menu-heading">Admin</div>
-                    <a class="nav-link" asp-controller="Admin" asp-action="Index">
-                        <div class="sb-nav-link-icon"><i class="fas fa-user-shield"></i></div>
-                        Admin Panel
-                    </a>
-                    <a class="nav-link"
-                       asp-area="Identity"
-                       asp-page="/Account/Register">
-                        Register New User
-                    </a>
-               }
-               else if (User.IsInRole("Cashier"))
-               {
-                    <div class="sb-sidenav-menu-heading">Cashier</div>
-                    <a class="nav-link" asp-controller="Cashier" asp-action="Index">
-                        <div class="sb-nav-link-icon"><i class="fas fa-cash-register"></i></div>
-                        Cashier Panel
-                    </a>
-               }
+            @if (User.IsInRole("Admin") || User.IsInRole("Cashier"))
+            {
+                <div class="sb-sidenav-menu-heading">Customer administration</div>
+
+                <a class="nav-link"
+                   asp-controller="Customers"
+                   asp-action="CustomerDetails">
+                    <div class="sb-nav-link-icon">
+                        <i class="fas fa-address-card"></i>
+                    </div>
+                    Customer Details
+                </a>
+            }
+
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="sb-sidenav-menu-heading">Admin</div>
+
+                <a class="nav-link"
+                   asp-area="Identity"
+                   asp-page="/Account/Register">
+                    <div class="sb-nav-link-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    Register New User
+                </a>
+            }
         </div>
     </div>
 </nav>
