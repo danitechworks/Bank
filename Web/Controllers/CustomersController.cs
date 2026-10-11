@@ -9,13 +9,16 @@ namespace Web.Controllers;
 public class CustomersController : Controller
 {
     private readonly IStatisticsService _statistics;
+    private readonly ICustomerService _customerService;
     private readonly IMapper _mapper;
 
     public CustomersController(
         IStatisticsService statistics,
+        ICustomerService customerService,
         IMapper mapper)
     {
         _statistics = statistics;
+        _customerService = customerService;
         _mapper = mapper;
     }
 
@@ -39,6 +42,22 @@ public class CustomersController : Controller
             Country = country,
             Customers = _mapper.Map<List<TopCustomerViewModel>>(dtos)
         };
+
+        return View(model);
+    }
+
+    [Authorize(Roles = "Admin, Cashier")]
+    public async Task<IActionResult> CustomerDetails(int id)
+    {
+        if (id <= 0)
+            return BadRequest("A valid customer number is required.");
+
+        var customer = await _customerService.GetCustomerByIdAsync(id);
+
+        if (customer is null)
+            return NotFound();
+
+        var model = _mapper.Map<CustomerByIdViewModel>(customer);
 
         return View(model);
     }
