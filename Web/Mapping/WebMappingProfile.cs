@@ -11,6 +11,8 @@ namespace Web.Mapping
         {
             CreateMap<CountryStatsDTO, CountryStatsViewModel>();
             CreateMap<TopCustomerDTO, TopCustomerViewModel>();
+            CreateMap<CustomerDetailsDTO, CustomerByIdViewModel>(); 
+            CreateMap<CustomerAccountDTO, CustomerAccountViewModel>();
         }
     }
 }

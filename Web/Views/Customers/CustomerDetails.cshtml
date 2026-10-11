@@ -1,0 +1,69 @@
+﻿@model Web.ViewModels.Customers.CustomerByIdViewModel
+@{
+    ViewData["Title"] = $"Customer Details — {Model.GivenName} {Model.Surname}";
+}
+
+<div class="card mb-4">
+    <div class="card-header">
+        <i class="fas fa-user me-1"></i>
+        Customer details
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Customer number</dt>
+            <dd class="col-sm-9">@Model.CustomerId</dd>
+            <dt class="col-sm-3">Gender</dt>
+            <dd class="col-sm-9">@Model.Gender</dd>
+            <dt class="col-sm-3">Date of birth</dt>
+            <dd class="col-sm-9">@(Model.Birthday?.ToString("d") ?? "Not provided")</dd>
+            <dt class="col-sm-3">Name</dt>
+            <dd class="col-sm-9">@Model.GivenName @Model.Surname</dd>
+            <dt class="col-sm-3">Address</dt>
+            <dd class="col-sm-9">@Model.StreetAddress @Model.City @Model.Zipcode @Model.Country @Model.CountryCode</dd>
+            <dt class="col-sm-3">National ID</dt>
+            <dd class="col-sm-9">@Model.NationalId</dd>
+            <dt class="col-sm-3">Phone number</dt>
+            <dd class="col-sm-9">@Model.TelephoneCountryCode @Model.TelephoneNumber</dd>            
+            <dt class="col-sm-3">Email address</dt>
+            <dd class="col-sm-9">@(Model.EmailAddress ?? "Not provided")</dd>
+        </dl>
+    </div>
+     <div class="card-body">
+        @if (Model.Accounts.Count == 0)
+        {
+            <p class="text-muted mb-0">No accounts found.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Account number</th>
+                            <th scope="col" class="text-end">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var account in Model.Accounts)
+                        {
+                            <tr>
+                                <td>@account.AccountId</td>
+                                <td class="text-end">
+                                    @account.Balance.ToString("N2")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>Total balance</th>
+                            <td class="text-end fw-bold">
+                                @Model.TotalBalance.ToString("N2")
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        }
+    </div>
+</div>  

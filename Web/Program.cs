@@ -41,6 +41,9 @@ namespace Web
             builder.Services.AddScoped<IStatisticsRepository, StatisticsRepository>();
             builder.Services.AddScoped<IStatisticsService, StatisticsService>();
 
+            builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+            builder.Services.AddScoped<ICustomerService, CustomerService>();
+
             builder.Services.AddResponseCaching();
 
             var app = builder.Build();
