@@ -61,4 +61,10 @@ public class CustomersController : Controller
 
         return View(model);
     }
+
+    [Authorize(Roles = "Admin,Cashier")]
+    public IActionResult SearchCustomerById()
+    {
+        return View();
+    }
 }
