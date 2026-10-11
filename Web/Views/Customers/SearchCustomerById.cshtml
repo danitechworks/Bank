@@ -18,14 +18,14 @@
                     Customer number
                 </label>
 
-                <input type="number"
-                       id="customerId"
-                       name="id"
-                       class="form-control"
-                       min="1"
-                       step="1"
-                       placeholder="Enter customer number"
-                       required />
+                <input type="text"
+                   id="customerId"
+                   name="id"
+                   class="form-control"
+                   inputmode="numeric"
+                   pattern="[0-9]+"
+                   placeholder="Enter customer number"
+                   required />
             </div>
 
             <button type="submit" class="btn btn-primary">
