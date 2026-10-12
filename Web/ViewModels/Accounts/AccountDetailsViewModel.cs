@@ -6,6 +6,6 @@
         public decimal Balance { get; set; }
 
         public bool HasMore { get; set; }
-        public List<AccountDetailsViewModel> Transactions { get; set; } = new();
+        public List<AccountTransactionViewModel> Transactions { get; set; } = new();
     }
 }

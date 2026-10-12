@@ -29,5 +29,29 @@ namespace Web.Controllers
             var model = _mapper.Map<AccountDetailsViewModel>(accountDetails);
             return View(model);
         }
+
+        [Authorize(Roles = "Admin, Cashier")]
+        public async Task<IActionResult> Transactions(int id, int page = 2)
+        {
+            if (id <= 0 || page < 1)
+            {
+                return BadRequest();
+            }
+
+            var account = await _accountService.GetAccountByIdAsync(id, page);
+
+            if (account is null)
+            {
+                return NotFound();
+            }
+
+            var model = _mapper.Map<AccountDetailsViewModel>(account);
+
+            return Json(new
+            {
+                transactions = model.Transactions,
+                hasMore = model.HasMore
+            });
+        }
     }
 }

@@ -47,7 +47,13 @@
                         @foreach (var account in Model.Accounts)
                         {
                             <tr>
-                                <td>@account.AccountId</td>
+                                <td>
+                                    <a asp-controller="Accounts"
+                                       asp-action="AccountDetails"
+                                       asp-route-id="@account.AccountId">
+                                        @account.AccountId
+                                    </a>
+                                </td>
                                 <td class="text-end">
                                     @account.Balance.ToString("N2")
                                 </td>
