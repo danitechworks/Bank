@@ -2,6 +2,7 @@
 using DataAccessLayer.DTOs;
 using Web.ViewModels.Home;
 using Web.ViewModels.Customers;
+using Web.ViewModels.Accounts;
 
 namespace Web.Mapping
 {
@@ -14,6 +15,7 @@ namespace Web.Mapping
             CreateMap<CustomerDetailsDTO, CustomerByIdViewModel>(); 
             CreateMap<CustomerAccountDTO, CustomerAccountViewModel>();
             CreateMap<CustomerSearchResultDTO, CustomerSearchResultViewModel>();
+            CreateMap<AccountDetailsDTO, AccountDetailsViewModel>();
         }
     }
 }

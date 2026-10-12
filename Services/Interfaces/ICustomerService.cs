@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using DataAccessLayer.DTOs;
-using DataAccessLayer.Interfaces;
-using DataAccessLayer.Repositories;
+﻿using DataAccessLayer.DTOs;
 
 namespace Services.Interfaces
 {
