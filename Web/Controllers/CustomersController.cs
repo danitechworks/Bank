@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
-using System.Diagnostics.Metrics;
 using Web.ViewModels.Customers;
 
 namespace Web.Controllers;

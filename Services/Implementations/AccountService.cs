@@ -1,0 +1,20 @@
+﻿using DataAccessLayer.DTOs;
+using Services.Interfaces;
+using DataAccessLayer.Interfaces;
+
+namespace Services.Implementations
+{
+    public class AccountService : IAccountService
+    {
+        private readonly IAccountRepository _accountRepository;
+        public AccountService(IAccountRepository accountRepository)
+        {
+            _accountRepository = accountRepository;
+        }
+
+        public Task<AccountDetailsDTO?> GetAccountByIdAsync(int id, int page = 1)
+        {
+            return _accountRepository.GetAccountByIdAsync(id, page);
+        }
+    }
+}
