@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataAccessLayer.DTOs;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,5 +7,6 @@ namespace DataAccessLayer.Interfaces
 {
     public interface IAccountRepository
     {
+        Task<AccountDetailsDTO?> GetAccountByIdAsync(int id, int page = 1);
     }
 }

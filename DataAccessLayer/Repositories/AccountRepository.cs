@@ -2,10 +2,58 @@
 using System.Collections.Generic;
 using System.Text;
 using DataAccessLayer.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using DataAccessLayer.DTOs;
+using DataAccessLayer.Context;
 
 namespace DataAccessLayer.Repositories
 {
     public class AccountRepository : IAccountRepository
     {
+        private readonly BankDbContext _context;
+        public AccountRepository(BankDbContext context)
+        {
+            _context = context;
+        }   
+
+        public async Task<AccountDetailsDTO?> GetAccountByIdAsync(int id, int page = 1)
+        {
+            page = Math.Max(1, page);
+
+            var account = await _context.Accounts
+                .AsNoTracking()
+                .Where(a => a.AccountId == id)
+                .Select(a => new AccountDetailsDTO
+                {
+                    AccountId = a.AccountId,
+                    Balance = a.Balance,
+                })
+                .SingleOrDefaultAsync();
+                if (account is null)
+                    return null;
+                account.Transactions = await _context.Transactions
+                    .AsNoTracking()
+                    .Where(t => t.AccountId == id)
+                    .OrderByDescending(t => t.Date)
+                    .ThenByDescending(t => t.TransactionId)
+                    .Skip((page - 1) * 20)
+                    .Take(21)
+                    .Select(t => new AccountTransactionDTO
+                    {
+                        TransactionId = t.TransactionId,
+                        Date = t.Date,
+                        Type = t.Type,
+                        Operation = t.Operation,
+                        Amount = t.Amount,
+                        Balance = t.Balance,
+                        
+                    })                  
+                    
+                    .ToListAsync();
+                    account.HasMore = account.Transactions.Count > 20;
+                    account.Transactions = account.Transactions.Take(20).ToList();
+
+            return account;
+        }
     }
 }
