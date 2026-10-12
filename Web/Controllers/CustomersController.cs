@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
+using System.Diagnostics.Metrics;
 using Web.ViewModels.Customers;
 
 namespace Web.Controllers;
@@ -66,5 +67,34 @@ public class CustomersController : Controller
     public IActionResult SearchCustomerById()
     {
         return View();
+    }
+
+    [Authorize(Roles = "Admin,Cashier")]
+    public async Task<IActionResult> CustomerSearch(
+    string? name = null,
+    string? city = null,
+    int page = 1)
+    {
+        page = Math.Max(1, page);
+
+        var model = new CustomerSearchViewModel
+        {
+            Name = name,
+            City = city,
+            Page = page
+        };
+
+        if (!string.IsNullOrWhiteSpace(name) ||
+            !string.IsNullOrWhiteSpace(city))
+        {
+            var customers = await _customerService.SearchCustomersAsync(name, city, page);
+
+            model.HasNextPage = customers.Count > 50;
+
+            model.Customers = _mapper.Map<List<CustomerSearchResultViewModel>>(
+                customers.Take(50).ToList());
+        }
+
+        return View(model);
     }
 }

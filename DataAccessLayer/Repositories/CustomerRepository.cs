@@ -59,5 +59,48 @@ namespace DataAccessLayer.Repositories
 
             return customer;
         }
+
+        public async Task<List<CustomerSearchResultDTO>> SearchCustomersAsync(string? name = null, string? city = null, int page = 1)
+        {
+            const int pageSize = 50;
+            page = Math.Max(1, page);
+
+            var query = _context.Customers.AsNoTracking();
+
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                name = name.Trim();
+                query = query.Where(c =>
+                    c.Givenname.Contains(name) ||
+                    c.Surname.Contains(name) ||
+                    (c.Givenname + " " + c.Surname).Contains(name));
+            }
+
+            if (!string.IsNullOrWhiteSpace(city))
+            {
+                city = city.Trim();
+
+                query = query.Where(c => c.City.Contains(city));
+            }
+                        
+
+            return await query
+               .OrderBy(c => c.CustomerId)
+               .Skip((page - 1) * pageSize)
+               .Take(pageSize + 1)
+               .Select(c => new CustomerSearchResultDTO
+               {
+                   CustomerId = c.CustomerId,
+                   GivenName = c.Givenname,
+                   Surname = c.Surname,
+                   StreetAddress = c.Streetaddress,
+                   City = c.City,
+                   Zipcode = c.Zipcode,
+                   Country = c.Country,
+                   CountryCode = c.CountryCode,
+                   NationalId = c.NationalId
+               })
+               .ToListAsync();
+        }
     }
 }

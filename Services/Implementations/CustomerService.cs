@@ -21,5 +21,13 @@ namespace Services.Implementations
         {
             return _customerRepository.GetCustomerByIdAsync(id);
         }
+
+        public Task<List<CustomerSearchResultDTO>> SearchCustomersAsync(
+            string? name = null,
+            string? city = null,
+            int page = 1)
+        {
+            return _customerRepository.SearchCustomersAsync(name, city, page);
+        }
     }
 }
