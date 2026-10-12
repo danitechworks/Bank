@@ -18,6 +18,14 @@
                     </div>
                     Customer Details
                 </a>
+                <a class="nav-link"
+                   asp-controller="Customers"
+                   asp-action="CustomerSearch">
+                    <div class="sb-nav-link-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    Search Customers
+                </a>
             }
 
             @if (User.IsInRole("Admin"))
