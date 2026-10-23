@@ -26,6 +26,26 @@
                     </div>
                     Search Customers
                 </a>
+
+                <div class="sb-sidenav-menu-heading">Transactions</div>
+
+                <a class="nav-link"
+                   asp-controller="Accounts"
+                   asp-action="Deposit">
+                    Deposits
+                </a>
+
+                <a class="nav-link"
+                   asp-controller="Accounts"
+                   asp-action="Withdraw">
+                    Withdrawals
+                </a>
+
+                <a class="nav-link"
+                   asp-controller="Accounts"
+                   asp-action="Transfer">
+                    Transfers
+                </a>
             }
 
             @if (User.IsInRole("Admin"))

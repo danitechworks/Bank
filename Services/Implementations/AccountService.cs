@@ -16,5 +16,12 @@ namespace Services.Implementations
         {
             return _accountRepository.GetAccountByIdAsync(id, page);
         }
+
+        public Task<bool> DepositAsync(DepositDTO deposit)
+        {
+            return _accountRepository.DepositAsync(deposit);
+        }
+
+       
     }
 }

@@ -5,6 +5,7 @@ using DataAccessLayer.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Context;
+using DataAccessLayer.Models;
 
 namespace DataAccessLayer.Repositories
 {
@@ -54,6 +55,32 @@ namespace DataAccessLayer.Repositories
                     account.Transactions = account.Transactions.Take(20).ToList();
 
             return account;
+        }
+
+        public async Task<bool> DepositAsync(DepositDTO deposit)
+        {
+            if (deposit.Amount <= 0)
+                throw new ArgumentException("Deposit amount must be greater than zero.", nameof(deposit.Amount));
+
+            var account = await _context.Accounts
+                .SingleOrDefaultAsync(a => a.AccountId == deposit.AccountId);
+
+            if (account == null)
+                return false;
+
+            account.Balance += deposit.Amount;
+            var transaction = new Transaction
+            {
+                AccountId = deposit.AccountId,
+                Date = DateOnly.FromDateTime(DateTime.Today),
+                Type = "Deposit",
+                Operation = "Credit",
+                Amount = deposit.Amount,
+                Balance = account.Balance
+            };
+            _context.Transactions.Add(transaction);
+            await _context.SaveChangesAsync();
+            return true;
         }
     }
 }

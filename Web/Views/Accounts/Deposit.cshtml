@@ -1,0 +1,43 @@
+﻿@model Web.ViewModels.Accounts.DepositViewModel
+
+@{
+    ViewData["Title"] = "Deposit";
+}
+
+<h1>Deposit</h1>
+<p>Account number: @Model.AccountId</p>
+
+<form asp-controller="Accounts" asp-action="Deposit" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input asp-for="AccountId" type="hidden" />
+    <span asp-validation-for="AccountId" class="text-danger"></span>
+
+    <a asp-controller="Customers"
+       asp-action="CustomerSearch">
+        Find an account through customer search
+    </a>
+
+    <div class="mb-3">
+        <label asp-for="Amount" class="form-label"></label>
+        <input asp-for="Amount"
+               class="form-control"
+               type="number"
+               min="0.01"
+               step="0.01" />
+        <span asp-validation-for="Amount" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Deposit</button>
+
+    <a asp-controller="Accounts"
+       asp-action="AccountDetails"
+       asp-route-id="@Model.AccountId"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -22,6 +22,7 @@
                 <td>@transaction.Operation</td>
                 <td>@transaction.Amount.ToString("N2")</td>
                 <td>@transaction.Balance.ToString("N2")</td>
+
             </tr>
         }
     </tbody>
@@ -44,4 +45,25 @@
 @section Scripts {
     <script src="~/js/account-transactions.js"
             asp-append-version="true"></script>
+}
+@section PageActions {
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+            Transactions
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+                <a class="dropdown-item"
+                   asp-controller="Accounts"
+                   asp-action="Deposit"
+                   asp-route-id="@Model.AccountId">
+                    Deposit
+                </a>
+            </li>
+        </ul>
+    </div>
 }
