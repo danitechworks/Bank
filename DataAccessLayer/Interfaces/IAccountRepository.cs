@@ -8,5 +8,9 @@ namespace DataAccessLayer.Interfaces
     public interface IAccountRepository
     {
         Task<AccountDetailsDTO?> GetAccountByIdAsync(int id, int page = 1);
+
+        Task<AccountTransactionDTO?> DepositAsync(DepositDTO deposit);
+
+        Task<DepositAccountDTO?> GetDepositAccountAsync(int accountId);
     }
 }

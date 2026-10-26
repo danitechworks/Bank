@@ -5,6 +5,7 @@ using DataAccessLayer.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Context;
+using DataAccessLayer.Models;
 
 namespace DataAccessLayer.Repositories
 {
@@ -29,31 +30,94 @@ namespace DataAccessLayer.Repositories
                     Balance = a.Balance,
                 })
                 .SingleOrDefaultAsync();
-                if (account is null)
-                    return null;
-                account.Transactions = await _context.Transactions
-                    .AsNoTracking()
-                    .Where(t => t.AccountId == id)
-                    .OrderByDescending(t => t.Date)
-                    .ThenByDescending(t => t.TransactionId)
-                    .Skip((page - 1) * 20)
-                    .Take(21)
-                    .Select(t => new AccountTransactionDTO
-                    {
-                        TransactionId = t.TransactionId,
-                        Date = t.Date,
-                        Type = t.Type,
-                        Operation = t.Operation,
-                        Amount = t.Amount,
-                        Balance = t.Balance,
+            if (account is null)
+                return null;
+            account.Transactions = await _context.Transactions
+                .AsNoTracking()
+                .Where(t => t.AccountId == id)
+                .OrderByDescending(t => t.Date)
+                .ThenByDescending(t => t.TransactionId)
+                .Skip((page - 1) * 20)
+                .Take(21)
+                .Select(t => new AccountTransactionDTO
+                {
+                    TransactionId = t.TransactionId,
+                    Date = t.Date,
+                    Type = t.Type,
+                    Operation = t.Operation,
+                    Amount = t.Amount,
+                    Balance = t.Balance,
                         
-                    })                  
+                })                  
                     
-                    .ToListAsync();
-                    account.HasMore = account.Transactions.Count > 20;
-                    account.Transactions = account.Transactions.Take(20).ToList();
+                .ToListAsync();
+                account.HasMore = account.Transactions.Count > 20;
+                account.Transactions = account.Transactions.Take(20).ToList();
 
             return account;
+        }
+
+        public async Task<AccountTransactionDTO?> DepositAsync(DepositDTO deposit)
+        {
+            if (deposit.Amount <= 0)
+                throw new ArgumentException("Deposit amount must be greater than zero.", nameof(deposit.Amount));
+
+            var account = await _context.Accounts
+                .SingleOrDefaultAsync(a => a.AccountId == deposit.AccountId);
+
+            if (account == null)
+                return null;
+
+            account.Balance += deposit.Amount;
+            var transaction = new Transaction
+            {
+                AccountId = deposit.AccountId,
+                Date = DateOnly.FromDateTime(DateTime.Today),
+                Type = "Credit",
+                Operation = deposit.Operation,
+                Amount = deposit.Amount,
+                Balance = account.Balance
+            };
+            _context.Transactions.Add(transaction);
+            await _context.SaveChangesAsync();
+
+            return new AccountTransactionDTO
+            {
+                TransactionId = transaction.TransactionId,
+                Date = transaction.Date,
+                Type = transaction.Type,
+                Operation = transaction.Operation,
+                Amount = transaction.Amount,
+                Balance = transaction.Balance
+            };
+        }
+
+        public async Task<DepositAccountDTO?> GetDepositAccountAsync(int accountId)
+        {
+            var account = await _context.Accounts
+                .AsNoTracking()
+                .Where(a => a.AccountId == accountId)
+                .Select(a => new { a.AccountId, a.Balance })
+                .SingleOrDefaultAsync();
+
+            if (account is null)
+            {
+                return null;
+            }
+
+            var customerNames = await _context.Dispositions
+                .AsNoTracking()
+                .Where(d => d.AccountId == accountId)
+                .Select(d => d.Customer.Givenname + " " + d.Customer.Surname)
+                .Distinct()
+                .ToListAsync();
+
+            return new DepositAccountDTO
+            {
+                AccountId = account.AccountId,
+                Balance = account.Balance,
+                CustomerNames = customerNames
+            };
         }
     }
 }
