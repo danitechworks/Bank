@@ -19,5 +19,7 @@ namespace Web.ViewModels.Accounts
         public string Operation { get; set; } = string.Empty;
 
         public List<string> CustomerNames { get; set; } = new();
+
+        public decimal Balance { get; set; }
     }
 }

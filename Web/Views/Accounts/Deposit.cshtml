@@ -33,13 +33,19 @@
 @if (Model.CustomerNames.Count > 0)
 {
     <div class="alert alert-info">
-        Account @Model.AccountId — Customer(s):
+        <strong>Customer(s):</strong>
         @string.Join(", ", Model.CustomerNames)
+
+        <span class="ms-3">
+            <strong>Balance:</strong> @Model.Balance.ToString("N2")
+        </span>
     </div>
 }
 
 <form asp-controller="Accounts" asp-action="Deposit" method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input asp-for="AccountId" type="hidden" />
 
     <a asp-controller="Customers"
        asp-action="CustomerSearch">

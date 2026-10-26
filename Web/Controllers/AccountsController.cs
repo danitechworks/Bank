@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 using Web.ViewModels.Accounts;
 using DataAccessLayer.DTOs;
+using System.Text.Json;
 
 namespace Web.Controllers
 {
@@ -76,6 +77,7 @@ namespace Web.Controllers
                 else
                 {
                     model.CustomerNames = account.CustomerNames;
+                    model.Balance = account.Balance;
                 }
             }
 
@@ -104,6 +106,7 @@ namespace Web.Controllers
                 else
                 {
                     model.CustomerNames = account.CustomerNames;
+                    model.Balance = account.Balance;
                 }
             }
 
@@ -121,15 +124,52 @@ namespace Web.Controllers
             }
 
             var depositDto = _mapper.Map<DepositDTO>(model);
-            var success = await _accountService.DepositAsync(depositDto);
+            var transaction = await _accountService.DepositAsync(depositDto);
 
-            if (!success)
+            if (transaction is null)
             {
-                ModelState.AddModelError(string.Empty, "Failed to process the deposit. Please try again.");
+                ModelState.AddModelError(
+                    nameof(model.AccountId),
+                    "The account no longer exists.");
+
                 return View(model);
             }
 
-            return RedirectToAction(nameof(AccountDetails), new { id = model.AccountId });
+            var confirmation = new DepositConfirmationViewModel
+            {
+                AccountId = model.AccountId,
+                CustomerNames = model.CustomerNames,
+                TransactionId = transaction.TransactionId,
+                Date = transaction.Date,
+                Type = transaction.Type,
+                Operation = transaction.Operation,
+                Amount = transaction.Amount,
+                Balance = transaction.Balance
+            };
+
+            TempData["DepositConfirmation"] = JsonSerializer.Serialize(confirmation);
+
+            return RedirectToAction(nameof(DepositConfirmation));
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "Admin,Cashier")]
+        public IActionResult DepositConfirmation()
+        {
+            if (TempData["DepositConfirmation"] is not string json)
+            {
+                return RedirectToAction(nameof(Deposit));
+            }
+
+            var model =
+                JsonSerializer.Deserialize<DepositConfirmationViewModel>(json);
+
+            if (model is null)
+            {
+                return RedirectToAction(nameof(Deposit));
+            }
+
+            return View(model);
         }
     }
 }

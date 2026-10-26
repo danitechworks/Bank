@@ -57,7 +57,7 @@ namespace DataAccessLayer.Repositories
             return account;
         }
 
-        public async Task<bool> DepositAsync(DepositDTO deposit)
+        public async Task<AccountTransactionDTO?> DepositAsync(DepositDTO deposit)
         {
             if (deposit.Amount <= 0)
                 throw new ArgumentException("Deposit amount must be greater than zero.", nameof(deposit.Amount));
@@ -66,7 +66,7 @@ namespace DataAccessLayer.Repositories
                 .SingleOrDefaultAsync(a => a.AccountId == deposit.AccountId);
 
             if (account == null)
-                return false;
+                return null;
 
             account.Balance += deposit.Amount;
             var transaction = new Transaction
@@ -80,15 +80,27 @@ namespace DataAccessLayer.Repositories
             };
             _context.Transactions.Add(transaction);
             await _context.SaveChangesAsync();
-            return true;
+
+            return new AccountTransactionDTO
+            {
+                TransactionId = transaction.TransactionId,
+                Date = transaction.Date,
+                Type = transaction.Type,
+                Operation = transaction.Operation,
+                Amount = transaction.Amount,
+                Balance = transaction.Balance
+            };
         }
 
         public async Task<DepositAccountDTO?> GetDepositAccountAsync(int accountId)
         {
-            var exists = await _context.Accounts
-                .AnyAsync(a => a.AccountId == accountId);
+            var account = await _context.Accounts
+                .AsNoTracking()
+                .Where(a => a.AccountId == accountId)
+                .Select(a => new { a.AccountId, a.Balance })
+                .SingleOrDefaultAsync();
 
-            if (!exists)
+            if (account is null)
             {
                 return null;
             }
@@ -102,7 +114,8 @@ namespace DataAccessLayer.Repositories
 
             return new DepositAccountDTO
             {
-                AccountId = accountId,
+                AccountId = account.AccountId,
+                Balance = account.Balance,
                 CustomerNames = customerNames
             };
         }
