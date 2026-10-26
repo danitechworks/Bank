@@ -55,23 +55,66 @@ namespace Web.Controllers
             });
         }
 
+        [HttpGet]
         [Authorize(Roles = "Admin,Cashier")]
-        public IActionResult Deposit(int? id)
+        public async Task<IActionResult> Deposit(int? id)
         {
             var model = new DepositViewModel();
 
             if (id.HasValue)
             {
                 model.AccountId = id.Value;
+
+                var account = await _accountService.GetDepositAccountAsync(id.Value);
+
+                if (account is null)
+                {
+                    ModelState.AddModelError(
+                        nameof(model.AccountId),
+                        "No account exists with that account number.");
+                }
+                else
+                {
+                    model.CustomerNames = account.CustomerNames;
+                }
             }
 
             return View(model);
         }
 
+        [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Cashier")]
         public async Task<IActionResult> Deposit(DepositViewModel model)
         {
+            model.CustomerNames = new();
+
+            if (model.AccountId > 0 &&
+                ModelState.GetFieldValidationState(nameof(model.AccountId)) !=
+                    Microsoft.AspNetCore.Mvc.ModelBinding.ModelValidationState.Invalid)
+            {
+                var account = await _accountService.GetDepositAccountAsync(model.AccountId);
+
+                if (account is null)
+                {
+                    ModelState.AddModelError(
+                        nameof(model.AccountId),
+                        "No account exists with that account number.");
+                }
+                else
+                {
+                    model.CustomerNames = account.CustomerNames;
+                }
+            }
+
+            if (model.Operation != "Credit in Cash" &&
+                model.Operation != "Collection from Another Bank")
+            {
+                ModelState.AddModelError(
+                    nameof(model.Operation),
+                    "Select a valid deposit operation.");
+            }
+
             if (!ModelState.IsValid)
             {
                 return View(model);

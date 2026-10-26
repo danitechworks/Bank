@@ -17,6 +17,7 @@ namespace Web.Mapping
             CreateMap<CustomerSearchResultDTO, CustomerSearchResultViewModel>();
             CreateMap<AccountDetailsDTO, AccountDetailsViewModel>();
             CreateMap<AccountTransactionDTO, AccountTransactionViewModel>();
+            CreateMap<DepositViewModel, DepositDTO>();
         }
     }
 }

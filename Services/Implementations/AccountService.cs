@@ -22,6 +22,11 @@ namespace Services.Implementations
             return _accountRepository.DepositAsync(deposit);
         }
 
-       
+        public Task<DepositAccountDTO?> GetDepositAccountAsync(int accountId)
+        {
+            return _accountRepository.GetDepositAccountAsync(accountId);
+        }
+
+
     }
 }

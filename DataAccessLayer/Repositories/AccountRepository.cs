@@ -30,29 +30,29 @@ namespace DataAccessLayer.Repositories
                     Balance = a.Balance,
                 })
                 .SingleOrDefaultAsync();
-                if (account is null)
-                    return null;
-                account.Transactions = await _context.Transactions
-                    .AsNoTracking()
-                    .Where(t => t.AccountId == id)
-                    .OrderByDescending(t => t.Date)
-                    .ThenByDescending(t => t.TransactionId)
-                    .Skip((page - 1) * 20)
-                    .Take(21)
-                    .Select(t => new AccountTransactionDTO
-                    {
-                        TransactionId = t.TransactionId,
-                        Date = t.Date,
-                        Type = t.Type,
-                        Operation = t.Operation,
-                        Amount = t.Amount,
-                        Balance = t.Balance,
+            if (account is null)
+                return null;
+            account.Transactions = await _context.Transactions
+                .AsNoTracking()
+                .Where(t => t.AccountId == id)
+                .OrderByDescending(t => t.Date)
+                .ThenByDescending(t => t.TransactionId)
+                .Skip((page - 1) * 20)
+                .Take(21)
+                .Select(t => new AccountTransactionDTO
+                {
+                    TransactionId = t.TransactionId,
+                    Date = t.Date,
+                    Type = t.Type,
+                    Operation = t.Operation,
+                    Amount = t.Amount,
+                    Balance = t.Balance,
                         
-                    })                  
+                })                  
                     
-                    .ToListAsync();
-                    account.HasMore = account.Transactions.Count > 20;
-                    account.Transactions = account.Transactions.Take(20).ToList();
+                .ToListAsync();
+                account.HasMore = account.Transactions.Count > 20;
+                account.Transactions = account.Transactions.Take(20).ToList();
 
             return account;
         }
@@ -73,14 +73,38 @@ namespace DataAccessLayer.Repositories
             {
                 AccountId = deposit.AccountId,
                 Date = DateOnly.FromDateTime(DateTime.Today),
-                Type = "Deposit",
-                Operation = "Credit",
+                Type = "Credit",
+                Operation = deposit.Operation,
                 Amount = deposit.Amount,
                 Balance = account.Balance
             };
             _context.Transactions.Add(transaction);
             await _context.SaveChangesAsync();
             return true;
+        }
+
+        public async Task<DepositAccountDTO?> GetDepositAccountAsync(int accountId)
+        {
+            var exists = await _context.Accounts
+                .AnyAsync(a => a.AccountId == accountId);
+
+            if (!exists)
+            {
+                return null;
+            }
+
+            var customerNames = await _context.Dispositions
+                .AsNoTracking()
+                .Where(d => d.AccountId == accountId)
+                .Select(d => d.Customer.Givenname + " " + d.Customer.Surname)
+                .Distinct()
+                .ToListAsync();
+
+            return new DepositAccountDTO
+            {
+                AccountId = accountId,
+                CustomerNames = customerNames
+            };
         }
     }
 }

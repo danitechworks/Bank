@@ -9,8 +9,15 @@ namespace Web.ViewModels.Accounts
 
         [Required(ErrorMessage = "Enter a deposit amount.")]
         [Range(typeof(decimal), "0.01", "9999999999999999.99",
-            ErrorMessage = "The deposit amount must be at least 0.01.")]
+            ParseLimitsInInvariantCulture = true,
+            ErrorMessage = "The deposit amount must be between 0.01 and 99999999999.99.")]
         [Display(Name = "Deposit amount")]
         public decimal? Amount { get; set; }
+
+        [Required(ErrorMessage = "Select a deposit operation.")]
+        [Display(Name = "Operation")]
+        public string Operation { get; set; } = string.Empty;
+
+        public List<string> CustomerNames { get; set; } = new();
     }
 }
