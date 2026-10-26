@@ -49,13 +49,25 @@ public class CustomersController : Controller
     [Authorize(Roles = "Admin, Cashier")]
     public async Task<IActionResult> CustomerDetails(int id)
     {
-        if (id <= 0)
-            return BadRequest("A valid customer number is required.");
+        if (!ModelState.IsValid ||id <= 0)
+        {
+            ModelState.AddModelError(
+                "id",
+                "Enter a valid customer number.");
+
+            return View(nameof(SearchCustomerById));
+        }
 
         var customer = await _customerService.GetCustomerByIdAsync(id);
 
         if (customer is null)
-            return NotFound();
+        {
+            ModelState.AddModelError(
+                "id",
+                $"No customer exists with customer number {id}.");
+
+            return View(nameof(SearchCustomerById));
+        }
 
         var model = _mapper.Map<CustomerByIdViewModel>(customer);
 
