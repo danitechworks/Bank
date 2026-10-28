@@ -62,11 +62,23 @@ namespace DataAccessLayer.Repositories
             if (deposit.Amount <= 0)
                 throw new ArgumentException("Deposit amount must be greater than zero.", nameof(deposit.Amount));
 
+            if (decimal.Round(deposit.Amount, 2) != deposit.Amount)
+            {
+                throw new ArgumentException(
+                    "Deposit amount must have no more than two decimal places.",
+                    nameof(deposit.Amount));
+            }
+
             var account = await _context.Accounts
                 .SingleOrDefaultAsync(a => a.AccountId == deposit.AccountId);
 
             if (account == null)
                 return null;
+
+            if (deposit.Amount > 99999999999.99m - account.Balance)
+            {
+                return null;
+            }
 
             account.Balance += deposit.Amount;
             var transaction = new Transaction

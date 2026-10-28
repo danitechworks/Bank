@@ -107,6 +107,13 @@ namespace Web.Controllers
                 {
                     model.CustomerNames = account.CustomerNames;
                     model.Balance = account.Balance;
+
+                    if (model.Amount.HasValue && model.Amount.Value > 99999999999.99m - account.Balance)
+                    {
+                        ModelState.AddModelError(
+                            nameof(model.Amount),
+                            "The deposit would exceed the maximum account balance.");
+                    }
                 }
             }
 
@@ -116,6 +123,13 @@ namespace Web.Controllers
                 ModelState.AddModelError(
                     nameof(model.Operation),
                     "Select a valid deposit operation.");
+            }
+
+            if (model.Amount.HasValue && decimal.Round(model.Amount.Value, 2) != model.Amount.Value)
+            {
+                ModelState.AddModelError(
+                    nameof(model.Amount),
+                    "Enter an amount with no more than two decimal places.");
             }
 
             if (!ModelState.IsValid)
@@ -129,8 +143,8 @@ namespace Web.Controllers
             if (transaction is null)
             {
                 ModelState.AddModelError(
-                    nameof(model.AccountId),
-                    "The account no longer exists.");
+                    nameof(model.Amount),
+                    "The deposit would exceed the maximum account balance.");
 
                 return View(model);
             }
