@@ -42,7 +42,7 @@
     </div>
 }
 
-<form asp-controller="Accounts" asp-action="Deposit" method="post">
+<form asp-controller="Accounts" asp-action="Deposit" method="post" onsubmit="return confirmTransaction(this, 'deposit');">
     <div asp-validation-summary="All" class="text-danger"></div>
 
     <input asp-for="AccountId" type="hidden" />
@@ -83,4 +83,10 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/transaction-confirmation.js"
+        asp-append-version="true"></script>
+
+    <script src="~/js/account-lookup.js"
+            asp-append-version="true"></script>
 }
