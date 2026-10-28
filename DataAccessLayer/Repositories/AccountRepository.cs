@@ -119,5 +119,80 @@ namespace DataAccessLayer.Repositories
                 CustomerNames = customerNames
             };
         }
+
+        public async Task<AccountTransactionDTO?> WithdrawalAsync(WithdrawalDTO withdrawal)
+        {
+            if (decimal.Round(withdrawal.Amount, 2) != withdrawal.Amount)
+            {
+                throw new ArgumentException(
+                    "Withdrawal amount must have no more than two decimal places.",
+                    nameof(withdrawal.Amount));
+            }
+
+            if (withdrawal.Amount <= 0)
+                throw new ArgumentException("Withdrawal amount must be greater than zero.", nameof(withdrawal.Amount));
+
+            var account = await _context.Accounts
+                .SingleOrDefaultAsync(a => a.AccountId == withdrawal.AccountId);
+
+            if (account == null)
+                return null;
+
+            if (withdrawal.Amount > account.Balance)
+            {
+                return null;
+            }            
+
+            account.Balance -= withdrawal.Amount;
+            var transaction = new Transaction
+            {
+                AccountId = withdrawal.AccountId,
+                Date = DateOnly.FromDateTime(DateTime.Today),
+                Type = "Debit",
+                Operation = withdrawal.Operation,
+                Amount = withdrawal.Amount,
+                Balance = account.Balance
+            };
+            _context.Transactions.Add(transaction);
+            await _context.SaveChangesAsync();
+
+            return new AccountTransactionDTO
+            {
+                TransactionId = transaction.TransactionId,
+                Date = transaction.Date,
+                Type = transaction.Type,
+                Operation = transaction.Operation,
+                Amount = transaction.Amount,
+                Balance = transaction.Balance
+            };
+        }
+
+        public async Task<WithdrawalAccountDTO?> GetWithdrawalAccountAsync(int accountId)
+        {
+            var account = await _context.Accounts
+                .AsNoTracking()
+                .Where(a => a.AccountId == accountId)
+                .Select(a => new { a.AccountId, a.Balance })
+                .SingleOrDefaultAsync();
+
+            if (account is null)
+            {
+                return null;
+            }
+
+            var customerNames = await _context.Dispositions
+                .AsNoTracking()
+                .Where(d => d.AccountId == accountId)
+                .Select(d => d.Customer.Givenname + " " + d.Customer.Surname)
+                .Distinct()
+                .ToListAsync();
+
+            return new WithdrawalAccountDTO
+            {
+                AccountId = account.AccountId,
+                Balance = account.Balance,
+                CustomerNames = customerNames
+            };
+        }
     }
 }

@@ -171,5 +171,136 @@ namespace Web.Controllers
 
             return View(model);
         }
+
+        [HttpGet]
+        [Authorize(Roles = "Admin,Cashier")]
+        public async Task<IActionResult> Withdrawal(int? id)
+        {
+            var model = new WithdrawalViewModel();
+
+            if (id.HasValue)
+            {
+                model.AccountId = id.Value;
+
+                var account = await _accountService.GetWithdrawalAccountAsync(id.Value);
+
+                if (account is null)
+                {
+                    ModelState.AddModelError(
+                        nameof(model.AccountId),
+                        "No account exists with that account number.");
+                }
+                else
+                {
+                    model.CustomerNames = account.CustomerNames;
+                    model.Balance = account.Balance;
+                }
+            }
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Cashier")]
+        public async Task<IActionResult> Withdrawal(WithdrawalViewModel model)
+        {
+            model.CustomerNames = new();
+
+            if (model.AccountId > 0 &&
+                ModelState.GetFieldValidationState(nameof(model.AccountId)) !=
+                    Microsoft.AspNetCore.Mvc.ModelBinding.ModelValidationState.Invalid)
+            {
+                var account = await _accountService.GetWithdrawalAccountAsync(model.AccountId);
+
+                if (account is null)
+                {
+                    ModelState.AddModelError(
+                        nameof(model.AccountId),
+                        "No account exists with that account number.");
+                }
+                else
+                {
+                    model.CustomerNames = account.CustomerNames;
+                    model.Balance = account.Balance;
+                    if (model.Amount.HasValue &&
+                        model.Amount.Value > account.Balance)
+                    {
+                        ModelState.AddModelError(
+                            nameof(model.Amount),
+                            "Insufficient funds for this withdrawal.");
+                    }
+                }
+            }
+
+            if (model.Operation != "Credit Card Withdrawal" &&
+                model.Operation != "Remittance to Another Bank" &&
+                model.Operation != "Withdrawal in Cash")
+            {
+                ModelState.AddModelError(
+                    nameof(model.Operation),
+                    "Select a valid withdrawal operation.");
+            }
+
+            if (model.Amount.HasValue && decimal.Round(model.Amount.Value, 2) != model.Amount.Value)
+            {
+                ModelState.AddModelError(
+                    nameof(model.Amount),
+                    "Enter an amount with no more than two decimal places.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var withdrawalDTO = _mapper.Map<WithdrawalDTO>(model);
+            var transaction = await _accountService.WithdrawalAsync(withdrawalDTO);
+
+            if (transaction is null)
+            {
+                ModelState.AddModelError(
+                    nameof(model.Amount),
+                    "Insufficient funds for this withdrawal.");
+
+                return View(model);
+            }
+
+            var confirmation = new WithdrawalConfirmationViewModel
+            {
+                AccountId = model.AccountId,
+                CustomerNames = model.CustomerNames,
+                TransactionId = transaction.TransactionId,
+                Date = transaction.Date,
+                Type = transaction.Type,
+                Operation = transaction.Operation,
+                Amount = transaction.Amount,
+                Balance = transaction.Balance
+            };
+
+            TempData["WithdrawalConfirmation"] = JsonSerializer.Serialize(confirmation);
+
+            return RedirectToAction(nameof(WithdrawalConfirmation));
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "Admin,Cashier")]
+        public IActionResult WithdrawalConfirmation()
+        {
+            if (TempData["WithdrawalConfirmation"] is not string json)
+            {
+                return RedirectToAction(nameof(Withdrawal));
+            }
+
+            var model =
+                JsonSerializer.Deserialize<WithdrawalConfirmationViewModel>(json);
+
+            if (model is null)
+            {
+                return RedirectToAction(nameof(Withdrawal));
+            }
+
+            return View(model);
+        }
     }
 }

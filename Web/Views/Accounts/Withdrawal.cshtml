@@ -1,0 +1,97 @@
+﻿@model Web.ViewModels.Accounts.WithdrawalViewModel
+
+@{
+    ViewData["Title"] = "Withdrawal";
+}
+
+<h1>Withdrawal</h1>
+
+<form asp-controller="Accounts"
+      asp-action="Withdrawal"
+      method="get"
+      class="mb-3">
+    <label for="lookup-account" class="form-label">
+        Find account
+    </label>
+
+        <div class="input-group">
+        <input id="lookup-account"
+               name="id"
+               value="@(Model.AccountId > 0 ? Model.AccountId : (int?)null)"
+               type="number"
+               min="1"
+               step="1"
+               required
+               class="form-control" />
+
+        <button type="submit" class="btn btn-secondary">
+            Enter account number
+        </button>
+    </div>
+</form>
+
+@if (Model.CustomerNames.Count > 0)
+{
+    <div class="alert alert-info">
+        <strong>Customer(s):</strong>
+        @string.Join(", ", Model.CustomerNames)
+
+        <span class="ms-3">
+            <strong>Balance:</strong> @Model.Balance.ToString("N2")
+        </span>
+    </div>
+}
+
+<form asp-controller="Accounts" asp-action="Withdrawal" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input asp-for="AccountId" type="hidden" />
+
+    <a asp-controller="Customers"
+       asp-action="CustomerSearch">
+        Find an account through customer search
+    </a>
+
+    <div class="mb-3">
+        <label asp-for="Operation" class="form-label"></label>
+        <select asp-for="Operation" class="form-select">
+            <option value="">Select an operation</option>
+            <option value="Credit Card Withdrawal">Credit Card Withdrawal</option>
+            <option value="Remittance to Another Bank">Remittance to Another Bank</option>
+            <option value="Withdrawal in Cash">Withdrawal in Cash</option>
+        </select>
+        <span asp-validation-for="Operation" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Amount" class="form-label"></label>
+        <input asp-for="Amount"
+               class="form-control"
+               type="number"
+               min="0.01"
+               step="0.01" />
+        <span asp-validation-for="Amount" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Withdraw</button>
+
+    <a asp-controller="Customers"
+       asp-action="CustomerSearch"
+       class="btn btn-secondary">
+       Cancel
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const accountInput = document.getElementById("lookup-account");
+
+        accountInput.addEventListener("change", function () {
+            if (this.checkValidity()) {
+                this.form.requestSubmit();
+            }
+        });
+    </script>
+}
