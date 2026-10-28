@@ -64,6 +64,19 @@
                     Deposit
                 </a>
             </li>
+            <li>
+                <a class="dropdown-item"
+                   asp-controller="Accounts"
+                   asp-action="Withdrawal"
+                   asp-route-id="@Model.AccountId">
+                    Withdrawal
+                </a>
+            </li>
+            <li>
+                <span class="dropdown-item disabled" aria-disabled="true">
+                    Transfer (coming soon)
+                </span>
+            </li>
         </ul>
     </div>
 }
