@@ -75,6 +75,11 @@ namespace DataAccessLayer.Repositories
             if (account == null)
                 return null;
 
+            if (deposit.Amount > 99999999999.99m - account.Balance)
+            {
+                return null;
+            }
+
             account.Balance += deposit.Amount;
             var transaction = new Transaction
             {
