@@ -1,0 +1,116 @@
+﻿@model Web.ViewModels.Accounts.TransferViewModel
+
+@{
+    ViewData["Title"] = "Transfer";
+}
+
+<form asp-controller="Accounts"
+      asp-action="Transfer"
+      method="get"
+      class="mb-3">
+
+    <input type="hidden"
+           name="receiverId"
+           value="@Model.ReceiverAccountId" />
+
+    <label for="lookup-sender" class="form-label">
+        Find sender account
+    </label>
+
+    <div class="input-group">
+        <input id="lookup-sender"
+               data-account-lookup
+               name="id"
+               value="@(Model.SenderAccountId > 0 ? Model.SenderAccountId : (int?)null)"
+               type="number"
+               min="1"
+               step="1"
+               required
+               class="form-control" />
+
+        <button type="submit" class="btn btn-secondary">
+            Find account
+        </button>
+    </div>
+        <a asp-controller="Customers"
+           asp-action="CustomerSearch"
+           class="d-inline-block mt-2">
+           Find an account through customer search
+        </a>
+</form>
+
+@if (Model.SenderCustomerNames.Count > 0)
+{
+    <div class="alert alert-info">
+        <strong>Sender account:</strong> @Model.SenderAccountId
+        <br />
+
+        <strong>Customer(s):</strong>
+        @string.Join(", ", Model.SenderCustomerNames)
+
+        <span class="ms-3">
+            <strong>Balance:</strong>
+            @Model.SenderBalance.ToString("N2")
+        </span>
+    </div>
+}
+
+<form asp-controller="Accounts"
+      asp-action="Transfer"
+      method="get"
+      class="mb-3">
+
+    <input type="hidden"
+           name="id"
+           value="@Model.SenderAccountId" />
+
+    <label for="lookup-receiver" class="form-label">
+        Find receiver account
+    </label>
+
+    <div class="input-group">
+        <input id="lookup-receiver"
+               data-account-lookup
+               name="receiverId"
+               value="@(Model.ReceiverAccountId > 0 ? Model.ReceiverAccountId : (int?)null)"
+               type="number"
+               min="1"
+               step="1"
+               required
+               class="form-control" />
+
+        <button type="submit" class="btn btn-secondary">
+            Find account
+        </button>
+    </div>
+    <a asp-controller="Customers"
+           asp-action="CustomerSearch"
+           class="d-inline-block mt-2">
+           Find an account through customer search
+        </a>
+</form>
+
+@if (Model.ReceiverCustomerNames.Count > 0)
+{
+    <div class="alert alert-info">
+        <strong>Receiver account:</strong> @Model.ReceiverAccountId
+        <br />
+
+        <strong>Customer(s):</strong>
+        @string.Join(", ", Model.ReceiverCustomerNames)
+
+        <span class="ms-3">
+            <strong>Balance:</strong>
+            @Model.ReceiverBalance.ToString("N2")
+        </span>
+    </div>
+}
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/account-lookup.js"
+            asp-append-version="true"></script>
+}

@@ -73,9 +73,12 @@
                 </a>
             </li>
             <li>
-                <span class="dropdown-item disabled" aria-disabled="true">
-                    Transfer (coming soon)
-                </span>
+                <a class="dropdown-item"
+                   asp-controller="Accounts"
+                   asp-action="Transfer"
+                   asp-route-id="@Model.AccountId">
+                    Transfer
+                </a>
             </li>
         </ul>
     </div>
