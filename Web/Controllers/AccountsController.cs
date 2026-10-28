@@ -118,6 +118,13 @@ namespace Web.Controllers
                     "Select a valid deposit operation.");
             }
 
+            if (model.Amount.HasValue && decimal.Round(model.Amount.Value, 2) != model.Amount.Value)
+            {
+                ModelState.AddModelError(
+                    nameof(model.Amount),
+                    "Enter an amount with no more than two decimal places.");
+            }
+
             if (!ModelState.IsValid)
             {
                 return View(model);

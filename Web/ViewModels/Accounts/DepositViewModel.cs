@@ -8,7 +8,7 @@ namespace Web.ViewModels.Accounts
         public int AccountId { get; set; }
 
         [Required(ErrorMessage = "Enter a deposit amount.")]
-        [Range(typeof(decimal), "0.01", "9999999999999999.99",
+        [Range(typeof(decimal), "0.01", "99999999999.99",
             ParseLimitsInInvariantCulture = true,
             ErrorMessage = "The deposit amount must be between 0.01 and 99999999999.99.")]
         [Display(Name = "Deposit amount")]
