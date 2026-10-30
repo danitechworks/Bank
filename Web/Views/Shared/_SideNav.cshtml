@@ -1,16 +1,15 @@
-﻿<nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+<nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
     <div class="sb-sidenav-menu">
         <div class="nav">
-            <div class="sb-sidenav-menu-heading">General</div>
-            <a class="nav-link" asp-controller="Home" asp-action="Index">
-                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">
+                <div class="sb-nav-link-icon"><i class="fas fa-house"></i></div>
                 Dashboard
             </a>
             @if (User.IsInRole("Admin") || User.IsInRole("Cashier"))
             {
                 <div class="sb-sidenav-menu-heading">Customer administration</div>
 
-                <a class="nav-link"
+                <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "SearchCustomerById" ? "active" : "")"
                    asp-controller="Customers"
                    asp-action="SearchCustomerById">
                     <div class="sb-nav-link-icon">
@@ -18,7 +17,7 @@
                     </div>
                     Customer Details
                 </a>
-                <a class="nav-link"
+                <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "CustomerSearch" ? "active" : "")"
                    asp-controller="Customers"
                    asp-action="CustomerSearch">
                     <div class="sb-nav-link-icon">
@@ -29,21 +28,24 @@
 
                 <div class="sb-sidenav-menu-heading">Transactions</div>
 
-                <a class="nav-link"
+                <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Deposit" ? "active" : "")"
                    asp-controller="Accounts"
                    asp-action="Deposit">
+                    <div class="sb-nav-link-icon"><i class="fas fa-money-bill-transfer"></i></div>
                     Deposits
                 </a>
 
-                <a class="nav-link"
+                <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Withdrawal" ? "active" : "")"
                    asp-controller="Accounts"
                    asp-action="Withdrawal">
+                    <div class="sb-nav-link-icon"><i class="fas fa-wallet"></i></div>
                     Withdrawals
                 </a>
 
-                <a class="nav-link"
+                <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Transfer" ? "active" : "")"
                    asp-controller="Accounts"
                    asp-action="Transfer">
+                    <div class="sb-nav-link-icon"><i class="fas fa-arrow-right-arrow-left"></i></div>
                     Transfers
                 </a>
             }
@@ -52,7 +54,7 @@
             {
                 <div class="sb-sidenav-menu-heading">Admin</div>
 
-                <a class="nav-link"
+                <a class="nav-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Account/Register" ? "active" : "")"
                    asp-area="Identity"
                    asp-page="/Account/Register">
                     <div class="sb-nav-link-icon">
