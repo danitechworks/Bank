@@ -1,5 +1,95 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model Web.ViewModels.Accounts.TransferConfirmationViewModel
+
 @{
+    ViewData["Title"] = "Transfer confirmation";
 }
+
+<h1>Transfer confirmation</h1>
+
+<div class="alert alert-success" role="status">
+    The transfer was completed successfully.
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="alert alert-info">
+            <strong>Sender account:</strong> @Model.SenderAccountId
+            <br />
+
+            <strong>Customer(s):</strong>
+            @string.Join(", ", Model.SenderCustomerNames)
+            <br />
+
+            <strong>Balance after transfer:</strong>
+            @Model.SenderTransaction.Balance.ToString("N2")
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="alert alert-info">
+            <strong>Receiver account:</strong> @Model.ReceiverAccountId
+            <br />
+
+            <strong>Customer(s):</strong>
+            @string.Join(", ", Model.ReceiverCustomerNames)
+            <br />
+
+            <strong>Balance after transfer:</strong>
+            @Model.ReceiverTransaction.Balance.ToString("N2")
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Account</th>
+                <th>Transaction ID</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Operation</th>
+                <th>Amount</th>
+                <th>Balance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.SenderAccountId</td>
+                <td>@Model.SenderTransaction.TransactionId</td>
+                <td>@Model.SenderTransaction.Date.ToString("yyyy-MM-dd")</td>
+                <td>@Model.SenderTransaction.Type</td>
+                <td>@Model.SenderTransaction.Operation</td>
+                <td>@Model.SenderTransaction.Amount.ToString("N2")</td>
+                <td>@Model.SenderTransaction.Balance.ToString("N2")</td>
+            </tr>
+            <tr>
+                <td>@Model.ReceiverAccountId</td>
+                <td>@Model.ReceiverTransaction.TransactionId</td>
+                <td>@Model.ReceiverTransaction.Date.ToString("yyyy-MM-dd")</td>
+                <td>@Model.ReceiverTransaction.Type</td>
+                <td>@Model.ReceiverTransaction.Operation</td>
+                <td>@Model.ReceiverTransaction.Amount.ToString("N2")</td>
+                <td>@Model.ReceiverTransaction.Balance.ToString("N2")</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<a asp-action="AccountDetails"
+   asp-route-id="@Model.SenderAccountId"
+   class="btn btn-primary">
+    View sender transactions
+</a>
+
+<a asp-action="AccountDetails"
+   asp-route-id="@Model.ReceiverAccountId"
+   class="btn btn-primary">
+    View receiver transactions
+</a>
+
+<a asp-action="Transfer"
+   asp-route-id="@Model.SenderAccountId"
+   class="btn btn-secondary">
+    Make another transfer
+</a>
