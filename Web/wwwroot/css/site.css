@@ -48,6 +48,11 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
 }
 
+/* Primary buttons */
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
 
 /*Customer-Chart*/
 .customer-chart-card {
@@ -57,4 +62,136 @@ h1, h2, h3, h4, h5, h6 {
 .customer-chart-container {
     position: relative;
     height: 250px;
+}
+/* To pNavbar */
+.sb-topnav {
+    background: linear-gradient(110deg, #ffffff, #f2f7f9);
+    
+    box-shadow: 0 1px 8px rgba(18, 59, 80, .04);
+}
+.sb-topnav .nordhaven-brand {
+    display: flex;
+    align-items: center;
+    width: 225px;
+    height: 56px;
+    flex-shrink: 0;
+    padding: 0 22px;
+    border-right: 1px solid var(--color-border);
+}
+.sb-topnav .nordhaven-brand .nordhaven-logo {
+    width: 174px;
+    height: auto;
+    max-height: 96px;
+    object-fit: contain;
+}
+.sb-topnav.navbar-light #sidebarToggle {
+    color: var(--color-heading);
+    margin: 0 14px;
+    padding: 8px;
+    flex-shrink: 0;
+}
+.sb-topnav #sidebarToggle:hover { background: var(--color-primary-light); }
+.nordhaven-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(360px, 32vw);
+    padding: 7px 12px;
+    background: #eaf0f4;
+    border: 1px solid #dce5ec;
+    border-radius: 8px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+.nordhaven-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-heading);
+    outline: none;
+}
+.nordhaven-search:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+.nordhaven-search input::placeholder { color: var(--color-text-muted); }
+.nordhaven-account-actions { gap: 18px; padding-right: 24px; }
+.nordhaven-account { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.nordhaven-avatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #367e8d, #123b50);
+    color: white;
+    border: 3px solid #dcebed;
+    font-size: 13px;
+    font-weight: 600;
+}
+.nordhaven-user-info { display: flex; flex-direction: column; font-size: 12px; line-height: 1.5; }
+.nordhaven-user-name { font-weight: 600; max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nordhaven-user-role { color: var(--color-text-muted); font-size: 11px; }
+.sb-topnav .nordhaven-logout { color: var(--color-primary); border: 1px solid var(--color-primary); font-size: 12px; border-radius: 7px; padding: 6px 12px; }
+.sb-topnav .nordhaven-logout:hover { background: var(--color-primary); color: white; }
+#sidenavAccordion {
+    background-color: #f8fbfc;
+    background-image:
+        linear-gradient(to bottom, #f8fbfc 0%, rgba(248, 251, 252, .96) 55%, rgba(248, 251, 252, .35) 100%),
+        url('../images/background.png');
+    background-position: left bottom;
+    background-size: 100% 100%, auto 620px;
+    background-repeat: no-repeat;
+    border-right: 1px solid var(--color-border);
+}
+#sidenavAccordion .sb-sidenav-menu { padding: 18px 12px; }
+#sidenavAccordion .sb-sidenav-menu .nav { gap: 6px; }
+#sidenavAccordion .sb-sidenav-menu-heading {
+    color: #718598;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .035em;
+    padding: 26px 10px 8px;
+}
+#sidenavAccordion .nav-link {
+    position: relative;
+    gap: 12px;
+    padding: 12px 10px;
+    border-radius: 7px;
+    color: #526b80;
+    font-size: 13px;
+    transition: background-color .15s, color .15s;
+}
+#sidenavAccordion .nav-link .sb-nav-link-icon {
+    width: 20px;
+    margin: 0;
+    text-align: center;
+    color: #627f92;
+    font-size: 15px;
+}
+#sidenavAccordion .nav-link:hover { background: #eaf2f5; color: var(--color-heading); }
+#sidenavAccordion .nav-link.active { background: #e2f0f3; color: #095369; font-weight: 600; }
+#sidenavAccordion .nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    background: var(--color-primary);
+    border-radius: 3px;
+}
+#sidenavAccordion .nav-link.active .sb-nav-link-icon { color: #095369; }
+@media (max-width: 767.98px) {
+    .nordhaven-search { display: none; }
+    .nordhaven-user-info { display: none; }
+    .nordhaven-account-actions { gap: 10px; padding-right: 12px; }
+    .sb-topnav .nordhaven-brand { width: 170px; padding: 0 14px; }
+    .sb-topnav .nordhaven-brand .nordhaven-logo { width: 140px; }
+    .sb-topnav.navbar-light #sidebarToggle { margin: 0 6px; }
+}
+@media (max-width: 399.98px) {
+    .nordhaven-avatar { display: none; }
 }
