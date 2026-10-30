@@ -1,11 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using DataAccessLayer.Interfaces;
-using Microsoft.EntityFrameworkCore;
+﻿using DataAccessLayer.Context;
 using DataAccessLayer.DTOs;
-using DataAccessLayer.Context;
+using DataAccessLayer.Interfaces;
 using DataAccessLayer.Models;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Text;
 
 namespace DataAccessLayer.Repositories
 {
@@ -156,6 +157,7 @@ namespace DataAccessLayer.Repositories
             }            
 
             account.Balance -= withdrawal.Amount;
+
             var transaction = new Transaction
             {
                 AccountId = withdrawal.AccountId,
@@ -204,6 +206,90 @@ namespace DataAccessLayer.Repositories
                 AccountId = account.AccountId,
                 Balance = account.Balance,
                 CustomerNames = customerNames
+            };
+        }
+
+        public async Task<TransferResultDTO?> TransferAsync(TransferDTO transfer)
+        {
+            var sender = await _context.Accounts
+                .SingleOrDefaultAsync(a => a.AccountId == transfer.SenderAccountId);
+
+            var receiver = await _context.Accounts
+                .SingleOrDefaultAsync(a => a.AccountId == transfer.ReceiverAccountId);
+
+            if (sender == null || receiver == null)
+            {
+                return null;
+            }
+
+            if (transfer.SenderAccountId == transfer.ReceiverAccountId ||
+                transfer.Amount <= 0 ||
+                decimal.Round(transfer.Amount, 2) != transfer.Amount)
+            {
+                return null;
+            }
+
+            if (transfer.Amount > sender.Balance)
+            {
+                return null;
+            }
+
+            if (transfer.Amount > 99999999999.99m - receiver.Balance)
+            {
+                return null;
+            }
+
+            sender.Balance -= transfer.Amount;
+            receiver.Balance += transfer.Amount;
+
+            var date = DateOnly.FromDateTime(DateTime.Today);
+
+            var senderTransaction = new Transaction
+            {
+                AccountId = sender.AccountId,
+                Date = date,
+                Type = "Debit",
+                Operation = "Internal Transfer",
+                Amount = transfer.Amount,
+                Balance = sender.Balance
+            };
+
+            var receiverTransaction = new Transaction
+            {
+                AccountId = receiver.AccountId,
+                Date = date,
+                Type = "Credit",
+                Operation = "Internal Transfer",
+                Amount = transfer.Amount,
+                Balance = receiver.Balance
+            };
+
+            _context.Transactions.AddRange(
+                senderTransaction,
+                receiverTransaction);
+
+            await _context.SaveChangesAsync();
+
+            return new TransferResultDTO
+            {
+                SenderTransaction = new AccountTransactionDTO
+                {
+                    TransactionId = senderTransaction.TransactionId,
+                    Date = senderTransaction.Date,
+                    Type = senderTransaction.Type,
+                    Operation = senderTransaction.Operation,
+                    Amount = senderTransaction.Amount,
+                    Balance = senderTransaction.Balance
+                },
+                ReceiverTransaction = new AccountTransactionDTO
+                {
+                    TransactionId = receiverTransaction.TransactionId,
+                    Date = receiverTransaction.Date,
+                    Type = receiverTransaction.Type,
+                    Operation = receiverTransaction.Operation,
+                    Amount = receiverTransaction.Amount,
+                    Balance = receiverTransaction.Balance
+                }
             };
         }
     }

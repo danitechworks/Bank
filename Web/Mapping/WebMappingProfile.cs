@@ -19,6 +19,7 @@ namespace Web.Mapping
             CreateMap<AccountTransactionDTO, AccountTransactionViewModel>();
             CreateMap<DepositViewModel, DepositDTO>();
             CreateMap<WithdrawalViewModel, WithdrawalDTO>();
+            CreateMap<TransferViewModel, TransferDTO>();
         }
     }
 }

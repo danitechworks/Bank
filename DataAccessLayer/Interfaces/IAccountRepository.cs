@@ -16,5 +16,6 @@ namespace DataAccessLayer.Interfaces
         Task<AccountTransactionDTO?> WithdrawalAsync(WithdrawalDTO withdrawal);
 
         Task<WithdrawalAccountDTO?> GetWithdrawalAccountAsync(int accountId);
+        Task<TransferResultDTO?> TransferAsync(TransferDTO transfer);
     }
 }

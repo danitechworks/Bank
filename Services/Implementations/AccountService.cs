@@ -36,5 +36,10 @@ namespace Services.Implementations
         {
             return _accountRepository.GetWithdrawalAccountAsync(accountId);
         }
+
+        public Task<TransferResultDTO?> TransferAsync(TransferDTO transfer)
+        {
+            return _accountRepository.TransferAsync(transfer);
+        }
     }
 }

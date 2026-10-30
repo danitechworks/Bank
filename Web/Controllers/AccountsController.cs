@@ -316,5 +316,168 @@ namespace Web.Controllers
 
             return View(model);
         }
+
+        private async Task LoadTransferAccountsAsync(TransferViewModel model)
+        {
+            model.SenderCustomerNames = new();
+            model.ReceiverCustomerNames = new();
+            model.SenderBalance = 0;
+            model.ReceiverBalance = 0;
+
+            if (model.SenderAccountId > 0)
+            {
+                var sender = await _accountService
+                    .GetWithdrawalAccountAsync(model.SenderAccountId);
+
+                if (sender is null)
+                {
+                    ModelState.AddModelError(
+                        nameof(model.SenderAccountId),
+                        "The sender account does not exist.");
+                }
+                else
+                {
+                    model.SenderCustomerNames = sender.CustomerNames;
+                    model.SenderBalance = sender.Balance;
+                }
+            }
+
+            if (model.ReceiverAccountId > 0)
+            {
+                var receiver = await _accountService
+                    .GetDepositAccountAsync(model.ReceiverAccountId);
+
+                if (receiver is null)
+                {
+                    ModelState.AddModelError(
+                        nameof(model.ReceiverAccountId),
+                        "The receiver account does not exist.");
+                }
+                else
+                {
+                    model.ReceiverCustomerNames = receiver.CustomerNames;
+                    model.ReceiverBalance = receiver.Balance;
+                }
+            }
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "Admin,Cashier")]
+        public async Task<IActionResult> Transfer(int? id, int? receiverId)
+        {
+            var model = new TransferViewModel
+            {
+                SenderAccountId = id ?? 0,
+                ReceiverAccountId = receiverId ?? 0
+            };
+
+            await LoadTransferAccountsAsync(model);
+
+            return View(model);
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "Admin,Cashier")]
+        public IActionResult TransferConfirmation()
+        {
+            if (TempData["TransferConfirmation"] is not string json)
+            {
+                return RedirectToAction(nameof(Transfer));
+            }
+
+            var model =
+                JsonSerializer.Deserialize<TransferConfirmationViewModel>(json);
+
+            if (model is null)
+            {
+                return RedirectToAction(nameof(Transfer));
+            }
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Cashier")]
+        public async Task<IActionResult> Transfer(TransferViewModel model)
+        {
+            await LoadTransferAccountsAsync(model);
+
+            if (model.SenderAccountId > 0 &&
+                model.SenderAccountId == model.ReceiverAccountId)
+            {
+                ModelState.AddModelError(
+                    nameof(model.ReceiverAccountId),
+                    "Choose a different receiver account.");
+            }
+
+            if (model.Amount.HasValue)
+            {
+                var amount = model.Amount.Value;
+
+                if (decimal.Round(amount, 2) != amount)
+                {
+                    ModelState.AddModelError(
+                        nameof(model.Amount),
+                        "Enter an amount with no more than two decimal places.");
+                }
+
+                if (ModelState.IsValid)
+                {
+                    if (amount > model.SenderBalance)
+                    {
+                        ModelState.AddModelError(
+                            nameof(model.Amount),
+                            "Insufficient funds for this transfer.");
+                    }
+
+                    if (amount > 99999999999.99m - model.ReceiverBalance)
+                    {
+                        ModelState.AddModelError(
+                            nameof(model.Amount),
+                            "The transfer would exceed the receiver's maximum balance.");
+                    }
+                }
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var transfer = _mapper.Map<TransferDTO>(model);
+            var result = await _accountService.TransferAsync(transfer);
+
+            if (result is null)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "The transfer could not be completed. " +
+                    "Check both accounts and their balances, then try again.");
+
+                return View(model);
+            }
+
+            var confirmation = new TransferConfirmationViewModel
+            {
+                SenderAccountId = model.SenderAccountId,
+                ReceiverAccountId = model.ReceiverAccountId,
+                SenderCustomerNames = model.SenderCustomerNames,
+                ReceiverCustomerNames = model.ReceiverCustomerNames,
+
+                SenderTransaction = _mapper.Map<AccountTransactionViewModel>(
+                    result.SenderTransaction),
+
+                ReceiverTransaction = _mapper.Map<AccountTransactionViewModel>(
+                    result.ReceiverTransaction)
+            };
+
+            TempData["TransferConfirmation"] =
+                JsonSerializer.Serialize(confirmation);
+
+            return RedirectToAction(nameof(TransferConfirmation));
+        }
+
+
     }
 }
