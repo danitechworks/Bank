@@ -188,6 +188,8 @@ h1, h2, h3, h4, h5, h6 {
 #sidenavAccordion .nav-link.active .sb-nav-link-icon { color: #095369; }
 
 /* Homepage */
+
+
 .homepage-banner {
     background-image: url('../images/banner2.png');
     background-size: cover;
@@ -223,6 +225,31 @@ h1, h2, h3, h4, h5, h6 {
     text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
 }
 
+.statistics-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.statistics-grid .customer-chart-card {
+    min-width: 0;
+    max-width: none;
+    margin-bottom: 0 !important;
+}
+
+.customer-chart-card .card-header {
+    color: #095369;
+    background-color: #e2f0f3;
+}
+
+#layoutSidenav_content {
+    background-color: var(--color-background);
+    background-image: linear-gradient( rgba(248, 251, 252, .35), rgba(248, 251, 252, .35) ), url('../images/background.png');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
 @media (max-width: 767.98px) {
     .nordhaven-search { display: none; }
     .nordhaven-user-info { display: none; }
@@ -240,5 +267,11 @@ h1, h2, h3, h4, h5, h6 {
         flex-direction: column;
         align-items: flex-start;
         padding: 24px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .statistics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
