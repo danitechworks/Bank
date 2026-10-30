@@ -6,6 +6,7 @@ using Services.Interfaces;
 using Services.Implementations;
 using DataAccessLayer.Interfaces;
 using DataAccessLayer.Repositories;
+using Services.DependencyInjection;
 
 namespace Web
 {
@@ -21,8 +22,7 @@ namespace Web
                 ?? throw new InvalidOperationException(
                     "Connection string 'DefaultConnection' not found.");
 
-            builder.Services.AddDbContext<BankDbContext>(options =>
-                options.UseSqlServer(connectionString));
+            builder.Services.AddBankServices(connectionString);
 
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
@@ -37,15 +37,6 @@ namespace Web
             builder.Services.AddTransient<DataInitializer>();
 
             builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(Program).Assembly));
-
-            builder.Services.AddScoped<IStatisticsRepository, StatisticsRepository>();
-            builder.Services.AddScoped<IStatisticsService, StatisticsService>();
-
-            builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
-            builder.Services.AddScoped<ICustomerService, CustomerService>();
-
-            builder.Services.AddScoped<IAccountRepository, AccountRepository>();
-            builder.Services.AddScoped<IAccountService, AccountService>();
 
             builder.Services.AddResponseCaching();
 
