@@ -48,11 +48,11 @@ if (dataElement) {
     }
 
     createBarChart(
-        'customersChart', 'Customers', data.customers, '#0275d8');
+        'customersChart', 'Customers', data.customers, '#0E7C7B');
 
     createBarChart(
-        'accountsChart', 'Accounts', data.accounts, '#198754');
+        'accountsChart', 'Accounts', data.accounts, '#84A98C');
 
     createBarChart(
-        'balancesChart', 'Total balance', data.balances, '#ffc107');
+        'balancesChart', 'Total balance', data.balances, '#123B50');
 }

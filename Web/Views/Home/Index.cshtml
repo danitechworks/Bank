@@ -1,39 +1,53 @@
 ﻿@model Web.ViewModels.Home.HomeIndexViewModel
 
 @{
-    ViewData["Title"] = "Home Page";
 }
 
-<div class="card mb-4 customer-chart-card">
-    <div class="card-header">
-        <i class="fas fa-chart-bar me-1"></i>
-        Customers per country
-    </div>
-    <div class="card-body">
-        <div class="customer-chart-container">
-            <canvas id="customersChart"></canvas>
+<div class="homepage">
+    <div class="homepage-banner">
+        <div>
+            <h2>Welcome to Nordhaven Bank</h2>
+            <p>Here's what happening in the bank today</p>
         </div>
+            <p class="banner-tagline">
+                Trusted banking<br />
+                for a brighter tomorrow.
+            </p>    
     </div>
-</div>
-<div class="card mb-4 customer-chart-card">
-    <div class="card-header">
-        <i class="fas fa-chart-bar me-1"></i>
-        Number of Accounts per Country
-    </div>
-    <div class="card-body">
-        <div class="customer-chart-container">
-            <canvas id="accountsChart"></canvas>
+
+    <div class="statistics-grid">
+        <div class="card mb-4 customer-chart-card">
+            <div class="card-header">
+                <i class="fas fa-users me-1"></i>
+                Customers per country
+            </div>
+            <div class="card-body">
+                <div class="customer-chart-container">
+                    <canvas id="customersChart"></canvas>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
-<div class="card mb-4 customer-chart-card">
-    <div class="card-header">
-        <i class="fas fa-chart-bar me-1"></i>
-        Sum of Accounts per Country
-    </div>
-    <div class="card-body">
-        <div class="customer-chart-container">
-            <canvas id="balancesChart"></canvas>
+        <div class="card mb-4 customer-chart-card">
+            <div class="card-header">
+                <i class="fas fa-wallet me-1"></i>
+                Number of Accounts per Country
+            </div>
+            <div class="card-body">
+                <div class="customer-chart-container">
+                    <canvas id="accountsChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="card mb-4 customer-chart-card">
+            <div class="card-header">
+                <i class="fas fa-coins me-1"></i>
+                Sum of Accounts per Country
+            </div>
+            <div class="card-body">
+                <div class="customer-chart-container">
+                    <canvas id="balancesChart"></canvas>
+                </div>
+            </div>
         </div>
     </div>
 </div>
