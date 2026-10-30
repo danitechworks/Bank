@@ -1,7 +1,4 @@
-using Microsoft.EntityFrameworkCore;
-using DataAccessLayer.Initialization;
 using Services.Interfaces;
-using Services.Implementations;
 using Services.DependencyInjection;
 
 namespace Web
@@ -12,13 +9,7 @@ namespace Web
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-            var connectionString = builder.Configuration
-                .GetConnectionString("DefaultConnection")
-                ?? throw new InvalidOperationException(
-                    "Connection string 'DefaultConnection' not found.");
-
-            builder.Services.AddBankServices(connectionString);
+            builder.Services.AddBankServices(builder.Configuration);
 
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
