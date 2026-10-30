@@ -4,6 +4,7 @@ using DataAccessLayer.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Identity;
+using DataAccessLayer.Initialization;
 
 
 namespace DataAccessLayer.DependencyInjection
@@ -25,6 +26,8 @@ namespace DataAccessLayer.DependencyInjection
                 options => options.SignIn.RequireConfirmedAccount = true)
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<BankDbContext>();
+
+            services.AddScoped<DataInitializer>();
 
             return services;
         }

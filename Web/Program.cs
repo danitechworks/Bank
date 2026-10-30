@@ -1,11 +1,7 @@
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using DataAccessLayer.Context;
 using DataAccessLayer.Initialization;
 using Services.Interfaces;
 using Services.Implementations;
-using DataAccessLayer.Interfaces;
-using DataAccessLayer.Repositories;
 using Services.DependencyInjection;
 
 namespace Web
@@ -29,8 +25,6 @@ namespace Web
             builder.Services.AddControllersWithViews();
             builder.Services.AddRazorPages();
 
-            builder.Services.AddTransient<DataInitializer>();
-
             builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(Program).Assembly));
 
             builder.Services.AddResponseCaching();
@@ -40,8 +34,8 @@ namespace Web
             using (var scope = app.Services.CreateScope())
             {
                 scope.ServiceProvider
-                    .GetRequiredService<DataInitializer>()
-                    .SeedData();
+                    .GetRequiredService<IApplicationInitializer>()
+                    .Initialize();
             }
 
             // Configure the HTTP request pipeline.
