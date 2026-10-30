@@ -1,11 +1,5 @@
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using DataAccessLayer.Context;
-using DataAccessLayer.Initialization;
 using Services.Interfaces;
-using Services.Implementations;
-using DataAccessLayer.Interfaces;
-using DataAccessLayer.Repositories;
+using Services.DependencyInjection;
 
 namespace Web
 {
@@ -15,37 +9,14 @@ namespace Web
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-            var connectionString = builder.Configuration
-                .GetConnectionString("DefaultConnection")
-                ?? throw new InvalidOperationException(
-                    "Connection string 'DefaultConnection' not found.");
-
-            builder.Services.AddDbContext<BankDbContext>(options =>
-                options.UseSqlServer(connectionString));
+            builder.Services.AddBankServices(builder.Configuration);
 
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
-
-            builder.Services.AddDefaultIdentity<IdentityUser>(
-                    options => options.SignIn.RequireConfirmedAccount = true)
-                .AddRoles<IdentityRole>()
-                .AddEntityFrameworkStores<BankDbContext>();
 
             builder.Services.AddControllersWithViews();
             builder.Services.AddRazorPages();
 
-            builder.Services.AddTransient<DataInitializer>();
-
             builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(Program).Assembly));
-
-            builder.Services.AddScoped<IStatisticsRepository, StatisticsRepository>();
-            builder.Services.AddScoped<IStatisticsService, StatisticsService>();
-
-            builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
-            builder.Services.AddScoped<ICustomerService, CustomerService>();
-
-            builder.Services.AddScoped<IAccountRepository, AccountRepository>();
-            builder.Services.AddScoped<IAccountService, AccountService>();
 
             builder.Services.AddResponseCaching();
 
@@ -54,8 +25,8 @@ namespace Web
             using (var scope = app.Services.CreateScope())
             {
                 scope.ServiceProvider
-                    .GetRequiredService<DataInitializer>()
-                    .SeedData();
+                    .GetRequiredService<IApplicationInitializer>()
+                    .Initialize();
             }
 
             // Configure the HTTP request pipeline.

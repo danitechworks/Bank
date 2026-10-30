@@ -25,6 +25,7 @@ namespace DataAccessLayer.Initialization
         {
             AddUserIfNotExists("robert.johansson@admin.se", "Abc123#", new string[] { "Admin" });
             AddUserIfNotExists("robert.johansson@cashier.se", "Abc123#", new string[] { "Cashier" });
+            AddUserIfNotExists("loki@admin.se", "Abc123#", new string[] { "Admin" });
         }
 
         private void SeedRoles()
