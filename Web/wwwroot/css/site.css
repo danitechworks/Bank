@@ -78,10 +78,10 @@ h1, h2, h3, h4, h5, h6 {
     border-right: 1px solid var(--color-border);
 }
 .sb-topnav .nordhaven-brand .nordhaven-logo {
-    width: 174px;
-    height: 104px;
-    max-height: 104px;
-    object-fit: contain;
+    width: 216px;
+    height: auto;
+    max-height: none;
+    object-fit: contain
 }
 .sb-topnav.navbar-light #sidebarToggle {
     color: var(--color-heading);
@@ -163,7 +163,7 @@ h1, h2, h3, h4, h5, h6 {
     padding: 12px 10px;
     border-radius: 7px;
     color: #526b80;
-    font-size: 13px;
+    font-size: 14px;
     transition: background-color .15s, color .15s;
 }
 #sidenavAccordion .nav-link .sb-nav-link-icon {
@@ -207,7 +207,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .homepage-banner h2 {
-    font-size: 28px;
+    font-size: 36px;
     font-weight: 600;
     margin-bottom: 8px;
 }
@@ -215,13 +215,13 @@ h1, h2, h3, h4, h5, h6 {
 .homepage-banner p {
     margin: 0;
     color: var(--color-heading);
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .homepage-banner .banner-tagline {
     align-self: flex-end;
     color: white;
-    font-size: 12px;
+    font-size: 16px;
     text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
 }
 
@@ -244,9 +244,9 @@ h1, h2, h3, h4, h5, h6 {
 
 #layoutSidenav_content {
     background-color: var(--color-background);
-    background-image: linear-gradient( rgba(248, 251, 252, .35), rgba(248, 251, 252, .35) ), url('../images/background.png');
+    background-image: linear-gradient( to bottom, var(--color-background) 0px, var(--color-background) 250px, rgba(248, 250, 251, 0) 450px ), url('../images/background.png');
     background-size: cover;
-    background-position: center bottom;
+    background-position: left bottom;
     background-repeat: no-repeat;
 }
 
