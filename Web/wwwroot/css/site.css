@@ -53,6 +53,11 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 0 0 0.2rem rgba(132, 169, 140, .25);
 }
 
+.form-select:focus {
+    border-color: var(--color-sage);
+    box-shadow: 0 0 0 .2rem rgba(132, 169, 140, .25);
+}
+
 .pagination {
     --bs-pagination-color: var(--color-primary-dark);
     --bs-pagination-hover-color: var(--color-primary-dark);
@@ -61,6 +66,19 @@ h1, h2, h3, h4, h5, h6 {
     --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgba(14, 124, 123, .2);
     --bs-pagination-active-bg: var(--color-primary-dark);
     --bs-pagination-active-border-color: var(--color-primary-dark);
+}
+
+.account-summary {
+    --bs-alert-color: var(--color-heading);
+    --bs-alert-bg: #eee6dd;
+    --bs-alert-border-color: var(--color-sand);
+}
+
+.operation-dropdown {
+    --bs-dropdown-link-hover-bg: var(--color-sand);
+    --bs-dropdown-link-hover-color: var(--color-heading);
+    --bs-dropdown-link-active-bg: var(--color-sand);
+    --bs-dropdown-link-active-color: var(--color-heading);
 }
 
 /* Primary buttons */
@@ -80,6 +98,19 @@ h1, h2, h3, h4, h5, h6 {
     background-color: var(--color-sage);
     border-color: var(--color-sage);
     color: var(--color-heading);
+}
+
+.btn-secondary {
+    --bs-btn-color: var(--color-primary-dark);
+    --bs-btn-bg: var(--color-primary-light);
+    --bs-btn-border-color: #bfdcde;
+    --bs-btn-hover-color: var(--color-heading);
+    --bs-btn-hover-bg: #c5e2e4;
+    --bs-btn-hover-border-color: #a8cdd0;
+    --bs-btn-active-color: var(--color-heading);
+    --bs-btn-active-bg: #b5d7da;
+    --bs-btn-active-border-color: #a8cdd0;
+    --bs-btn-focus-shadow-rgb: 14, 124, 123;
 }
 
 /*Customer-Chart*/
@@ -330,6 +361,37 @@ h1, h2, h3, h4, h5, h6 {
 
 .transactions-row > th {
     background-color: #e2f0f3;
+}
+
+/* Deposits */
+.deposit-card {
+    background-color: rgba(255, 255, 255, .65);
+    backdrop-filter: blur(1px);
+    padding: 16px;
+}
+
+/* Transaction Confirmation */
+.transaction-confirmation {
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    box-shadow: 0 12px 40px rgba(18, 59, 80, .2);
+}
+
+.confirmation-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #e5f3e9;
+    color: var(--color-primary);
+    font-size: 22px;
+}
+
+.confirmation-details {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.8;
 }
 
 @media (max-width: 767.98px) {

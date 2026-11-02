@@ -114,6 +114,8 @@
 <form asp-controller="Accounts"
       asp-action="Transfer"
       method="post"
+      data-sender-names="@string.Join(", ", Model.SenderCustomerNames)"
+      data-receiver-names="@string.Join(", ", Model.ReceiverCustomerNames)"
       onsubmit="return confirmTransfer(this);">
 
     <div asp-validation-summary="All" class="text-danger"></div>
