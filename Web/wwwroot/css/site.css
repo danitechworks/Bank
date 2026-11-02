@@ -54,6 +54,19 @@ h1, h2, h3, h4, h5, h6 {
     border-color: var(--color-primary);
 }
 
+.btn-primary:hover {
+    background-color: var(--color-sage);
+    border-color: var(--color-sage);
+    color: var(--color-heading);
+}
+
+.btn.btn-primary:active,
+.btn.btn-primary.show {
+    background-color: var(--color-sage);
+    border-color: var(--color-sage);
+    color: var(--color-heading);
+}
+
 /*Customer-Chart*/
 .customer-chart-card {
     max-width: 700px;
@@ -187,9 +200,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 #sidenavAccordion .nav-link.active .sb-nav-link-icon { color: #095369; }
 
+#layoutSidenav_content {
+    background-color: var(--color-background);
+    background-image: linear-gradient( to bottom, var(--color-background) 0px, var(--color-background) 250px, rgba(248, 250, 251, 0) 450px ), url('../images/background.png');
+    background-size: cover;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+}
+
 /* Homepage */
-
-
 .homepage-banner {
     background-image: url('../images/banner2.png');
     background-size: cover;
@@ -242,12 +261,40 @@ h1, h2, h3, h4, h5, h6 {
     background-color: #e2f0f3;
 }
 
-#layoutSidenav_content {
-    background-color: var(--color-background);
-    background-image: linear-gradient( to bottom, var(--color-background) 0px, var(--color-background) 250px, rgba(248, 250, 251, 0) 450px ), url('../images/background.png');
-    background-size: cover;
-    background-position: left bottom;
-    background-repeat: no-repeat;
+/* Customer Details */
+.customer-details-card .card-header {
+    color: #095369;
+    background-color: #e2f0f3;
+}
+
+.account-row > td {
+    background-color: #e2f0f3;
+}
+
+.account-link {
+    color: var(--color-primary-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.account-link:hover {
+    color: var(--color-heading);
+}
+
+.account-link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+.account-link i {
+    font-size: .75em;
+}
+
+.account-link-label {
+    font-size: 0.8rem;
+    font-weight: 400;
 }
 
 @media (max-width: 767.98px) {

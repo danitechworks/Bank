@@ -1,6 +1,6 @@
 ﻿@model Web.ViewModels.Accounts.AccountDetailsViewModel
 
-<h1>Account @Model.AccountId</h1>
+<h2>Account: @Model.AccountId</h2>
 <p>Balance: @Model.Balance.ToString("N2")</p>
 
 <table class="table">
@@ -52,7 +52,7 @@
                 type="button"
                 data-bs-toggle="dropdown"
                 aria-expanded="false">
-            Transactions
+            Perform Transactions
         </button>
 
         <ul class="dropdown-menu dropdown-menu-end">

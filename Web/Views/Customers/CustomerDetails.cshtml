@@ -3,14 +3,14 @@
     ViewData["Title"] = $"Customer Details — {Model.GivenName} {Model.Surname}";
 }
 
-<div class="card mb-4">
+<div class="card mb-4 customer-details-card">
     <div class="card-header">
         <i class="fas fa-user me-1"></i>
         Customer details
     </div>
     <div class="card-body">
         <dl class="row mb-0">
-            <dt class="col-sm-3">Customer number</dt>
+            <dt class="col-sm-3">Account number</dt>
             <dd class="col-sm-9">@Model.CustomerId</dd>
             <dt class="col-sm-3">Gender</dt>
             <dd class="col-sm-9">@Model.Gender</dd>
@@ -46,12 +46,15 @@
                     <tbody>
                         @foreach (var account in Model.Accounts)
                         {
-                            <tr>
+                            <tr class="account-row">
                                 <td>
-                                    <a asp-controller="Accounts"
+                                    <a class="account-link"
+                                       asp-controller="Accounts"
                                        asp-action="AccountDetails"
                                        asp-route-id="@account.AccountId">
-                                        @account.AccountId
+                                        @account.AccountId    
+                                        <span class="account-link-label">View Transactions</span>
+                                        <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
                                     </a>
                                 </td>
                                 <td class="text-end">
