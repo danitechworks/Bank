@@ -42,7 +42,11 @@
     </div>
 }
 
-<form asp-controller="Accounts" asp-action="Withdrawal" method="post" onsubmit="return confirmTransaction(this, 'withdrawal');">
+<form asp-controller="Accounts" 
+    asp-action="Withdrawal" 
+    method="post" 
+    data-customer-names="@string.Join(", ", Model.CustomerNames)" 
+    onsubmit="return confirmTransaction(this, 'withdrawal');">
     <div asp-validation-summary="All" class="text-danger"></div>
 
     <input asp-for="AccountId" type="hidden" />

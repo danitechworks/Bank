@@ -370,6 +370,30 @@ h1, h2, h3, h4, h5, h6 {
     padding: 16px;
 }
 
+/* Transaction Confirmation */
+.transaction-confirmation {
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    box-shadow: 0 12px 40px rgba(18, 59, 80, .2);
+}
+
+.confirmation-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #e5f3e9;
+    color: var(--color-primary);
+    font-size: 22px;
+}
+
+.confirmation-details {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
 @media (max-width: 767.98px) {
     .nordhaven-search { display: none; }
     .nordhaven-user-info { display: none; }

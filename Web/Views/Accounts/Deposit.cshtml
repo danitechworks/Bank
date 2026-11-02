@@ -50,7 +50,11 @@
         </div>
     }
 
-    <form asp-controller="Accounts" asp-action="Deposit" method="post" onsubmit="return confirmTransaction(this, 'deposit');">
+    <form asp-controller="Accounts" 
+            asp-action="Deposit" 
+            method="post" 
+            data-customer-names="@string.Join(", ", Model.CustomerNames)"
+            onsubmit="return confirmTransaction(this, 'deposit');">
         <div asp-validation-summary="All" class="text-danger"></div>
 
         <input asp-for="AccountId" type="hidden" />
