@@ -53,6 +53,16 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 0 0 0.2rem rgba(132, 169, 140, .25);
 }
 
+.pagination {
+    --bs-pagination-color: var(--color-primary-dark);
+    --bs-pagination-hover-color: var(--color-primary-dark);
+    --bs-pagination-hover-bg: var(--color-primary-light);
+    --bs-pagination-focus-color: var(--color-primary-dark);
+    --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgba(14, 124, 123, .2);
+    --bs-pagination-active-bg: var(--color-primary-dark);
+    --bs-pagination-active-border-color: var(--color-primary-dark);
+}
+
 /* Primary buttons */
 .btn-primary {
     background-color: var(--color-primary);

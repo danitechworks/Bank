@@ -1,12 +1,11 @@
 ﻿@model Web.ViewModels.Customers.CustomerSearchViewModel
 
-@{
-    ViewData["Title"] = "Search Customers";
-    var hasSearch = !string.IsNullOrWhiteSpace(Model.Name)
-        || !string.IsNullOrWhiteSpace(Model.City);
+@{var hasSearch = !string.IsNullOrWhiteSpace(Model.Name) || !string.IsNullOrWhiteSpace(Model.City);
 }
 
-<div class="card mb-4">
+<h2>Search Customers</h2>
+
+<div class="card mb-4 mb-4 customer-details-card">
     <div class="card-header">
         <i class="fas fa-search me-1"></i>
         Search by name or city
@@ -43,7 +42,7 @@
 
 @if (hasSearch)
 {
-    <div class="card mb-4">
+    <div class="card mb-4 mb-4 customer-details-card">
         <div class="card-header">
             <i class="fas fa-users me-1"></i>
             Search results
@@ -72,10 +71,13 @@
                             {
                                 <tr>
                                     <td>
-                                        <a asp-controller="Customers"
-                                           asp-action="CustomerDetails"
-                                           asp-route-id="@customer.CustomerId">
+                                        <a class="account-link"
+                                            asp-controller="Customers"
+                                            asp-action="CustomerDetails"
+                                            asp-route-id="@customer.CustomerId">
                                             @customer.CustomerId
+                                            <span class="account-link-label">View Details</span>
+                                            <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
                                         </a>
                                     </td>
                                     <td>@customer.NationalId</td>
