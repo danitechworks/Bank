@@ -7,5 +7,6 @@
 
         public bool HasMore { get; set; }
         public List<AccountTransactionViewModel> Transactions { get; set; } = new();
+        public List<string> CustomerNames { get; set; } = new();
     }
 }

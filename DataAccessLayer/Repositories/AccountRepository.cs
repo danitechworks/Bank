@@ -31,8 +31,17 @@ namespace DataAccessLayer.Repositories
                     Balance = a.Balance,
                 })
                 .SingleOrDefaultAsync();
+
             if (account is null)
                 return null;
+
+            account.CustomerNames = await _context.Dispositions
+                .AsNoTracking()
+                .Where(d => d.AccountId == id)
+                .Select(d => d.Customer.Givenname + " " + d.Customer.Surname)
+                .Distinct()
+                .ToListAsync();
+
             account.Transactions = await _context.Transactions
                 .AsNoTracking()
                 .Where(t => t.AccountId == id)
