@@ -1,46 +1,48 @@
 ﻿@model Web.ViewModels.Accounts.AccountDetailsViewModel
 
-<h1>Account @Model.AccountId</h1>
+<h2>Account: @Model.AccountId - @string.Join(", ", Model.CustomerNames)</h2>
 <p>Balance: @Model.Balance.ToString("N2")</p>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Date</th>
-            <th>Type</th>
-            <th>Operation</th>
-            <th>Amount</th>
-            <th>Balance</th>
-        </tr>
-    </thead>
-    <tbody id="transaction-rows">
-        @foreach (var transaction in Model.Transactions)
-        {
-            <tr>
-                <td>@transaction.Date.ToString("yyyy-MM-dd")</td>
-                <td>@transaction.Type</td>
-                <td>@transaction.Operation</td>
-                <td>@transaction.Amount.ToString("N2")</td>
-                <td>@transaction.Balance.ToString("N2")</td>
-
+<div class="card mb-4 transactions-card">
+    <table class="table">
+        <thead>
+            <tr class="transactions-row">
+                <th>Date</th>
+                <th>Type</th>
+                <th>Operation</th>
+                <th>Amount</th>
+                <th>Balance</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody id="transaction-rows">
+            @foreach (var transaction in Model.Transactions)
+            {
+                <tr>
+                    <td>@transaction.Date.ToString("yyyy-MM-dd")</td>
+                    <td>@transaction.Type</td>
+                    <td>@transaction.Operation</td>
+                    <td>@transaction.Amount.ToString("N2")</td>
+                    <td>@transaction.Balance.ToString("N2")</td>
 
-@if (Model.HasMore)
-{
-    <button id="load-more"
-            type="button"
-            class="btn btn-primary"
-            data-url="@Url.Action("Transactions", "Accounts",
-                                  new { id = Model.AccountId })"
-            data-next-page="2">
-        Load more
-    </button>
-}
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
 
-<p id="transaction-error" role="alert" class="text-danger"></p>
+    @if (Model.HasMore)
+    {
+        <button id="load-more"
+                type="button"
+                class="btn btn-primary"
+                data-url="@Url.Action("Transactions", "Accounts",
+                                      new { id = Model.AccountId })"
+                data-next-page="2">
+            Load more
+        </button>
+    }
+
+    <p id="transaction-error" role="alert" class="text-danger"></p>
 
 @section Scripts {
     <script src="~/js/account-transactions.js"
@@ -52,7 +54,7 @@
                 type="button"
                 data-bs-toggle="dropdown"
                 aria-expanded="false">
-            Transactions
+            Perform Transactions
         </button>
 
         <ul class="dropdown-menu dropdown-menu-end">

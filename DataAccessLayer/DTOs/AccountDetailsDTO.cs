@@ -11,6 +11,7 @@ namespace DataAccessLayer.DTOs
 
         public bool HasMore { get; set; }
         public List<AccountTransactionDTO> Transactions { get; set; } = new();
+        public List<string> CustomerNames { get; set; } = new();
 
     }
 }
