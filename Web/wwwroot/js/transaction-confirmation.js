@@ -7,8 +7,10 @@
         return false;
     }
 
-    const operation =
-        operationSelect.options[operationSelect.selectedIndex].text;
+    const operation = operationSelect.tagName === "SELECT"
+        ? operationSelect.options[operationSelect.selectedIndex].text
+        : form.querySelector(".operation-dropdown [data-bs-toggle]")
+            .textContent.trim();
 
     return confirm(
         `Confirm ${transactionType}\n\n` +
@@ -21,6 +23,17 @@
 
 function confirmTransfer(form) {
     if (!form.checkValidity()) {
+        form.reportValidity();
+        return false;
+    }
+
+    if (!operationSelect.value) {
+        const error = form.querySelector('[data-valmsg-for="Operation"]');
+        if (error) {
+            error.textContent = "Select an operation.";
+        }
+
+        form.querySelector(".operation-dropdown [data-bs-toggle]")?.focus();
         return false;
     }
 
