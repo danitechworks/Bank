@@ -401,6 +401,38 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.8;
 }
 
+/* Transfer */
+.transfer-card {
+    background-color: rgba(255, 255, 255, .85);
+    border-color: var(--color-border);
+    border-radius: var(--card-radius);
+}
+
+.transfer-card .card-header {
+    background-color: #e2f0f3;
+    color: #095369;
+    font-weight: 600;
+}
+
+.transfer-card .card-body {
+    padding: 20px;
+}
+
+.transfer-account-summary {
+    padding: 12px 0;
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.transfer-account-summary + .transfer-account-summary {
+    border-top: 1px solid var(--color-border);
+}
+
+.transfer-account-summary strong {
+    color: var(--color-heading);
+}
+
 @media (max-width: 767.98px) {
     .nordhaven-search { display: none; }
     .nordhaven-user-info { display: none; }
