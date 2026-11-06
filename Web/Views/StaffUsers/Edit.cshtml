@@ -58,7 +58,7 @@
         }
         else
         {
-            <p class="text-muted mb-3">Select a staff account to view its username and email and change its role.</p>
+            <p class="text-muted mb-3">Select a staff account to change its sign-in address or role.</p>
         }
 
         <form asp-action="Edit" asp-route-id="@Model.UserId" method="post">
@@ -68,17 +68,14 @@
             @* Disable the account fields until a staff user is selected. *@
             <fieldset disabled="@(!hasSelectedUser)">
                 <div class="mb-3">
-                    <label asp-for="UserName" class="form-label">
-                        <i class="fas fa-user form-label-icon me-2" aria-hidden="true"></i>Username
-                    </label>
-                    <input asp-for="UserName" class="form-control" readonly />
-                </div>
-
-                <div class="mb-3">
                     <label asp-for="Email" class="form-label">
-                        <i class="fas fa-envelope form-label-icon me-2" aria-hidden="true"></i>Email
+                        <i class="fas fa-envelope form-label-icon me-2" aria-hidden="true"></i>Username / Email
                     </label>
-                    <input asp-for="Email" type="email" class="form-control" readonly />
+                    <input asp-for="Email" type="email" class="form-control" required aria-describedby="sign-in-address-help" />
+                    <div id="sign-in-address-help" class="form-text">
+                        Changing this address updates both fields. The user must confirm the new address before signing in again.
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
