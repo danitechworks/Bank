@@ -218,6 +218,13 @@ h1, h2, h3, h4, h5, h6 {
 
 #sidenavAccordion .sb-sidenav-menu { padding: 18px 12px; }
 #sidenavAccordion .sb-sidenav-menu .nav { gap: 6px; }
+#sidenavAccordion .sidebar-role {
+    padding: 4px 10px 0;
+    color: var(--color-primary-dark);
+    font-size: 20px;
+    font-weight: 700;
+}
+
 #sidenavAccordion .sb-sidenav-menu-heading {
     color: #718598;
     font-size: 16px;
@@ -254,6 +261,14 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: 3px;
 }
 #sidenavAccordion .nav-link.active .sb-nav-link-icon { color: #095369; }
+#sidenavAccordion .sidebar-placeholder,
+#sidenavAccordion .sidebar-placeholder .sb-nav-link-icon {
+    color: var(--color-text-muted);
+}
+#sidenavAccordion .sidebar-placeholder:hover {
+    background: transparent;
+    color: var(--color-text-muted);
+}
 
 #layoutSidenav_content {
     background-color: var(--color-background);
