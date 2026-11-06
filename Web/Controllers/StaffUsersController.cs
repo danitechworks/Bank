@@ -38,4 +38,32 @@ public class StaffUsersController : Controller
 
         return View(model);
     }
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(
+    string? id,
+    CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return BadRequest();
+        }
+
+        var user = await _staffUserService.GetByIdAsync(id, cancellationToken);
+
+        if (user is null)
+        {
+            return NotFound();
+        }
+
+        var model = _mapper.Map<StaffUserEditViewModel>(user);
+
+        if (model.Roles.Count == 1 &&
+            (model.Roles[0] == "Admin" || model.Roles[0] == "Cashier"))
+        {
+            model.SelectedRole = model.Roles[0];
+        }
+
+        return View(model);
+    }
 }
