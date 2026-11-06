@@ -17,14 +17,14 @@
               method="get">
             <div class="row g-3">
                 <div class="col-md-5">
-                    <label asp-for="Name" class="form-label"></label>
+                    <label asp-for="Name" class="form-label"><i class="fas fa-user form-label-icon me-2" aria-hidden="true"></i>@Html.DisplayNameFor(model => model.Name)</label>
                     <input asp-for="Name"
                            class="form-control"
                            placeholder="Given name or surname" />
                 </div>
 
                 <div class="col-md-5">
-                    <label asp-for="City" class="form-label"></label>
+                    <label asp-for="City" class="form-label"><i class="fas fa-location-dot form-label-icon me-2" aria-hidden="true"></i>@Html.DisplayNameFor(model => model.City)</label>
                     <input asp-for="City"
                            class="form-control"
                            placeholder="City" />

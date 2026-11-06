@@ -1,119 +1,90 @@
 ﻿@model Web.ViewModels.Accounts.TransferViewModel
 
-@{
-    ViewData["Title"] = "Transfer";
-}
-
-<form asp-controller="Accounts"
-      asp-action="Transfer"
-      method="get"
-      class="mb-3">
-
-    <input type="hidden"
-           name="receiverId"
-           value="@Model.ReceiverAccountId" />
-
-    <label for="lookup-sender" class="form-label">
-        Find sender account
-    </label>
-
-    <div class="input-group">
-        <input id="lookup-sender"
-               data-account-lookup
-               name="id"
-               value="@(Model.SenderAccountId > 0 ? Model.SenderAccountId : (int?)null)"
-               type="number"
-               min="1"
-               step="1"
-               required
-               class="form-control" />
-
-        <button type="submit" class="btn btn-secondary">
-            Find account
-        </button>
-
-    </div>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Transfer</h2>
 
     <a asp-controller="Customers"
        asp-action="CustomerSearch"
-       class="d-inline-block mt-2">
-        Find an account through customer search
+       class="btn btn-secondary">
+        Search for Customer
     </a>
-</form>
+</div>
+
+<div class="row g-3 align-items-stretch">
+    <div class="col-12 col-lg-7">
+        <div class="card transfer-card h-100">
+            <div class="card-header"><i class="fas fa-arrow-right-arrow-left me-2" aria-hidden="true"></i>Transfer Details</div>
+            <div class="card-body">
+                <form asp-controller="Accounts"
+                      asp-action="Transfer"
+                      method="get"
+                      class="mb-3">
+
+                    <input type="hidden"
+                           name="receiverId"
+                           value="@Model.ReceiverAccountId" />
+
+                    <label for="lookup-sender" class="form-label">
+                        <i class="fas fa-wallet form-label-icon me-2" aria-hidden="true"></i>
+                        Enter Sender Account
+                    </label>
+
+                    <div class="input-group">
+                        <input id="lookup-sender"
+                               data-account-lookup
+                               name="id"
+                               value="@(Model.SenderAccountId > 0 ? Model.SenderAccountId : (int?)null)"
+                               type="number"
+                               min="1"
+                               step="1"
+                               required
+                               class="form-control" 
+                               placeholder="Account ID"/>
+
+                        <button type="submit" class="btn btn-secondary">
+                            Select Account
+                        </button>
+                    </div>
+                </form>
 
 
-@if (Model.SenderCustomerNames.Count > 0)
-{
-    <div class="alert alert-info">
-        <strong>Sender account:</strong> @Model.SenderAccountId
-        <br />
+                <form asp-controller="Accounts"
+                      asp-action="Transfer"
+                      method="get"
+                      class="mb-3">
 
-        <strong>Customer(s):</strong>
-        @string.Join(", ", Model.SenderCustomerNames)
+                    <input type="hidden"
+                           name="id"
+                           value="@Model.SenderAccountId" />
 
-        <span class="ms-3">
-            <strong>Balance:</strong>
-            @Model.SenderBalance.ToString("N2")
-        </span>
-    </div>
-}
+                    <label for="lookup-receiver" class="form-label">
+                        <i class="fas fa-wallet form-label-icon me-2" aria-hidden="true"></i>
+                        Enter Receiver Account
+                    </label>
 
-<form asp-controller="Accounts"
-      asp-action="Transfer"
-      method="get"
-      class="mb-3">
+                    <div class="input-group">
+                        <input id="lookup-receiver"
+                               data-account-lookup
+                               name="receiverId"
+                               value="@(Model.ReceiverAccountId > 0 ? Model.ReceiverAccountId : (int?)null)"
+                               type="number"
+                               min="1"
+                               step="1"
+                               required
+                               class="form-control" 
+                               placeholder="Account ID"/>
 
-    <input type="hidden"
-           name="id"
-           value="@Model.SenderAccountId" />
-
-    <label for="lookup-receiver" class="form-label">
-        Find receiver account
-    </label>
-
-    <div class="input-group">
-        <input id="lookup-receiver"
-               data-account-lookup
-               name="receiverId"
-               value="@(Model.ReceiverAccountId > 0 ? Model.ReceiverAccountId : (int?)null)"
-               type="number"
-               min="1"
-               step="1"
-               required
-               class="form-control" />
-
-        <button type="submit" class="btn btn-secondary">
-            Find account
-        </button>
-    </div>
-    <a asp-controller="Customers"
-           asp-action="CustomerSearch"
-           class="d-inline-block mt-2">
-           Find an account through customer search
-        </a>
-</form>
-
-@if (Model.ReceiverCustomerNames.Count > 0)
-{
-    <div class="alert alert-info">
-        <strong>Receiver account:</strong> @Model.ReceiverAccountId
-        <br />
-
-        <strong>Customer(s):</strong>
-        @string.Join(", ", Model.ReceiverCustomerNames)
-
-        <span class="ms-3">
-            <strong>Balance:</strong>
-            @Model.ReceiverBalance.ToString("N2")
-        </span>
-    </div>
-}
-
-<div asp-validation-summary="All" class="text-danger"></div>
+                        <button type="submit" class="btn btn-secondary">
+                            Select Account
+                        </button>
+                    </div>
+                </form>
+                <div asp-validation-summary="All" class="text-danger"></div>
 
 <form asp-controller="Accounts"
       asp-action="Transfer"
       method="post"
+       id="transfer-form"
       data-sender-names="@string.Join(", ", Model.SenderCustomerNames)"
       data-receiver-names="@string.Join(", ", Model.ReceiverCustomerNames)"
       onsubmit="return confirmTransfer(this);">
@@ -124,7 +95,7 @@
     <input asp-for="ReceiverAccountId" type="hidden" />
 
     <div class="mb-3">
-        <label asp-for="Amount" class="form-label"></label>
+        <label asp-for="Amount" class="form-label"><i class="fas fa-coins form-label-icon me-2" aria-hidden="true"></i>@Html.DisplayNameFor(model => model.Amount)</label>
         <input asp-for="Amount"
                class="form-control"
                type="number"
@@ -134,16 +105,64 @@
         <span asp-validation-for="Amount" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">
-        Transfer
-    </button>
-
-    <a asp-controller="Customers"
-       asp-action="CustomerSearch"
-       class="btn btn-secondary">
-        Cancel
-    </a>
 </form>
+            </div> 
+        </div>  
+    </div>   
+    <div class="col-12 col-lg-5">
+        <div class="card transfer-card h-100">
+            <div class="card-header"><i class="fas fa-circle-info me-2" aria-hidden="true"></i>Transfer Information</div>
+            <div class="card-body">
+                
+                @if (Model.SenderCustomerNames.Count > 0)
+                {
+                    <div class="transfer-account-summary">
+                        <div class="transfer-summary-content">
+                            <span class="icon-badge icon-badge-sender" aria-hidden="true">                                
+                            </span>
+                            <div>
+                                <strong>Sender</strong>
+                                <div>@string.Join(", ", Model.SenderCustomerNames)</div>
+                                <div>Account: @Model.SenderAccountId</div>
+                                <div>Balance: @Model.SenderBalance.ToString("N2") kr</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                @if (Model.ReceiverCustomerNames.Count > 0)
+                {
+                    <div class="transfer-account-summary">
+                        <div class="transfer-summary-content">
+                            <span class="icon-badge icon-badge-receiver" aria-hidden="true"">
+                            </span>
+                            <div>
+                                <strong>Receiver</strong> @Model.ReceiverAccountId
+                                <div>@string.Join(", ", Model.ReceiverCustomerNames)</div>
+                                <div>Account: @Model.ReceiverAccountId</div>
+                                <div>Balance: @Model.ReceiverBalance.ToString("N2") kr</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                <div class="transfer-account-summary">
+                    <strong>Amount</strong>
+                    <div id="transfer-amount-preview">—</div>
+                </div>
+            </div>
+            <div class="card-body flex-grow-0 pt-0 d-flex flex-wrap gap-2">
+                <button type="submit" form="transfer-form" class="btn btn-primary">
+                    Transfer
+                </button>
+                <a asp-controller="Customers"
+                   asp-action="CustomerSearch"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
@@ -153,4 +172,6 @@
 
     <script src="~/js/transaction-confirmation.js"
             asp-append-version="true"></script>
+    <script src="~/js/transfer-amount-preview.js"
+        asp-append-version="true"></script>
 }
