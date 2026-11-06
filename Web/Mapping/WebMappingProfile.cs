@@ -3,6 +3,7 @@ using DataAccessLayer.DTOs;
 using Web.ViewModels.Home;
 using Web.ViewModels.Customers;
 using Web.ViewModels.Accounts;
+using Web.ViewModels.StaffUsers;
 
 namespace Web.Mapping
 {
@@ -20,6 +21,8 @@ namespace Web.Mapping
             CreateMap<DepositViewModel, DepositDTO>();
             CreateMap<WithdrawalViewModel, WithdrawalDTO>();
             CreateMap<TransferViewModel, TransferDTO>();
+            CreateMap<StaffUserSearchResultDTO, StaffUserSearchResultViewModel>();
+            CreateMap<StaffUserSearchViewModel, StaffUserSearchResultDTO>();
         }
     }
 }
