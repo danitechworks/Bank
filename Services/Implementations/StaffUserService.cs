@@ -13,10 +13,15 @@ public class StaffUserService : IStaffUserService
         _repository = repository;
     }
 
-    public Task<List<StaffUserSearchResultDTO>> SearchAsync(
-        string searchTerm,
-        CancellationToken cancellationToken = default)
+    public Task<List<StaffUserSearchResultDTO>> SearchAsync(string searchTerm, CancellationToken cancellationToken = default)
     {
         return _repository.SearchAsync(searchTerm, cancellationToken);
     }
+
+    public Task<StaffUserEditDTO?> GetByIdAsync(string userId, CancellationToken cancellationToken = default)
+    {
+        return _repository.GetByIdAsync(userId, cancellationToken);
+    }
+
+
 }
