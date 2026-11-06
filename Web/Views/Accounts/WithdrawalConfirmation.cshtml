@@ -1,52 +1,50 @@
 ﻿@model Web.ViewModels.Accounts.WithdrawalConfirmationViewModel
 
-@{
-    ViewData["Title"] = "Withdrawal confirmation";
-}
+<h2>Withdrawal confirmation</h2>
 
-<h1>Withdrawal confirmation</h1>
+<div class="card mb-4 deposit-card">
+    <div class="alert alert-success" role="status">
+        The withdrawal was completed successfully.
+    </div>
 
-<div class="alert alert-success" role="status">
-    The withdrawal was completed successfully.
-</div>
+    <p>
+        <strong>Account:</strong> @Model.AccountId
+    </p>
 
-<p>
-    <strong>Account:</strong> @Model.AccountId
-</p>
+    <p>
+        <strong>Customer(s):</strong>
+        @string.Join(", ", Model.CustomerNames)
 
-<p>
-    <strong>Customer(s):</strong>
-    @string.Join(", ", Model.CustomerNames)
+        <span class="ms-3">
+            <strong>Balance after withdrawal:</strong>
+            @Model.Balance.ToString("N2")
+        </span>
+    </p>
 
-    <span class="ms-3">
-        <strong>Balance after withdrawal:</strong>
-        @Model.Balance.ToString("N2")
-    </span>
-</p>
-
-<div class="table-responsive">
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Transaction ID</th>
-                <th>Date</th>
-                <th>Type</th>
-                <th>Operation</th>
-                <th>Amount</th>
-                <th>Balance</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>@Model.TransactionId</td>
-                <td>@Model.Date.ToString("yyyy-MM-dd")</td>
-                <td>@Model.Type</td>
-                <td>@Model.Operation</td>
-                <td>@Model.Amount.ToString("N2")</td>
-                <td>@Model.Balance.ToString("N2")</td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Operation</th>
+                    <th>Amount</th>
+                    <th>Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Model.TransactionId</td>
+                    <td>@Model.Date.ToString("yyyy-MM-dd")</td>
+                    <td>@Model.Type</td>
+                    <td>@Model.Operation</td>
+                    <td>@Model.Amount.ToString("N2")</td>
+                    <td>@Model.Balance.ToString("N2")</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <a asp-action="AccountDetails"
