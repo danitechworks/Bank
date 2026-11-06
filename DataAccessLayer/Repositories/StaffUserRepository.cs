@@ -2,6 +2,8 @@
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using System.Data;
 
 namespace DataAccessLayer.Repositories
 {
@@ -9,9 +11,14 @@ namespace DataAccessLayer.Repositories
     {
         private readonly BankDbContext _context;
 
-        public StaffUserRepository(BankDbContext context)
+        private readonly UserManager<IdentityUser> _userManager;
+
+        public StaffUserRepository(
+            BankDbContext context,
+            UserManager<IdentityUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         public async Task<List<StaffUserSearchResultDTO>> SearchAsync(
@@ -68,6 +75,81 @@ namespace DataAccessLayer.Repositories
                     ).ToList()
                 })
                 .SingleOrDefaultAsync(cancellationToken);
+        }
+
+        public async Task<IdentityResult> UpdateAsync(
+    string userId,
+    string email,
+    string selectedRole,
+    CancellationToken cancellationToken = default)
+        {
+            if (selectedRole != "Admin" && selectedRole != "Cashier")
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "Select Administrator or Cashier."
+                });
+            }
+
+            await using var transaction = await _context.Database.BeginTransactionAsync(
+                IsolationLevel.Serializable, cancellationToken);
+
+            var user = await _userManager.FindByIdAsync(userId);
+
+            if (user is null)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "This staff account could not be found."
+                });
+            }
+
+            if (!string.Equals(user.Email, email.Trim(), StringComparison.OrdinalIgnoreCase))
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "Email changes require verification. Leave the email unchanged to update the role."
+                });
+            }
+
+            var currentRoles = await _userManager.GetRolesAsync(user);
+            var roleToRemove = selectedRole == "Admin" ? "Cashier" : "Admin";
+
+            if (roleToRemove == "Admin" && currentRoles.Contains("Admin"))
+            {
+                var administrators = await _userManager.GetUsersInRoleAsync("Admin");
+
+                if (!administrators.Any(admin => admin.Id != user.Id))
+                {
+                    return IdentityResult.Failed(new IdentityError
+                    {
+                        Description = "Assign another administrator before changing this user's role."
+                    });
+                }
+            }
+
+            if (!currentRoles.Contains(selectedRole))
+            {
+                var result = await _userManager.AddToRoleAsync(user, selectedRole);
+
+                if (!result.Succeeded)
+                {
+                    return result;
+                }
+            }
+
+            if (currentRoles.Contains(roleToRemove))
+            {
+                var result = await _userManager.RemoveFromRoleAsync(user, roleToRemove);
+
+                if (!result.Succeeded)
+                {
+                    return result;
+                }
+            }
+
+            await transaction.CommitAsync(cancellationToken);
+            return IdentityResult.Success;
         }
     }
 }

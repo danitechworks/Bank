@@ -92,21 +92,17 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Primary buttons */
 .btn-primary {
-    background-color: var(--color-primary);
-    border-color: var(--color-primary);
-}
-
-.btn-primary:hover {
-    background-color: var(--color-sage);
-    border-color: var(--color-sage);
-    color: var(--color-heading);
-}
-
-.btn.btn-primary:active,
-.btn.btn-primary.show {
-    background-color: var(--color-sage);
-    border-color: var(--color-sage);
-    color: var(--color-heading);
+    --bs-btn-bg: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-color: var(--color-heading);
+    --bs-btn-hover-bg: var(--color-sage);
+    --bs-btn-hover-border-color: var(--color-sage);
+    --bs-btn-active-color: var(--color-heading);
+    --bs-btn-active-bg: var(--color-sage);
+    --bs-btn-active-border-color: var(--color-sage);
+    --bs-btn-disabled-bg: var(--color-primary);
+    --bs-btn-disabled-border-color: var(--color-primary);
+    --bs-btn-focus-shadow-rgb: 14, 124, 123;
 }
 
 .btn-secondary {

@@ -34,10 +34,17 @@
                     </span>
                     Find User
                 </a>
-                <span class="nav-link sidebar-placeholder" aria-disabled="true">
-                    <span class="sb-nav-link-icon"><i class="fas fa-user-pen" aria-hidden="true"></i></span>
+                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "StaffUsers"
+                     && ViewContext.RouteData.Values["action"]?.ToString() == "Edit"
+                     ? "active" : "")"
+                   asp-area=""
+                   asp-controller="StaffUsers"
+                   asp-action="Edit">
+                    <span class="sb-nav-link-icon">
+                        <i class="fas fa-user-pen" aria-hidden="true"></i>
+                    </span>
                     Update User
-                </span>
+                </a>
                 <span class="nav-link sidebar-placeholder" aria-disabled="true">
                     <span class="sb-nav-link-icon"><i class="fas fa-user-minus" aria-hidden="true"></i></span>
                     Delete User

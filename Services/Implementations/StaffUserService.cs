@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer.DTOs;
 using DataAccessLayer.Interfaces;
+using Microsoft.AspNetCore.Identity;
 using Services.Interfaces;
 
 namespace Services.Implementations;
@@ -23,5 +24,8 @@ public class StaffUserService : IStaffUserService
         return _repository.GetByIdAsync(userId, cancellationToken);
     }
 
-
+    public Task<IdentityResult> UpdateAsync(string userId, string email, string selectedRole, CancellationToken cancellationToken = default)
+    {
+        return _repository.UpdateAsync(userId, email, selectedRole, cancellationToken);
+    }
 }

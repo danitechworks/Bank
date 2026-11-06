@@ -53,9 +53,12 @@
                                     <td>@(user.Roles.Count > 0 ? string.Join(", ", user.Roles) : "No role assigned")</td>
                                     <td>@(user.IsLockedOut ? "Locked out" : "Not locked out")</td>
                                     <td class="text-end text-nowrap">
-                                        <button type="button" class="btn btn-sm btn-secondary" disabled>
+                                        <a asp-controller="StaffUsers"
+                                           asp-action="Edit"
+                                           asp-route-id="@user.UserId"
+                                           class="btn btn-sm btn-secondary">
                                             <i class="fas fa-user-pen me-1" aria-hidden="true"></i>Update
-                                        </button>
+                                        </a>
 
                                         <button type="button" class="btn btn-sm btn-outline-danger ms-1" disabled>
                                             <i class="fas fa-trash me-1" aria-hidden="true"></i>Delete

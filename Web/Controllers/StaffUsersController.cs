@@ -23,6 +23,90 @@ public class StaffUsersController : Controller
         string? searchTerm,
         CancellationToken cancellationToken)
     {
+        return View(await SearchAsync(searchTerm, cancellationToken));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(
+        string? searchTerm,
+        string? id,
+        CancellationToken cancellationToken)
+    {
+        var model = new StaffUserEditViewModel();
+
+        if (!string.IsNullOrWhiteSpace(id))
+        {
+            var user = await _staffUserService.GetByIdAsync(id, cancellationToken);
+
+            if (user is null)
+            {
+                return NotFound();
+            }
+
+            model = _mapper.Map<StaffUserEditViewModel>(user);
+
+            if (model.Roles.Count == 1 &&
+                (model.Roles[0] == "Admin" || model.Roles[0] == "Cashier"))
+            {
+                model.SelectedRole = model.Roles[0];
+            }
+        }
+
+        model.Search = await SearchAsync(searchTerm, cancellationToken);
+
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(
+        [FromRoute] string? id,
+        [FromForm] string? selectedRole)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return BadRequest();
+        }
+
+        var cancellationToken = HttpContext.RequestAborted;
+        var user = await _staffUserService.GetByIdAsync(id, cancellationToken);
+
+        if (user is null)
+        {
+            return NotFound();
+        }
+
+        var model = _mapper.Map<StaffUserEditViewModel>(user);
+        model.SelectedRole = selectedRole;
+
+        if (selectedRole != "Admin" && selectedRole != "Cashier")
+        {
+            ModelState.AddModelError(
+                nameof(model.SelectedRole), "Select Administrator or Cashier.");
+
+            return View(model);
+        }
+
+        var result = await _staffUserService.UpdateAsync(
+            user.UserId, user.Email ?? string.Empty, selectedRole, cancellationToken);
+
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+
+            return View(model);
+        }
+
+        return RedirectToAction(nameof(Edit), new { id = user.UserId });
+    }
+
+    private async Task<StaffUserSearchViewModel> SearchAsync(
+        string? searchTerm,
+        CancellationToken cancellationToken)
+    {
         var model = new StaffUserSearchViewModel
         {
             SearchTerm = searchTerm?.Trim() ?? string.Empty
@@ -36,34 +120,6 @@ public class StaffUsersController : Controller
             model.Results = _mapper.Map<List<StaffUserSearchResultViewModel>>(results);
         }
 
-        return View(model);
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> Edit(
-    string? id,
-    CancellationToken cancellationToken)
-    {
-        if (string.IsNullOrWhiteSpace(id))
-        {
-            return BadRequest();
-        }
-
-        var user = await _staffUserService.GetByIdAsync(id, cancellationToken);
-
-        if (user is null)
-        {
-            return NotFound();
-        }
-
-        var model = _mapper.Map<StaffUserEditViewModel>(user);
-
-        if (model.Roles.Count == 1 &&
-            (model.Roles[0] == "Admin" || model.Roles[0] == "Cashier"))
-        {
-            model.SelectedRole = model.Roles[0];
-        }
-
-        return View(model);
+        return model;
     }
 }

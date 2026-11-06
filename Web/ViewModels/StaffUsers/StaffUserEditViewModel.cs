@@ -7,4 +7,5 @@ public class StaffUserEditViewModel
     public string? Email { get; set; }
     public List<string> Roles { get; set; } = new();
     public string? SelectedRole { get; set; }
+    public StaffUserSearchViewModel Search { get; set; } = new();
 }
