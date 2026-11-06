@@ -1,0 +1,22 @@
+﻿using DataAccessLayer.DTOs;
+using DataAccessLayer.Interfaces;
+using Services.Interfaces;
+
+namespace Services.Implementations;
+
+public class StaffUserService : IStaffUserService
+{
+    private readonly IStaffUserRepository _repository;
+
+    public StaffUserService(IStaffUserRepository repository)
+    {
+        _repository = repository;
+    }
+
+    public Task<List<StaffUserSearchResultDTO>> SearchAsync(
+        string searchTerm,
+        CancellationToken cancellationToken = default)
+    {
+        return _repository.SearchAsync(searchTerm, cancellationToken);
+    }
+}

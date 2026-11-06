@@ -25,10 +25,15 @@
                     <span class="sb-nav-link-icon"><i class="fas fa-user-plus" aria-hidden="true"></i></span>
                     Register New User
                 </a>
-                <span class="nav-link sidebar-placeholder" aria-disabled="true">
-                    <span class="sb-nav-link-icon"><i class="fas fa-search" aria-hidden="true"></i></span>
+                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "StaffUsers" && ViewContext.RouteData.Values["action"]?.ToString() == "Find" ? "active" : "")"
+                   asp-area=""
+                   asp-controller="StaffUsers"
+                   asp-action="Find">
+                    <span class="sb-nav-link-icon">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                    </span>
                     Find User
-                </span>
+                </a>
                 <span class="nav-link sidebar-placeholder" aria-disabled="true">
                     <span class="sb-nav-link-icon"><i class="fas fa-user-pen" aria-hidden="true"></i></span>
                     Update User

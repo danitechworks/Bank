@@ -21,6 +21,7 @@ namespace Services.DependencyInjection
             services.AddScoped<ICustomerService, CustomerService>();
             services.AddScoped<IStatisticsService, StatisticsService>();
             services.AddScoped<IApplicationInitializer, ApplicationInitializer>();
+            services.AddScoped<IStaffUserService, StaffUserService>();
 
             return services;
         }
