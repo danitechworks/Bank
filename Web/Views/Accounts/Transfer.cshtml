@@ -13,7 +13,7 @@
 <div class="row g-3 align-items-stretch">
     <div class="col-12 col-lg-7">
         <div class="card transfer-card h-100">
-            <div class="card-header">Transfer Details</div>
+            <div class="card-header"><i class="fas fa-arrow-right-arrow-left me-2" aria-hidden="true"></i>Transfer Details</div>
             <div class="card-body">
                 <form asp-controller="Accounts"
                       asp-action="Transfer"
@@ -25,6 +25,7 @@
                            value="@Model.ReceiverAccountId" />
 
                     <label for="lookup-sender" class="form-label">
+                        <i class="fas fa-wallet form-label-icon me-2" aria-hidden="true"></i>
                         Enter Sender Account
                     </label>
 
@@ -57,6 +58,7 @@
                            value="@Model.SenderAccountId" />
 
                     <label for="lookup-receiver" class="form-label">
+                        <i class="fas fa-wallet form-label-icon me-2" aria-hidden="true"></i>
                         Enter Receiver Account
                     </label>
 
@@ -93,7 +95,7 @@
     <input asp-for="ReceiverAccountId" type="hidden" />
 
     <div class="mb-3">
-        <label asp-for="Amount" class="form-label"></label>
+        <label asp-for="Amount" class="form-label"><i class="fas fa-coins form-label-icon me-2" aria-hidden="true"></i>@Html.DisplayNameFor(model => model.Amount)</label>
         <input asp-for="Amount"
                class="form-control"
                type="number"
@@ -109,7 +111,7 @@
     </div>   
     <div class="col-12 col-lg-5">
         <div class="card transfer-card h-100">
-            <div class="card-header">Transfer Information</div>
+            <div class="card-header"><i class="fas fa-circle-info me-2" aria-hidden="true"></i>Transfer Information</div>
             <div class="card-body">
                 
                 @if (Model.SenderCustomerNames.Count > 0)

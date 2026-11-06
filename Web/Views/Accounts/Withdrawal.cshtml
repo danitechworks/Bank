@@ -1,7 +1,7 @@
 @model Web.ViewModels.Accounts.WithdrawalViewModel
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="mb-0">Withdrawal</h2>
+    <h2 class="mb-0"><i class="fas fa-circle-arrow-up me-2" aria-hidden="true"></i>Withdrawal</h2>
 
     <a asp-controller="Customers"
        asp-action="CustomerSearch"
@@ -16,6 +16,7 @@
           method="get"
           class="mb-3">
         <label for="lookup-account" class="form-label">
+            <i class="fas fa-wallet form-label-icon me-2" aria-hidden="true"></i>
             Enter Withdrawal Account
         </label>
 
@@ -58,7 +59,7 @@
         <input asp-for="AccountId" type="hidden" />
 
         <div class="mb-3">
-            <label for="operation-toggle" class="form-label">Operation</label>
+            <label for="operation-toggle" class="form-label"><i class="fas fa-list form-label-icon me-2" aria-hidden="true"></i>Operation</label>
 
             <input asp-for="Operation" type="hidden" />
             <div class="dropdown operation-dropdown mb-3">
@@ -96,7 +97,7 @@
         </div>
 
         <div class="mb-3">
-            <label asp-for="Amount" class="form-label"></label>
+            <label asp-for="Amount" class="form-label"><i class="fas fa-coins form-label-icon me-2" aria-hidden="true"></i>@Html.DisplayNameFor(model => model.Amount)</label>
             <input asp-for="Amount"
                    class="form-control"
                    type="number"
