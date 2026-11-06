@@ -1,97 +1,128 @@
-﻿@model Web.ViewModels.Accounts.WithdrawalViewModel
+@model Web.ViewModels.Accounts.WithdrawalViewModel
 
-@{
-    ViewData["Title"] = "Withdrawal";
-}
-
-<h1>Withdrawal</h1>
-
-<form asp-controller="Accounts"
-      asp-action="Withdrawal"
-      method="get"
-      class="mb-3">
-    <label for="lookup-account" class="form-label">
-        Find account
-    </label>
-
-        <div class="input-group">
-        <input id="lookup-account"
-               name="id"
-               value="@(Model.AccountId > 0 ? Model.AccountId : (int?)null)"
-               type="number"
-               min="1"
-               step="1"
-               required
-               class="form-control" />
-
-        <button type="submit" class="btn btn-secondary">
-            Enter account number
-        </button>
-    </div>
-</form>
-
-@if (Model.CustomerNames.Count > 0)
-{
-    <div class="alert alert-info">
-        <strong>Customer(s):</strong>
-        @string.Join(", ", Model.CustomerNames)
-
-        <span class="ms-3">
-            <strong>Balance:</strong> @Model.Balance.ToString("N2")
-        </span>
-    </div>
-}
-
-<form asp-controller="Accounts" 
-    asp-action="Withdrawal" 
-    method="post" 
-    data-customer-names="@string.Join(", ", Model.CustomerNames)" 
-    onsubmit="return confirmTransaction(this, 'withdrawal');">
-    <div asp-validation-summary="All" class="text-danger"></div>
-
-    <input asp-for="AccountId" type="hidden" />
-
-    <a asp-controller="Customers"
-       asp-action="CustomerSearch">
-        Find an account through customer search
-    </a>
-
-    <div class="mb-3">
-        <label asp-for="Operation" class="form-label"></label>
-        <select asp-for="Operation" class="form-select">
-            <option value="">Select an operation</option>
-            <option value="Credit Card Withdrawal">Credit Card Withdrawal</option>
-            <option value="Remittance to Another Bank">Remittance to Another Bank</option>
-            <option value="Withdrawal in Cash">Withdrawal in Cash</option>
-        </select>
-        <span asp-validation-for="Operation" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Amount" class="form-label"></label>
-        <input asp-for="Amount"
-               class="form-control"
-               type="number"
-               min="0.01"
-               step="0.01" />
-        <span asp-validation-for="Amount" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Withdraw</button>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Withdrawal</h2>
 
     <a asp-controller="Customers"
        asp-action="CustomerSearch"
        class="btn btn-secondary">
-       Cancel
+        Search for Customer
     </a>
-</form>
+</div>
+
+<div class="card mb-4 withdrawal-card">
+    <form asp-controller="Accounts"
+          asp-action="Withdrawal"
+          method="get"
+          class="mb-3">
+        <label for="lookup-account" class="form-label">
+            Find account
+        </label>
+
+        <div class="input-group">
+            <input id="lookup-account"
+                   name="id"
+                   value="@(Model.AccountId > 0 ? Model.AccountId : (int?)null)"
+                   type="number"
+                   min="1"
+                   step="1"
+                   required
+                   class="form-control" />
+
+            <button type="submit" class="btn btn-secondary">
+                Enter account number
+            </button>
+        </div>
+    </form>
+
+    @if (Model.CustomerNames.Count > 0)
+    {
+        <div class="alert alert-info account-summary">
+            <strong>Customer(s):</strong>
+            @string.Join(", ", Model.CustomerNames)
+
+            <span class="ms-3">
+                <strong>Balance:</strong> @Model.Balance.ToString("N2")
+            </span>
+        </div>
+    }
+
+    <form asp-controller="Accounts"
+          asp-action="Withdrawal"
+          method="post"
+          data-customer-names="@string.Join(", ", Model.CustomerNames)"
+          onsubmit="return confirmTransaction(this, 'withdrawal');">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <input asp-for="AccountId" type="hidden" />
+
+        <div class="mb-3">
+            <label for="operation-toggle" class="form-label">Operation</label>
+
+            <input asp-for="Operation" type="hidden" />
+            <div class="dropdown operation-dropdown mb-3">
+                <button id="operation-toggle"
+                        class="form-select text-start"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                    Select an operation
+                </button>
+
+                <ul class="dropdown-menu w-100"
+                    aria-labelledby="operation-toggle">
+                    <li>
+                        <button type="button" class="dropdown-item"
+                                data-operation="Credit Card Withdrawal">
+                            Credit Card Withdrawal
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="dropdown-item"
+                                data-operation="Remittance to Another Bank">
+                            Remittance to Another Bank
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="dropdown-item"
+                                data-operation="Withdrawal in Cash">
+                            Withdrawal in Cash
+                        </button>
+                    </li>
+                </ul>
+                <span asp-validation-for="Operation" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Amount" class="form-label"></label>
+            <input asp-for="Amount"
+                   class="form-control"
+                   type="number"
+                   min="0.01"
+                   step="0.01" />
+            <span asp-validation-for="Amount" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Withdraw</button>
+
+        <a asp-controller="Customers"
+           asp-action="CustomerSearch"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 
     <script src="~/js/transaction-confirmation.js"
-        asp-append-version="true"></script>
+            asp-append-version="true"></script>
 
     <script src="~/js/account-lookup.js"
+            asp-append-version="true"></script>
+
+    <script src="~/js/operation-dropdown.js"
             asp-append-version="true"></script>
 }
