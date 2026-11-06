@@ -10,9 +10,9 @@
     </a>
 </div>
 
-<div class="row g-3 align-items-start">
-    <div class="col-12 col-lg-8">
-        <div class="card transfer-card">
+<div class="row g-3 align-items-stretch">
+    <div class="col-12 col-lg-7">
+        <div class="card transfer-card h-100">
             <div class="card-header">Transfer Details</div>
             <div class="card-body">
                 <form asp-controller="Accounts"
@@ -82,6 +82,7 @@
 <form asp-controller="Accounts"
       asp-action="Transfer"
       method="post"
+       id="transfer-form"
       data-sender-names="@string.Join(", ", Model.SenderCustomerNames)"
       data-receiver-names="@string.Join(", ", Model.ReceiverCustomerNames)"
       onsubmit="return confirmTransfer(this);">
@@ -102,52 +103,44 @@
         <span asp-validation-for="Amount" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">
-        Transfer
-    </button>
-
-    <a asp-controller="Customers"
-       asp-action="CustomerSearch"
-       class="btn btn-secondary">
-        Cancel
-    </a>
 </form>
             </div> 
         </div>  
     </div>   
-    <div class="col-12 col-lg-4">
-        <div class="card transfer-card">
+    <div class="col-12 col-lg-5">
+        <div class="card transfer-card h-100">
             <div class="card-header">Transfer Information</div>
             <div class="card-body">
                 
                 @if (Model.SenderCustomerNames.Count > 0)
                 {
                     <div class="transfer-account-summary">
-                        <strong>Sender account:</strong> @Model.SenderAccountId
-                        <br />
-
-                        <strong>Customer(s):</strong>
-                        @string.Join(", ", Model.SenderCustomerNames)
-
-                        <span class="ms-3">
-                            <strong>Balance:</strong>
-                            @Model.SenderBalance.ToString("N2")
-                        </span>
+                        <div class="transfer-summary-content">
+                            <span class="icon-badge icon-badge-sender" aria-hidden="true">                                
+                            </span>
+                            <div>
+                                <strong>Sender</strong>
+                                <div>@string.Join(", ", Model.SenderCustomerNames)</div>
+                                <div>Account: @Model.SenderAccountId</div>
+                                <div>Balance: @Model.SenderBalance.ToString("N2") kr</div>
+                            </div>
+                        </div>
                     </div>
                 }
+
                 @if (Model.ReceiverCustomerNames.Count > 0)
                 {
                     <div class="transfer-account-summary">
-                        <strong>Receiver account:</strong> @Model.ReceiverAccountId
-                        <br />
-
-                        <strong>Customer(s):</strong>
-                        @string.Join(", ", Model.ReceiverCustomerNames)
-
-                        <span class="ms-3">
-                            <strong>Balance:</strong>
-                            @Model.ReceiverBalance.ToString("N2")
-                        </span>
+                        <div class="transfer-summary-content">
+                            <span class="icon-badge icon-badge-receiver" aria-hidden="true"">
+                            </span>
+                            <div>
+                                <strong>Receiver</strong> @Model.ReceiverAccountId
+                                <div>@string.Join(", ", Model.ReceiverCustomerNames)</div>
+                                <div>Account: @Model.ReceiverAccountId</div>
+                                <div>Balance: @Model.ReceiverBalance.ToString("N2") kr</div>
+                            </div>
+                        </div>
                     </div>
                 }
                 <div class="transfer-account-summary">
@@ -155,9 +148,19 @@
                     <div id="transfer-amount-preview">—</div>
                 </div>
             </div>
+            <div class="card-body flex-grow-0 pt-0 d-flex flex-wrap gap-2">
+                <button type="submit" form="transfer-form" class="btn btn-primary">
+                    Transfer
+                </button>
+                <a asp-controller="Customers"
+                   asp-action="CustomerSearch"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
         </div>
     </div>
-</div> 
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
