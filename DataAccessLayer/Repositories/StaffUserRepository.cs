@@ -49,5 +49,25 @@ namespace DataAccessLayer.Repositories
                 })
                 .ToListAsync(cancellationToken);
         }
+
+        public Task<StaffUserEditDTO?> GetByIdAsync(string userId, CancellationToken cancellationToken = default)
+        {
+            return _context.Users
+                .AsNoTracking()
+                .Where(user => user.Id == userId)
+                .Select(user => new StaffUserEditDTO
+                {
+                    UserId = user.Id,
+                    UserName = user.UserName,
+                    Email = user.Email,
+                    Roles = (
+                        from membership in _context.UserRoles
+                        join role in _context.Roles on membership.RoleId equals role.Id
+                        where membership.UserId == user.Id && role.Name != null
+                        select role.Name!
+                    ).ToList()
+                })
+                .SingleOrDefaultAsync(cancellationToken);
+        }
     }
 }
