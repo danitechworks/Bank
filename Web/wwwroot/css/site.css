@@ -411,21 +411,34 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Transfer */
-.transfer-card {
+.transfer-card,
+.themed-card {
     background-color: rgba(255, 255, 255, .65);
     backdrop-filter: blur(1px);
     border-color: var(--color-border);
     border-radius: var(--card-radius);
 }
 
-.transfer-card .card-header {
+.transfer-card .card-header,
+.themed-card .card-header {
     background-color: #e2f0f3;
     color: #095369;
     font-weight: 600;
 }
 
-.transfer-card .card-body {
+.transfer-card .card-body,
+.themed-card .card-body {
     padding: 20px;
+}
+
+.themed-card .form-check-input:checked {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.themed-card .form-check-input:focus {
+    border-color: var(--color-sage);
+    box-shadow: 0 0 0 .2rem rgba(132, 169, 140, .25);
 }
 
 .transfer-account-summary {
