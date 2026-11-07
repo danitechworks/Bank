@@ -1,0 +1,121 @@
+﻿@model Web.ViewModels.StaffUsers.StaffUserDeleteViewModel
+
+@{
+    var hasSelectedUser = !string.IsNullOrWhiteSpace(Model.UserId);
+}
+
+<h2 class="mb-3">
+    <i class="fas fa-user-minus me-2" aria-hidden="true"></i>Delete User
+</h2>
+
+<div class="card themed-card mb-4">
+    <h3 class="card-header h6 mb-0">Staff account details</h3>
+
+    <div class="card-body">
+        <form asp-action="Delete" asp-route-id="" method="get" class="mb-3">
+            <label for="searchTerm" class="form-label">
+                <i class="fas fa-search form-label-icon me-2" aria-hidden="true"></i>Find staff account
+            </label>
+
+            <div class="input-group">
+                <input id="searchTerm"
+                       name="searchTerm"
+                       value="@Model.Search.SearchTerm"
+                       data-submit-on-change
+                       type="search"
+                       class="form-control"
+                       placeholder="Email or username"
+                       required />
+                <button type="submit" class="btn btn-secondary">Find</button>
+            </div>
+        </form>
+
+        @if (Model.Search.SearchTerm.Length > 0)
+        {
+            if (Model.Search.Results.Count == 0)
+            {
+                <p>No staff users matched your search.</p>
+            }
+            else
+            {
+                <p id="delete-selection-label" class="form-label">
+                    Select a user to delete
+                </p>
+
+                <div class="list-group mb-3"
+                     aria-labelledby="delete-selection-label">
+                    @foreach (var user in Model.Search.Results)
+                    {
+                        <a asp-action="Delete"
+                           asp-route-id="@user.UserId"
+                           asp-route-searchTerm="@Model.Search.SearchTerm"
+                           class="list-group-item list-group-item-action">
+                            @(user.UserName ?? user.Email ?? user.UserId)
+                        </a>
+                    }
+                </div>
+            }
+        }
+
+        <hr />
+
+        @if (!hasSelectedUser)
+        {
+            <p class="text-muted">Select a staff account to review before deleting.</p>
+        }
+
+        @* Disable the account details until a staff user is selected. *@
+        <fieldset disabled="@(!hasSelectedUser)">
+            <div class="mb-3">
+                <label for="delete-username" class="form-label">
+                    <i class="fas fa-user form-label-icon me-2" aria-hidden="true"></i>Username / Email
+                </label>
+                <input id="delete-username"
+                       value="@(Model.UserName ?? Model.Email)"
+                       class="form-control"
+                       readonly />
+            </div>
+
+            <div class="mb-3">
+                <label for="delete-roles" class="form-label">
+                    <i class="fas fa-id-card form-label-icon me-2" aria-hidden="true"></i>Current roles
+                </label>
+                <input id="delete-roles"
+                       value="@string.Join(", ", Model.Roles)"
+                       class="form-control"
+                       readonly />
+            </div>
+        </fieldset>
+
+        <form asp-action="Delete"
+              asp-route-id="@Model.UserId"
+              method="post"
+              data-username="@(Model.UserName ?? Model.Email)"
+              onsubmit="return confirmStaffUserDelete(this);">
+
+            <input type="hidden"
+                   name="searchTerm"
+                   value="@Model.Search.SearchTerm" />
+            <input type="hidden" name="returnToDeletePage" value="true" />
+
+            <button type="submit"
+                    class="btn btn-danger"
+                    disabled="@(!hasSelectedUser)">
+                <i class="fas fa-trash me-1" aria-hidden="true"></i>Delete user
+            </button>
+
+            <a asp-action="Delete"
+               asp-route-id=""
+               class="btn btn-secondary">
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/account-lookup.js"
+            asp-append-version="true"></script>
+    <script src="~/js/staff-user-confirmation.js"
+            asp-append-version="true"></script>
+}
