@@ -55,6 +55,7 @@ namespace DataAccessLayer.Repositories
                 .Select(user => new StaffUserSearchResultDTO
                 {
                     UserId = user.Id,
+                    IsProtected = _protectedAdminIds.Contains(user.Id),
                     UserName = user.UserName,
                     Email = user.Email,
                     IsLockedOut = user.LockoutEnabled && user.LockoutEnd > now,
@@ -76,6 +77,7 @@ namespace DataAccessLayer.Repositories
                 .Select(user => new StaffUserEditDTO
                 {
                     UserId = user.Id,
+                    IsProtected = _protectedAdminIds.Contains(user.Id),
                     UserName = user.UserName,
                     Email = user.Email,
                     Roles = (
