@@ -11,4 +11,5 @@ public class StaffUserEditViewModel
     public List<string> Roles { get; set; } = new();
     public string? SelectedRole { get; set; }
     public StaffUserSearchViewModel Search { get; set; } = new();
+    public bool IsProtected { get; set; }
 }

@@ -7,4 +7,5 @@ public class StaffUserSearchResultDTO
     public string? Email { get; set; }
     public List<string> Roles { get; set; } = new();
     public bool IsLockedOut { get; set; }
+    public bool IsProtected { get; set; }
 }

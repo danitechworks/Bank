@@ -4,6 +4,7 @@ using DataAccessLayer.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using System.Data;
+using Microsoft.Extensions.Configuration;
 
 namespace DataAccessLayer.Repositories
 {
@@ -13,12 +14,22 @@ namespace DataAccessLayer.Repositories
 
         private readonly UserManager<IdentityUser> _userManager;
 
+        private readonly HashSet<string> _protectedAdminIds;
+
         public StaffUserRepository(
             BankDbContext context,
-            UserManager<IdentityUser> userManager)
+            UserManager<IdentityUser> userManager,
+            IConfiguration configuration)
         {
             _context = context;
             _userManager = userManager;
+
+            var protectedIds = configuration
+                .GetSection("ProtectedAdmins:UserIds")
+                .Get<string[]>() ?? Array.Empty<string>();
+
+            _protectedAdminIds = new HashSet<string>(
+                protectedIds, StringComparer.OrdinalIgnoreCase);
         }
 
         public async Task<List<StaffUserSearchResultDTO>> SearchAsync(
@@ -44,6 +55,7 @@ namespace DataAccessLayer.Repositories
                 .Select(user => new StaffUserSearchResultDTO
                 {
                     UserId = user.Id,
+                    IsProtected = _protectedAdminIds.Contains(user.Id),
                     UserName = user.UserName,
                     Email = user.Email,
                     IsLockedOut = user.LockoutEnabled && user.LockoutEnd > now,
@@ -65,6 +77,7 @@ namespace DataAccessLayer.Repositories
                 .Select(user => new StaffUserEditDTO
                 {
                     UserId = user.Id,
+                    IsProtected = _protectedAdminIds.Contains(user.Id),
                     UserName = user.UserName,
                     Email = user.Email,
                     Roles = (
@@ -101,6 +114,17 @@ namespace DataAccessLayer.Repositories
             }
 
             var newEmail = email.Trim();
+
+            if (_protectedAdminIds.Contains(userId) && (selectedRole != "Admin" ||
+                 !string.Equals(user.Email, newEmail, StringComparison.Ordinal) ||
+                 !string.Equals(user.UserName, newEmail, StringComparison.Ordinal)))
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "This administrator account is protected. Its role and sign-in address cannot be changed."
+                });
+            }
+
             var currentRoles = await _userManager.GetRolesAsync(user);
             var roleToRemove = selectedRole == "Admin" ? "Cashier" : "Admin";
 
@@ -157,6 +181,14 @@ namespace DataAccessLayer.Repositories
 
         public async Task<IdentityResult> DeleteAsync(string userId, string actingUserId, CancellationToken cancellationToken = default)
         {
+            if (_protectedAdminIds.Contains(userId))
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "This administrator account is protected and cannot be deleted."
+                });
+            }
+
             if (string.IsNullOrWhiteSpace(actingUserId))
             {
                 return IdentityResult.Failed(new IdentityError

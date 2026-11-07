@@ -63,6 +63,14 @@
             <p class="text-muted mb-3">Select a staff account to change its sign-in address or role.</p>
         }
 
+        @if (Model.IsProtected)
+        {
+            <div class="alert account-summary" role="status">
+                <i class="fas fa-shield-halved me-2" aria-hidden="true"></i>
+                <strong>Protected account.</strong>
+                This administrator’s sign-in address and role cannot be changed.
+            </div>
+        }
         <form asp-action="Edit"
               asp-route-id="@Model.UserId"
               method="post"
@@ -73,7 +81,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             @* Disable the account fields until a staff user is selected. *@
-            <fieldset disabled="@(!hasSelectedUser)">
+            <fieldset disabled="@(!hasSelectedUser || Model.IsProtected)">
                 <div class="mb-3">
                     <label asp-for="Email" class="form-label">
                         <i class="fas fa-envelope form-label-icon me-2" aria-hidden="true"></i>Username / Email
@@ -98,7 +106,7 @@
                 </div>
             </fieldset>
 
-            <button type="submit" class="btn btn-primary" disabled="@(!hasSelectedUser)">Save changes</button>
+            <button type="submit" class="btn btn-primary" disabled="@(!hasSelectedUser || Model.IsProtected)">Save changes</button>
             <a asp-action="Edit" asp-route-id="" class="btn btn-secondary">Cancel</a>
         </form>
     </div>
