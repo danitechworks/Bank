@@ -4,6 +4,7 @@ using DataAccessLayer.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using System.Data;
+using Microsoft.Extensions.Configuration;
 
 namespace DataAccessLayer.Repositories
 {
@@ -13,12 +14,22 @@ namespace DataAccessLayer.Repositories
 
         private readonly UserManager<IdentityUser> _userManager;
 
+        private readonly HashSet<string> _protectedAdminIds;
+
         public StaffUserRepository(
             BankDbContext context,
-            UserManager<IdentityUser> userManager)
+            UserManager<IdentityUser> userManager,
+            IConfiguration configuration)
         {
             _context = context;
             _userManager = userManager;
+
+            var protectedIds = configuration
+                .GetSection("ProtectedAdmins:UserIds")
+                .Get<string[]>() ?? Array.Empty<string>();
+
+            _protectedAdminIds = new HashSet<string>(
+                protectedIds, StringComparer.OrdinalIgnoreCase);
         }
 
         public async Task<List<StaffUserSearchResultDTO>> SearchAsync(
