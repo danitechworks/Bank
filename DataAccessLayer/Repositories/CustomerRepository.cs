@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using DataAccessLayer.Models;
 using Microsoft.EntityFrameworkCore;
 using DataAccessLayer.Interfaces;
 using DataAccessLayer.DTOs;
@@ -16,7 +14,6 @@ namespace DataAccessLayer.Repositories
         {
             _context = context;
         }
-
 
         public async Task<CustomerDetailsDTO?> GetCustomerByIdAsync(int id)
         {
@@ -101,6 +98,45 @@ namespace DataAccessLayer.Repositories
                    NationalId = c.NationalId
                })
                .ToListAsync();
+        }
+
+        public async Task<int> CreateAsync(
+    CreateCustomerDTO customer,
+    CancellationToken cancellationToken = default)
+        {
+            var newCustomer = new Customer
+            {
+                Gender = customer.Gender.Trim(),
+                Givenname = customer.GivenName.Trim(),
+                Surname = customer.Surname.Trim(),
+                Streetaddress = customer.StreetAddress.Trim(),
+                City = customer.City.Trim(),
+                Zipcode = customer.Zipcode.Trim(),
+                Country = customer.Country.Trim(),
+                CountryCode = customer.CountryCode.Trim().ToUpperInvariant(),
+                Birthday = customer.Birthday,
+                NationalId = customer.NationalId?.Trim(),
+                Telephonecountrycode = customer.TelephoneCountryCode?.Trim(),
+                Telephonenumber = customer.TelephoneNumber?.Trim(),
+                Emailaddress = customer.EmailAddress?.Trim()
+            };
+
+            newCustomer.Dispositions.Add(new Disposition
+            {
+                Type = "OWNER",
+                Customer = newCustomer,
+                Account = new Account
+                {
+                    Frequency = "Monthly",
+                    Created = DateOnly.FromDateTime(DateTime.Today),
+                    Balance = 0m
+                }
+            });
+
+            _context.Customers.Add(newCustomer);
+            await _context.SaveChangesAsync(cancellationToken);
+
+            return newCustomer.CustomerId;
         }
     }
 }
