@@ -154,5 +154,60 @@ namespace DataAccessLayer.Repositories
             await transaction.CommitAsync(cancellationToken);
             return IdentityResult.Success;
         }
+
+        public async Task<IdentityResult> DeleteAsync(string userId, string actingUserId, CancellationToken cancellationToken = default)
+        {
+            if (string.IsNullOrWhiteSpace(actingUserId))
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "The signed-in administrator could not be identified."
+                });
+            }
+
+            if (userId == actingUserId)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "You cannot delete your own account."
+                });
+            }
+
+            await using var transaction = await _context.Database.BeginTransactionAsync(
+                IsolationLevel.Serializable, cancellationToken);
+
+            var user = await _userManager.FindByIdAsync(userId);
+
+            if (user is null)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "This staff account could not be found."
+                });
+            }
+
+            if (await _userManager.IsInRoleAsync(user, "Admin"))
+            {
+                var administrators = await _userManager.GetUsersInRoleAsync("Admin");
+
+                if (!administrators.Any(admin => admin.Id != user.Id))
+                {
+                    return IdentityResult.Failed(new IdentityError
+                    {
+                        Description = "You cannot delete the last administrator."
+                    });
+                }
+            }
+
+            var result = await _userManager.DeleteAsync(user);
+
+            if (!result.Succeeded)
+            {
+                return result;
+            }
+
+            await transaction.CommitAsync(cancellationToken);
+            return IdentityResult.Success;
+        }
     }
 }

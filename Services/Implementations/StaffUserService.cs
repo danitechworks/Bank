@@ -28,4 +28,9 @@ public class StaffUserService : IStaffUserService
     {
         return _repository.UpdateAsync(userId, email, selectedRole, cancellationToken);
     }
+
+    public Task<IdentityResult> DeleteAsync(string userId, string actingUserId, CancellationToken cancellationToken = default)
+    {
+        return _repository.DeleteAsync(userId, actingUserId, cancellationToken);
+    }
 }

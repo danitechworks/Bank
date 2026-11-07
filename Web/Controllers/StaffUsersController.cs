@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 using System.ComponentModel.DataAnnotations;
 using Web.ViewModels.StaffUsers;
+using System.Security.Claims;
 
 namespace Web.Controllers;
 
@@ -110,6 +111,41 @@ public class StaffUsersController : Controller
         }
 
         return RedirectToAction(nameof(Edit), new { id = user.UserId });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(
+        [FromRoute] string? id,
+        [FromForm] string? searchTerm,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return BadRequest();
+        }
+
+        var actingUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (string.IsNullOrWhiteSpace(actingUserId))
+        {
+            return Challenge();
+        }
+
+        var result = await _staffUserService.DeleteAsync(
+            id, actingUserId, cancellationToken);
+
+        if (result.Succeeded)
+        {
+            TempData["Success"] = "The staff account was deleted.";
+        }
+        else
+        {
+            TempData["Error"] = string.Join(
+                " ", result.Errors.Select(error => error.Description));
+        }
+
+        return RedirectToAction(nameof(Find), new { searchTerm });
     }
 
     private async Task<StaffUserSearchViewModel> SearchAsync(string? searchTerm, CancellationToken cancellationToken)
