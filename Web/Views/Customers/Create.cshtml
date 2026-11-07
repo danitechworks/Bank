@@ -1,4 +1,5 @@
 ﻿@model Web.ViewModels.Customers.CreateCustomerViewModel
+@using Services.Validation
 
 <h2 class="mb-3">
     <i class="fas fa-user-plus me-2" aria-hidden="true"></i>Create Customer
@@ -90,13 +91,24 @@
                     <label asp-for="Country" class="form-label">
                         <i class="fas fa-globe form-label-icon me-2" aria-hidden="true"></i>Country
                     </label>
-                    <input asp-for="Country" class="form-control" autocomplete="country-name" />
+                    <select asp-for="Country" class="form-select">
+                        <option value="">Select a country</option>
+
+                        @foreach (var country in CustomerCountries.Codes)
+                        {
+                            <option value="@country.Key" data-country-code="@country.Value">
+                                @country.Key
+                            </option>
+                        }
+                    </select>
                     <span asp-validation-for="Country" class="text-danger"></span>
                 </div>
 
                 <div class="col-12 col-md-6">
                     <label asp-for="CountryCode" class="form-label"></label>
-                    <input asp-for="CountryCode" class="form-control" placeholder="For example, SE" maxlength="2" />
+                    <input asp-for="CountryCode"
+                           class="form-control"
+                           readonly />
                     <span asp-validation-for="CountryCode" class="text-danger"></span>
                 </div>
 
@@ -133,4 +145,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/customer-country.js" asp-append-version="true"></script>
 }

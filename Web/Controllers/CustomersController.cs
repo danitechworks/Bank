@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 using Web.ViewModels.Customers;
+using Services.Validation;
 
 namespace Web.Controllers;
 
@@ -81,10 +82,7 @@ public class CustomersController : Controller
     }
 
     [Authorize(Roles = "Admin,Cashier")]
-    public async Task<IActionResult> CustomerSearch(
-    string? name = null,
-    string? city = null,
-    int page = 1)
+    public async Task<IActionResult> CustomerSearch(string? name = null, string? city = null,int page = 1)
     {
         page = Math.Max(1, page);
 
@@ -119,10 +117,20 @@ public class CustomersController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin,Cashier")]
-    public async Task<IActionResult> Create(
-        CreateCustomerViewModel model,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(CreateCustomerViewModel model, CancellationToken cancellationToken)
     {
+        if (!CustomerCountries.Codes.TryGetValue(model.Country, out var expectedCode))
+        {
+            ModelState.AddModelError(
+                nameof(model.Country), "Select a supported country.");
+        }
+        else if (!string.Equals(
+            model.CountryCode, expectedCode, StringComparison.OrdinalIgnoreCase))
+        {
+            ModelState.AddModelError(
+                nameof(model.CountryCode), "The country code must match the selected country.");
+        }
+
         if (!ModelState.IsValid)
         {
             return View(model);
