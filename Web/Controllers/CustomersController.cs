@@ -109,4 +109,43 @@ public class CustomersController : Controller
         return View(model);
     }
 
+    [HttpGet]
+    [Authorize(Roles = "Admin,Cashier")]
+    public IActionResult Create()
+    {
+        return View(new CreateCustomerViewModel());
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Cashier")]
+    public async Task<IActionResult> Create(
+        CreateCustomerViewModel model,
+        CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var customerId = await _customerService.CreateAsync(
+            gender: model.Gender,
+            givenName: model.GivenName,
+            surname: model.Surname,
+            streetAddress: model.StreetAddress,
+            city: model.City,
+            zipcode: model.Zipcode,
+            country: model.Country,
+            countryCode: model.CountryCode,
+            birthday: model.Birthday,
+            nationalId: model.NationalId,
+            telephoneCountryCode: model.TelephoneCountryCode,
+            telephoneNumber: model.TelephoneNumber,
+            emailAddress: model.EmailAddress,
+            cancellationToken: cancellationToken);
+
+        TempData["Success"] = "The customer and their account were created.";
+
+        return RedirectToAction(nameof(CustomerDetails), new { id = customerId });
+    }
 }

@@ -6,6 +6,20 @@ namespace Services.Interfaces
     {
         Task<CustomerDetailsDTO?> GetCustomerByIdAsync(int id);
         Task<List<CustomerSearchResultDTO>> SearchCustomersAsync(string? name = null, string? city = null, int page = 1);
-        Task<int> CreateAsync(CreateCustomerDTO customer, CancellationToken cancellationToken = default);
+        Task<int> CreateAsync(
+            string gender,
+            string givenName,
+            string surname,
+            string streetAddress,
+            string city,
+            string zipcode,
+            string country,
+            string countryCode,
+            DateOnly? birthday,
+            string? nationalId,
+            string? telephoneCountryCode,
+            string? telephoneNumber,
+            string? emailAddress,
+            CancellationToken cancellationToken = default);
     }
 }

@@ -1,4 +1,3 @@
-﻿using DataAccessLayer.DTOs;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Web.ViewModels.Customers
