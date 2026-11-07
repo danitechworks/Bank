@@ -20,9 +20,7 @@ public class StaffUsersController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Find(
-        string? searchTerm,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> Find(string? searchTerm, CancellationToken cancellationToken)
     {
         return View(await SearchAsync(searchTerm, cancellationToken));
     }
@@ -114,9 +112,7 @@ public class StaffUsersController : Controller
         return RedirectToAction(nameof(Edit), new { id = user.UserId });
     }
 
-    private async Task<StaffUserSearchViewModel> SearchAsync(
-        string? searchTerm,
-        CancellationToken cancellationToken)
+    private async Task<StaffUserSearchViewModel> SearchAsync(string? searchTerm, CancellationToken cancellationToken)
     {
         var model = new StaffUserSearchViewModel
         {
