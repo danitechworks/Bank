@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 using System.ComponentModel.DataAnnotations;
 using Web.ViewModels.StaffUsers;
+using System.Security.Claims;
 
 namespace Web.Controllers;
 
@@ -110,6 +111,70 @@ public class StaffUsersController : Controller
         }
 
         return RedirectToAction(nameof(Edit), new { id = user.UserId });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Delete(string? searchTerm, string? id)
+    {
+        var cancellationToken = HttpContext.RequestAborted;
+        var model = new StaffUserDeleteViewModel
+        {
+            Search = await SearchAsync(searchTerm, cancellationToken)
+        };
+
+        if (!string.IsNullOrWhiteSpace(id))
+        {
+            var user = await _staffUserService.GetByIdAsync(id, cancellationToken);
+
+            if (user is null)
+            {
+                return NotFound();
+            }
+
+            model.UserId = user.UserId;
+            model.UserName = user.UserName;
+            model.Email = user.Email;
+            model.Roles = user.Roles;
+        }
+
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(
+        [FromRoute] string? id,
+        [FromForm] string? searchTerm,
+        [FromForm] bool returnToDeletePage,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return BadRequest();
+        }
+
+        var actingUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (string.IsNullOrWhiteSpace(actingUserId))
+        {
+            return Challenge();
+        }
+
+        var result = await _staffUserService.DeleteAsync(
+            id, actingUserId, cancellationToken);
+
+        if (result.Succeeded)
+        {
+            TempData["Success"] = "The staff account was deleted.";
+        }
+        else
+        {
+            TempData["Error"] = string.Join(
+                " ", result.Errors.Select(error => error.Description));
+        }
+
+        var destination = returnToDeletePage ? nameof(Delete) : nameof(Find);
+        return RedirectToAction(destination, new { id = "", searchTerm });
     }
 
     private async Task<StaffUserSearchViewModel> SearchAsync(string? searchTerm, CancellationToken cancellationToken)

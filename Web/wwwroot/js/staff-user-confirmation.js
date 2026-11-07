@@ -18,3 +18,18 @@
         ["Selected role", selectedRole]
     ]);
 }
+
+function confirmStaffUserDelete(form) {
+    if (approvedForm === form) {
+        return true;
+    }
+
+    if (!validateConfirmation(form)) {
+        return false;
+    }
+
+    return showConfirmation(form, "user deletion", [
+        ["Username / Email", form.dataset.username],
+        ["Warning", "This staff account will be permanently deleted."]
+    ], true);
+}
