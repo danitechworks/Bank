@@ -78,6 +78,17 @@
                     </div>
                     Search Customers
                 </a>
+                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Customers"
+                                     && ViewContext.RouteData.Values["action"]?.ToString() == "Create"
+                                     ? "active" : "")"
+                   asp-area=""
+                   asp-controller="Customers"
+                   asp-action="Create">
+                    <span class="sb-nav-link-icon">
+                        <i class="fas fa-user-plus" aria-hidden="true"></i>
+                    </span>
+                    Create Customer
+                </a>
 
                 <div class="sb-sidenav-menu-heading">Transactions</div>
 
