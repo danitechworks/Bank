@@ -18,6 +18,7 @@
             </label>
             <div class="input-group">
                 <input id="searchTerm"
+                       data-submit-on-change
                        name="searchTerm"
                        value="@Model.Search.SearchTerm"
                        type="search"
@@ -36,7 +37,8 @@
             }
             else
             {
-                <div class="list-group mb-3">
+                <p id="staff-user-selection-label" class="form-label">Select a user to update</p>
+                <div class="list-group mb-3" aria-labelledby="staff-user-selection-label">
                     @foreach (var user in Model.Search.Results)
                     {
                         <a asp-action="Edit"
@@ -78,7 +80,7 @@
                     </label>
                     <input asp-for="Email" type="email" class="form-control" required aria-describedby="sign-in-address-help" />
                     <div id="sign-in-address-help" class="form-text">
-                        Changing this address updates both fields. The user must confirm the new address before signing in again.
+                        Saving approves this sign-in address and updates both username and email.
                     </div>
                     <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
@@ -103,5 +105,6 @@
 </div>
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/account-lookup.js" asp-append-version="true"></script>
     <script src="~/js/staff-user-confirmation.js" asp-append-version="true"></script>
 }

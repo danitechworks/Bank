@@ -101,12 +101,10 @@ namespace DataAccessLayer.Repositories
             }
 
             var newEmail = email.Trim();
-            var emailChanged = !string.Equals(
-                user.Email, newEmail, StringComparison.Ordinal);
             var currentRoles = await _userManager.GetRolesAsync(user);
             var roleToRemove = selectedRole == "Admin" ? "Cashier" : "Admin";
 
-            if (currentRoles.Contains("Admin") && (roleToRemove == "Admin" || emailChanged))
+            if (currentRoles.Contains("Admin") && roleToRemove == "Admin")
             {
                 var administrators = await _userManager.GetUsersInRoleAsync("Admin");
 
@@ -114,24 +112,18 @@ namespace DataAccessLayer.Repositories
                 {
                     return IdentityResult.Failed(new IdentityError
                     {
-                        Description = "Assign another administrator before changing this administrator's role or sign-in address."
+                        Description = "Assign another administrator before changing this administrator's role."
                     });
                 }
             }
 
-            if (emailChanged)
+            if (user.Email != newEmail || user.UserName != newEmail || !user.EmailConfirmed)
             {
-                var result = await _userManager.SetEmailAsync(user, newEmail);
-
-                if (!result.Succeeded)
-                {
-                    return result;
-                }
-            }
-
-            if (!string.Equals(user.UserName, newEmail, StringComparison.Ordinal))
-            {
-                var result = await _userManager.SetUserNameAsync(user, newEmail);
+                // An administrator's save approves the staff account's sign-in address.
+                user.Email = newEmail;
+                user.UserName = newEmail;
+                user.EmailConfirmed = true;
+                var result = await _userManager.UpdateAsync(user);
 
                 if (!result.Succeeded)
                 {
