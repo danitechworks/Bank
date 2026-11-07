@@ -18,13 +18,8 @@ namespace Web.Mapping
             CreateMap<CustomerSearchResultDTO, CustomerSearchResultViewModel>();
             CreateMap<AccountDetailsDTO, AccountDetailsViewModel>();
             CreateMap<AccountTransactionDTO, AccountTransactionViewModel>();
-            CreateMap<DepositViewModel, DepositDTO>();
-            CreateMap<WithdrawalViewModel, WithdrawalDTO>();
-            CreateMap<TransferViewModel, TransferDTO>();
             CreateMap<StaffUserSearchResultDTO, StaffUserSearchResultViewModel>();
-            CreateMap<StaffUserSearchViewModel, StaffUserSearchResultDTO>();
-            // Map StaffUserEditDTO to StaffUserEditViewModel, ignoring the SelectedRole property
-            CreateMap<StaffUserEditDTO, StaffUserEditViewModel>().ForMember(destination => destination.SelectedRole, options => options.Ignore());
+            // Map StaffUserEditDTO to StaffUserEditViewModel, ignoring the SelectedRole  and search properties
             CreateMap<StaffUserEditDTO, StaffUserEditViewModel>().ForMember(destination => destination.SelectedRole, options => options.Ignore()).ForMember(destination => destination.Search, options => options.Ignore());
         }
     }

@@ -17,8 +17,15 @@ namespace Services.Implementations
             return _accountRepository.GetAccountByIdAsync(id, page);
         }
 
-        public Task<AccountTransactionDTO?> DepositAsync(DepositDTO deposit)
+        public Task<AccountTransactionDTO?> DepositAsync(int accountId, decimal amount, string operation)
         {
+            var deposit = new DepositDTO
+            {
+                AccountId = accountId,
+                Amount = amount,
+                Operation = operation
+            };
+
             return _accountRepository.DepositAsync(deposit);
         }
 
@@ -27,8 +34,15 @@ namespace Services.Implementations
             return _accountRepository.GetDepositAccountAsync(accountId);
         }
 
-        public Task<AccountTransactionDTO?> WithdrawalAsync(WithdrawalDTO withdrawal)
+        public Task<AccountTransactionDTO?> WithdrawalAsync(int accountId, decimal amount, string operation)
         {
+            var withdrawal = new WithdrawalDTO
+            {
+                AccountId = accountId,
+                Amount = amount,
+                Operation = operation
+            };
+
             return _accountRepository.WithdrawalAsync(withdrawal);
         }
 
@@ -37,8 +51,15 @@ namespace Services.Implementations
             return _accountRepository.GetWithdrawalAccountAsync(accountId);
         }
 
-        public Task<TransferResultDTO?> TransferAsync(TransferDTO transfer)
+        public Task<TransferResultDTO?> TransferAsync(int senderAccountId, int receiverAccountId, decimal amount)
         {
+            var transfer = new TransferDTO
+            {
+                SenderAccountId = senderAccountId,
+                ReceiverAccountId = receiverAccountId,
+                Amount = amount
+            };
+
             return _accountRepository.TransferAsync(transfer);
         }
     }

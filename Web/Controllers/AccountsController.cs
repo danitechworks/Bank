@@ -1,9 +1,8 @@
-﻿using AutoMapper;
+using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 using Web.ViewModels.Accounts;
-using DataAccessLayer.DTOs;
 using System.Text.Json;
 
 namespace Web.Controllers
@@ -132,13 +131,13 @@ namespace Web.Controllers
                     "Enter an amount with no more than two decimal places.");
             }
 
-            if (!ModelState.IsValid)
+            if (!ModelState.IsValid || model.Amount is not decimal validatedAmount)
             {
                 return View(model);
             }
 
-            var depositDto = _mapper.Map<DepositDTO>(model);
-            var transaction = await _accountService.DepositAsync(depositDto);
+            var transaction = await _accountService.DepositAsync(
+                model.AccountId, validatedAmount, model.Operation);
 
             if (transaction is null)
             {
@@ -263,13 +262,13 @@ namespace Web.Controllers
                     "Enter an amount with no more than two decimal places.");
             }
 
-            if (!ModelState.IsValid)
+            if (!ModelState.IsValid || model.Amount is not decimal validatedAmount)
             {
                 return View(model);
             }
 
-            var withdrawalDTO = _mapper.Map<WithdrawalDTO>(model);
-            var transaction = await _accountService.WithdrawalAsync(withdrawalDTO);
+            var transaction = await _accountService.WithdrawalAsync(
+                model.AccountId, validatedAmount, model.Operation);
 
             if (transaction is null)
             {
@@ -440,13 +439,13 @@ namespace Web.Controllers
                 }
             }
 
-            if (!ModelState.IsValid)
+            if (!ModelState.IsValid || model.Amount is not decimal validatedAmount)
             {
                 return View(model);
             }
 
-            var transfer = _mapper.Map<TransferDTO>(model);
-            var result = await _accountService.TransferAsync(transfer);
+            var result = await _accountService.TransferAsync(
+                model.SenderAccountId, model.ReceiverAccountId, validatedAmount);
 
             if (result is null)
             {

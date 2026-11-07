@@ -6,14 +6,14 @@ namespace Services.Interfaces
     {
         Task<AccountDetailsDTO?> GetAccountByIdAsync(int id, int page = 1);
 
-        Task<AccountTransactionDTO?> DepositAsync(DepositDTO deposit);
+        Task<AccountTransactionDTO?> DepositAsync(int accountId, decimal amount, string operation);
 
         Task<DepositAccountDTO?> GetDepositAccountAsync(int accountId);
 
-        Task<AccountTransactionDTO?> WithdrawalAsync(WithdrawalDTO withdrawal);
+        Task<AccountTransactionDTO?> WithdrawalAsync(int accountId, decimal amount, string operation);
 
         Task<WithdrawalAccountDTO?> GetWithdrawalAccountAsync(int accountId);
 
-        Task<TransferResultDTO?> TransferAsync(TransferDTO transfer);
+        Task<TransferResultDTO?> TransferAsync(int senderAccountId, int receiverAccountId, decimal amount);
     }
 }

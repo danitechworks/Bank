@@ -1,4 +1,3 @@
-﻿using DataAccessLayer.DTOs;
 
 namespace Web.ViewModels.Accounts
 {

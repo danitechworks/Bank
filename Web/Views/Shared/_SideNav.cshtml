@@ -78,6 +78,23 @@
                     </div>
                     Search Customers
                 </a>
+                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Customers"
+                                     && ViewContext.RouteData.Values["action"]?.ToString() == "Create"
+                                     ? "active" : "")"
+                   asp-area=""
+                   asp-controller="Customers"
+                   asp-action="Create">
+                    <span class="sb-nav-link-icon">
+                        <i class="fas fa-user-plus" aria-hidden="true"></i>
+                    </span>
+                    Create Customer
+                </a>
+                <span class="nav-link sidebar-placeholder" aria-disabled="true">
+                    <span class="sb-nav-link-icon">
+                        <i class="fas fa-user-pen" aria-hidden="true"></i>
+                    </span>
+                    Update Customer
+                </span>
 
                 <div class="sb-sidenav-menu-heading">Transactions</div>
 
@@ -103,6 +120,16 @@
                 </a>
             }
 
+            @if (isAdmin)
+            {
+                <div class="sb-sidenav-menu-heading">Suspicious Activity</div>
+                <span class="nav-link sidebar-placeholder" aria-disabled="true">
+                    <span class="sb-nav-link-icon">
+                        <i class="fas fa-terminal" aria-hidden="true"></i>
+                    </span>
+                    Launch Console App
+                </span>
+            }
         </div>
     </div>
 </nav>

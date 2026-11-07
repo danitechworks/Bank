@@ -25,5 +25,41 @@ namespace Services.Implementations
         {
             return _customerRepository.SearchCustomersAsync(name, city, page);
         }
+
+        public Task<int> CreateAsync(
+            string gender,
+            string givenName,
+            string surname,
+            string streetAddress,
+            string city,
+            string zipcode,
+            string country,
+            string countryCode,
+            DateOnly? birthday,
+            string? nationalId,
+            string? telephoneCountryCode,
+            string? telephoneNumber,
+            string? emailAddress,
+            CancellationToken cancellationToken = default)
+        {
+            var customer = new CreateCustomerDTO
+            {
+                Gender = gender,
+                GivenName = givenName,
+                Surname = surname,
+                StreetAddress = streetAddress,
+                City = city,
+                Zipcode = zipcode,
+                Country = country,
+                CountryCode = countryCode,
+                Birthday = birthday,
+                NationalId = nationalId,
+                TelephoneCountryCode = telephoneCountryCode,
+                TelephoneNumber = telephoneNumber,
+                EmailAddress = emailAddress
+            };
+
+            return _customerRepository.CreateAsync(customer, cancellationToken);
+        }
     }
 }
