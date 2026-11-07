@@ -134,6 +134,7 @@ public class StaffUsersController : Controller
             }
 
             model.UserId = user.UserId;
+            model.IsProtected = user.IsProtected;
             model.UserName = user.UserName;
             model.Email = user.Email;
             model.Roles = user.Roles;

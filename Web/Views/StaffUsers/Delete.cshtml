@@ -56,7 +56,6 @@
                 </div>
             }
         }
-
         <hr />
 
         @if (!hasSelectedUser)
@@ -87,6 +86,14 @@
             </div>
         </fieldset>
 
+        @if (Model.IsProtected)
+        {
+            <div class="alert account-summary" role="status">
+                <i class="fas fa-shield-halved me-2" aria-hidden="true"></i>
+                <strong>Protected account.</strong>
+                This administrator account cannot be deleted.
+            </div>
+        }
         <form asp-action="Delete"
               asp-route-id="@Model.UserId"
               method="post"
@@ -100,7 +107,7 @@
 
             <button type="submit"
                     class="btn btn-danger"
-                    disabled="@(!hasSelectedUser)">
+                    disabled="@(!hasSelectedUser || Model.IsProtected)">
                 <i class="fas fa-trash me-1" aria-hidden="true"></i>Delete user
             </button>
 
