@@ -112,6 +112,17 @@ namespace DataAccessLayer.Repositories
             }
 
             var newEmail = email.Trim();
+
+            if (_protectedAdminIds.Contains(userId) && (selectedRole != "Admin" ||
+                 !string.Equals(user.Email, newEmail, StringComparison.Ordinal) ||
+                 !string.Equals(user.UserName, newEmail, StringComparison.Ordinal)))
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "This administrator account is protected. Its role and sign-in address cannot be changed."
+                });
+            }
+
             var currentRoles = await _userManager.GetRolesAsync(user);
             var roleToRemove = selectedRole == "Admin" ? "Cashier" : "Admin";
 
@@ -168,6 +179,14 @@ namespace DataAccessLayer.Repositories
 
         public async Task<IdentityResult> DeleteAsync(string userId, string actingUserId, CancellationToken cancellationToken = default)
         {
+            if (_protectedAdminIds.Contains(userId))
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "This administrator account is protected and cannot be deleted."
+                });
+            }
+
             if (string.IsNullOrWhiteSpace(actingUserId))
             {
                 return IdentityResult.Failed(new IdentityError
