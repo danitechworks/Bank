@@ -79,6 +79,8 @@ public class RegisterModel : PageModel
         /// </summary>
         [Required]
         [EmailAddress]
+        [RegularExpression(Web.Validation.StaffEmailValidation.Pattern,
+            ErrorMessage = Web.Validation.StaffEmailValidation.ErrorMessage)]
         [Display(Name = "Email")]
         public string Email { get; set; } = default!;
 

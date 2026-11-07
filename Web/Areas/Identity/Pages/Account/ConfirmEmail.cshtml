@@ -1,8 +1,63 @@
 @page
 @model ConfirmEmailModel
+
 @{
-    ViewData["Title"] = "Confirm email";
+    ViewData["Title"] = "Email confirmation";
+    var hasStatus = !string.IsNullOrWhiteSpace(Model.StatusMessage);
+    var confirmationFailed = Model.StatusMessage?.StartsWith("Error", StringComparison.OrdinalIgnoreCase) == true;
 }
 
-<h1>@ViewData["Title"]</h1>
-<partial name="_StatusMessage" model="Model.StatusMessage" />
+<div class="row g-3 mb-4">
+    <div class="col-12 col-lg-7 col-xl-6">
+        <section class="card themed-card" aria-labelledby="email-confirmation-title">
+            <h2 id="email-confirmation-title" class="card-header h6 mb-0">
+                <i class="fas fa-envelope me-2" aria-hidden="true"></i>Email confirmation
+            </h2>
+
+            <div class="card-body">
+                @if (hasStatus)
+                {
+                    <div class="d-flex align-items-start gap-3 mb-4" role="status">
+                        <span class="confirmation-icon flex-shrink-0 @(confirmationFailed ? "bg-danger-subtle text-danger" : "")" aria-hidden="true">
+                            <i class="fas @(confirmationFailed ? "fa-exclamation" : "fa-check")"></i>
+                        </span>
+                        <div>
+                            <p class="fw-semibold mb-1">
+                                @(confirmationFailed ? "Unable to confirm the address" : "Account activated")
+                            </p>
+                            <p class="text-muted mb-0">
+                                @(confirmationFailed
+                                    ? "The confirmation link could not be verified. The account administrator can help you activate the account."
+                                    : "The sign-in address is confirmed. The staff member can now log in with their username / email and password.")
+                            </p>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-4">Open the account confirmation link to verify the sign-in address.</p>
+                }
+
+                <div class="d-flex flex-wrap gap-2">
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-area="" asp-controller="StaffUsers" asp-action="Find" class="btn btn-primary">
+                            <i class="fas fa-users me-2" aria-hidden="true"></i>Find staff users
+                        </a>
+                        <a asp-page="./Register" class="btn btn-secondary">Register another user</a>
+                    }
+                    else if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-primary">Dashboard</a>
+                    }
+                    else
+                    {
+                        <a asp-page="./Login" class="btn btn-primary">
+                            <i class="fas fa-right-to-bracket me-2" aria-hidden="true"></i>Log in
+                        </a>
+                    }
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

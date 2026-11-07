@@ -81,9 +81,11 @@ public class StaffUsersController : Controller
         model.Email = newEmail;
         model.SelectedRole = selectedRole;
 
-        if (newEmail.Length == 0 || !new EmailAddressAttribute().IsValid(newEmail))
+        if (newEmail.Length == 0 ||
+            !new EmailAddressAttribute().IsValid(newEmail) ||
+            !new RegularExpressionAttribute(Web.Validation.StaffEmailValidation.Pattern).IsValid(newEmail))
         {
-            ModelState.AddModelError(nameof(model.Email), "Enter a valid email address.");
+            ModelState.AddModelError(nameof(model.Email), Web.Validation.StaffEmailValidation.ErrorMessage);
         }
 
         if (selectedRole != "Admin" && selectedRole != "Cashier")
