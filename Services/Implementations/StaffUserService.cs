@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer.DTOs;
 using DataAccessLayer.Interfaces;
+using Microsoft.AspNetCore.Identity;
 using Services.Interfaces;
 
 namespace Services.Implementations;
@@ -13,10 +14,18 @@ public class StaffUserService : IStaffUserService
         _repository = repository;
     }
 
-    public Task<List<StaffUserSearchResultDTO>> SearchAsync(
-        string searchTerm,
-        CancellationToken cancellationToken = default)
+    public Task<List<StaffUserSearchResultDTO>> SearchAsync(string searchTerm, CancellationToken cancellationToken = default)
     {
         return _repository.SearchAsync(searchTerm, cancellationToken);
+    }
+
+    public Task<StaffUserEditDTO?> GetByIdAsync(string userId, CancellationToken cancellationToken = default)
+    {
+        return _repository.GetByIdAsync(userId, cancellationToken);
+    }
+
+    public Task<IdentityResult> UpdateAsync(string userId, string email, string selectedRole, CancellationToken cancellationToken = default)
+    {
+        return _repository.UpdateAsync(userId, email, selectedRole, cancellationToken);
     }
 }

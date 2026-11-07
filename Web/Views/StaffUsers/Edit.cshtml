@@ -1,0 +1,110 @@
+﻿@model Web.ViewModels.StaffUsers.StaffUserEditViewModel
+
+@{
+    var hasSelectedUser = !string.IsNullOrWhiteSpace(Model.UserId);
+}
+
+<h2 class="mb-3">
+    <i class="fas fa-user-pen me-2" aria-hidden="true"></i>Update User
+</h2>
+
+<div class="card themed-card mb-4">
+    <h3 class="card-header h6 mb-0">Staff account details</h3>
+
+    <div class="card-body">
+        <form asp-action="Edit" asp-route-id="" method="get" class="mb-3">
+            <label for="searchTerm" class="form-label">
+                <i class="fas fa-search form-label-icon me-2" aria-hidden="true"></i>Find staff account
+            </label>
+            <div class="input-group">
+                <input id="searchTerm"
+                       data-submit-on-change
+                       name="searchTerm"
+                       value="@Model.Search.SearchTerm"
+                       type="search"
+                       class="form-control"
+                       placeholder="Email or username"
+                       required />
+                <button type="submit" class="btn btn-secondary">Find</button>
+            </div>
+        </form>
+
+        @if (Model.Search.SearchTerm.Length > 0)
+        {
+            if (Model.Search.Results.Count == 0)
+            {
+                <p>No staff users matched your search.</p>
+            }
+            else
+            {
+                <p id="staff-user-selection-label" class="form-label">Select a user to update</p>
+                <div class="list-group mb-3" aria-labelledby="staff-user-selection-label">
+                    @foreach (var user in Model.Search.Results)
+                    {
+                        <a asp-action="Edit"
+                           asp-route-id="@user.UserId"
+                           asp-route-searchTerm="@Model.Search.SearchTerm"
+                           class="list-group-item list-group-item-action">
+                            @(user.UserName ?? user.Email ?? user.UserId)
+                        </a>
+                    }
+                </div>
+            }
+        }
+
+        <hr />
+
+        @if (hasSelectedUser)
+        {
+            <p class="mb-3"><strong>Editing:</strong> @(Model.UserName ?? Model.Email ?? Model.UserId)</p>
+        }
+        else
+        {
+            <p class="text-muted mb-3">Select a staff account to change its sign-in address or role.</p>
+        }
+
+        <form asp-action="Edit"
+              asp-route-id="@Model.UserId"
+              method="post"
+              data-current-username="@Model.UserName"
+              data-current-roles="@string.Join(", ", Model.Roles)"
+              onsubmit="return confirmStaffUserEdit(this);">
+            <input asp-for="UserId" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* Disable the account fields until a staff user is selected. *@
+            <fieldset disabled="@(!hasSelectedUser)">
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">
+                        <i class="fas fa-envelope form-label-icon me-2" aria-hidden="true"></i>Username / Email
+                    </label>
+                    <input asp-for="Email" type="email" class="form-control" required aria-describedby="sign-in-address-help" />
+                    <div id="sign-in-address-help" class="form-text">
+                        Saving approves this sign-in address and updates both username and email.
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="SelectedRole" class="form-label">
+                        <i class="fas fa-id-card form-label-icon me-2" aria-hidden="true"></i>Role
+                    </label>
+                    <select asp-for="SelectedRole" class="form-select" required>
+                        <option value="">Select a role</option>
+                        <option value="Admin">Administrator</option>
+                        <option value="Cashier">Cashier</option>
+                    </select>
+                    <span asp-validation-for="SelectedRole" class="text-danger"></span>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary" disabled="@(!hasSelectedUser)">Save changes</button>
+            <a asp-action="Edit" asp-route-id="" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/account-lookup.js" asp-append-version="true"></script>
+    <script src="~/js/staff-user-confirmation.js" asp-append-version="true"></script>
+}
