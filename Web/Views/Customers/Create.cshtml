@@ -9,7 +9,7 @@
     <h3 class="card-header h6 mb-0">Customer details</h3>
 
     <div class="card-body">
-        <form asp-controller="Customers" asp-action="Create" method="post">
+        <form asp-controller="Customers" asp-action="Create" method="post" onsubmit="return confirmCustomerCreate(this);">
             <div asp-validation-summary="All"
                  class="text-danger"
                  role="alert"></div>
@@ -146,4 +146,5 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script src="~/js/customer-country.js" asp-append-version="true"></script>
+    <script src="~/js/customer-confirmation.js" asp-append-version="true"></script>
 }

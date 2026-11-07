@@ -1,6 +1,14 @@
 ﻿@model Web.ViewModels.StaffUsers.StaffUserSearchViewModel
 
-<h2 class="mb-3">Find User</h2>
+@{
+    ViewData["Title"] = "Find User";
+}
+
+@section PageHeading {
+    <h2 class="mb-0">
+        <i class="fas fa-id-card me-2" aria-hidden="true"></i>Find User
+    </h2>
+}
 
 <div class="card themed-card mb-3">
     <h2 class="card-header h6 mb-0">
