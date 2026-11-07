@@ -25,5 +25,10 @@ namespace Services.Implementations
         {
             return _customerRepository.SearchCustomersAsync(name, city, page);
         }
+
+        public Task<int> CreateAsync(CreateCustomerDTO customer, CancellationToken cancellationToken = default)
+        {
+            return _customerRepository.CreateAsync(customer, cancellationToken);
+        }
     }
 }
