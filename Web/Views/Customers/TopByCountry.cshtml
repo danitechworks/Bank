@@ -38,7 +38,7 @@
                                 <td>@customer.CustomerId</td>
                                 <td>@customer.Name</td>
                                 <td class="text-end fw-semibold">
-                                    @customer.TotalBalance.ToString("N2")
+                                    @SekCurrency.Format(customer.TotalBalance)
                                 </td>
                             </tr>
                         }

@@ -103,7 +103,7 @@
     <input asp-for="ReceiverAccountId" type="hidden" />
 
     <div class="mb-3">
-        <label asp-for="Amount" class="form-label"><i class="fas fa-coins form-label-icon me-2" aria-hidden="true"></i>@Html.DisplayNameFor(model => model.Amount)</label>
+        <label asp-for="Amount" class="form-label"><i class="fas fa-coins form-label-icon me-2" aria-hidden="true"></i>@Html.DisplayNameFor(model => model.Amount) (SEK)</label>
         <input asp-for="Amount"
                class="form-control"
                type="number"
@@ -132,7 +132,7 @@
                                 <strong>Sender</strong>
                                 <div>@string.Join(", ", Model.SenderCustomerNames)</div>
                                 <div>Account: @Model.SenderAccountId</div>
-                                <div>Balance: @Model.SenderBalance.ToString("N2") kr</div>
+                                <div>Balance: @SekCurrency.Format(Model.SenderBalance)</div>
                             </div>
                         </div>
                     </div>
@@ -148,7 +148,7 @@
                                 <strong>Receiver</strong> @Model.ReceiverAccountId
                                 <div>@string.Join(", ", Model.ReceiverCustomerNames)</div>
                                 <div>Account: @Model.ReceiverAccountId</div>
-                                <div>Balance: @Model.ReceiverBalance.ToString("N2") kr</div>
+                                <div>Balance: @SekCurrency.Format(Model.ReceiverBalance)</div>
                             </div>
                         </div>
                     </div>

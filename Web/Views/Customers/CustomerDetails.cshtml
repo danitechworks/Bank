@@ -64,7 +64,7 @@
                                     </a>
                                 </td>
                                 <td class="text-end">
-                                    @account.Balance.ToString("N2")
+                                    @SekCurrency.Format(account.Balance)
                                 </td>
                                 
                             </tr>
@@ -74,7 +74,7 @@
                         <tr>
                             <th>Total balance</th>
                             <td class="text-end fw-bold">
-                                @Model.TotalBalance.ToString("N2")
+                                @SekCurrency.Format(Model.TotalBalance)
                             </td>
 
                         </tr>

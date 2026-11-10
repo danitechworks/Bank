@@ -17,7 +17,7 @@
 
         <span class="ms-3">
             <strong>Balance after withdrawal:</strong>
-            @Model.Balance.ToString("N2")
+            @SekCurrency.Format(Model.Balance)
         </span>
     </p>
 
@@ -39,8 +39,8 @@
                     <td>@Model.Date.ToString("yyyy-MM-dd")</td>
                     <td>@Model.Type</td>
                     <td>@Model.Operation</td>
-                    <td>@Model.Amount.ToString("N2")</td>
-                    <td>@Model.Balance.ToString("N2")</td>
+                    <td>@SekCurrency.Format(Model.Amount)</td>
+                    <td>@SekCurrency.Format(Model.Balance)</td>
                 </tr>
             </tbody>
         </table>
