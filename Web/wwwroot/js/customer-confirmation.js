@@ -14,7 +14,7 @@
         ["Name", `${firstName} ${lastName}`],
         ["City", form.elements["City"].value.trim()],
         ["Country", form.elements["Country"].value],
-        ["New account", "Created automatically with a balance of 0,00 kr."]
+        ["New account", `Created automatically with a balance of ${formatSek(0)}.`]
     ]);
 }
 

@@ -44,7 +44,7 @@
             @string.Join(", ", Model.CustomerNames)
 
             <span class="ms-3">
-                <strong>Balance:</strong> @Model.Balance.ToString("N2")
+                <strong>Balance:</strong> @SekCurrency.Format(Model.Balance)
             </span>
         </div>
     }
@@ -93,7 +93,7 @@
 </div>
 
         <div class="mb-3">
-            <label asp-for="Amount" class="form-label"><i class="fas fa-coins form-label-icon me-2" aria-hidden="true"></i>@Html.DisplayNameFor(model => model.Amount)</label>
+            <label asp-for="Amount" class="form-label"><i class="fas fa-coins form-label-icon me-2" aria-hidden="true"></i>@Html.DisplayNameFor(model => model.Amount) (SEK)</label>
             <input asp-for="Amount"
                    class="form-control"
                    type="number"

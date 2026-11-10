@@ -29,14 +29,8 @@ if (loadMoreButton) {
                     transaction.date,
                     transaction.type,
                     transaction.operation,
-                    Number(transaction.amount).toLocaleString(undefined, {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2
-                    }),
-                    Number(transaction.balance).toLocaleString(undefined, {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2
-                    })
+                    formatSek(transaction.amount),
+                    formatSek(transaction.balance)
                 ];
 
                 for (const value of values) {

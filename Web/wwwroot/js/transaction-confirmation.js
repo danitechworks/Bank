@@ -1,11 +1,4 @@
-﻿function formatTransactionAmount(value) {
-    return Number(value).toLocaleString("sv-SE", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
-}
-
-function confirmTransaction(form, transactionType) {
+﻿function confirmTransaction(form, transactionType) {
     if (approvedForm === form) {
         return true;
     }
@@ -39,7 +32,7 @@ function confirmTransaction(form, transactionType) {
         ["Account", form.elements["AccountId"].value],
         ["Customer(s)", form.dataset.customerNames],
         ["Operation", operation],
-        ["Amount", formatTransactionAmount(form.elements["Amount"].value)]
+        ["Amount", formatSek(form.elements["Amount"].value)]
     ]);
 }
 
@@ -57,6 +50,6 @@ function confirmTransfer(form) {
         ["Sender account", form.elements["SenderAccountId"].value],
         ["Receiver customer(s)", form.dataset.receiverNames],
         ["Receiver account", form.elements["ReceiverAccountId"].value],
-        ["Amount", formatTransactionAmount(form.elements["Amount"].value)]
+        ["Amount", formatSek(form.elements["Amount"].value)]
     ]);
 }

@@ -1,7 +1,7 @@
 ﻿@model Web.ViewModels.Accounts.AccountDetailsViewModel
 
 <h2><i class="fas fa-wallet me-2" aria-hidden="true"></i>Account: @Model.AccountId - @string.Join(", ", Model.CustomerNames)</h2>
-<p>Balance: @Model.Balance.ToString("N2")</p>
+<p>Balance: @SekCurrency.Format(Model.Balance)</p>
 
 <div class="card mb-4 transactions-card">
     <table class="table">
@@ -21,8 +21,8 @@
                     <td>@transaction.Date.ToString("yyyy-MM-dd")</td>
                     <td>@transaction.Type</td>
                     <td>@transaction.Operation</td>
-                    <td>@transaction.Amount.ToString("N2")</td>
-                    <td>@transaction.Balance.ToString("N2")</td>
+                    <td>@SekCurrency.Format(transaction.Amount)</td>
+                    <td>@SekCurrency.Format(transaction.Balance)</td>
 
                 </tr>
             }

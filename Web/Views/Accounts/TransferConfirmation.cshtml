@@ -25,7 +25,7 @@
                 <div>
                     <p class="fw-semibold mb-1">@string.Join(", ", Model.SenderCustomerNames)</p>
                     <p class="mb-1">Account: @Model.SenderAccountId</p>
-                    <p class="mb-0">Balance after transfer: <strong>@Model.SenderTransaction.Balance.ToString("N2")</strong></p>
+                    <p class="mb-0">Balance after transfer: <strong>@SekCurrency.Format(Model.SenderTransaction.Balance)</strong></p>
                 </div>
             </div>
         </section>
@@ -39,7 +39,7 @@
                 <div>
                     <p class="fw-semibold mb-1">@string.Join(", ", Model.ReceiverCustomerNames)</p>
                     <p class="mb-1">Account: @Model.ReceiverAccountId</p>
-                    <p class="mb-0">Balance after transfer: <strong>@Model.ReceiverTransaction.Balance.ToString("N2")</strong></p>
+                    <p class="mb-0">Balance after transfer: <strong>@SekCurrency.Format(Model.ReceiverTransaction.Balance)</strong></p>
                 </div>
             </div>
         </section>
@@ -68,8 +68,8 @@
                     <td>@Model.SenderTransaction.Date.ToString("yyyy-MM-dd")</td>
                     <td>@Model.SenderTransaction.Type</td>
                     <td>@Model.SenderTransaction.Operation</td>
-                    <td>@Model.SenderTransaction.Amount.ToString("N2")</td>
-                    <td>@Model.SenderTransaction.Balance.ToString("N2")</td>
+                    <td>@SekCurrency.Format(Model.SenderTransaction.Amount)</td>
+                    <td>@SekCurrency.Format(Model.SenderTransaction.Balance)</td>
                 </tr>
                 <tr>
                     <td>@Model.ReceiverAccountId</td>
@@ -77,8 +77,8 @@
                     <td>@Model.ReceiverTransaction.Date.ToString("yyyy-MM-dd")</td>
                     <td>@Model.ReceiverTransaction.Type</td>
                     <td>@Model.ReceiverTransaction.Operation</td>
-                    <td>@Model.ReceiverTransaction.Amount.ToString("N2")</td>
-                    <td>@Model.ReceiverTransaction.Balance.ToString("N2")</td>
+                    <td>@SekCurrency.Format(Model.ReceiverTransaction.Amount)</td>
+                    <td>@SekCurrency.Format(Model.ReceiverTransaction.Balance)</td>
                 </tr>
             </tbody>
         </table>
