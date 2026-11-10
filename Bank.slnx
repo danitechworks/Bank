@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="DataAccessLayer/DataAccessLayer.csproj" />
   <Project Path="Services/Services.csproj" />
+  <Project Path="SuspiciousActivity.Scanner/SuspiciousActivity.Scanner.csproj" Id="008e053c-41bd-41db-b235-df64306c7e92" />
   <Project Path="Web/Web.csproj" />
 </Solution>
