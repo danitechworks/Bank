@@ -111,13 +111,13 @@ public class CustomersController : Controller
     [Authorize(Roles = "Admin,Cashier")]
     public IActionResult Create()
     {
-        return View(new CreateCustomerViewModel());
+        return View(new CustomerInputViewModel());
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin,Cashier")]
-    public async Task<IActionResult> Create(CreateCustomerViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(CustomerInputViewModel model, CancellationToken cancellationToken)
     {
         if (!CustomerCountries.Codes.TryGetValue(model.Country, out var expectedCode))
         {
@@ -155,5 +155,32 @@ public class CustomersController : Controller
         TempData["Success"] = "The customer and their account were created.";
 
         return RedirectToAction(nameof(CustomerDetails), new { id = customerId });
+    }
+
+    [HttpGet]
+    [Authorize(Roles = "Admin,Cashier")]
+    public async Task<IActionResult> Edit(int? id)
+    {
+        if (!ModelState.IsValid || id is <= 0)
+        {
+            return BadRequest();
+        }
+
+        if (id is null)
+        {
+            return View(new CustomerInputViewModel());
+        }
+
+        var customer = await _customerService.GetCustomerByIdAsync(id.Value);
+
+        if (customer is null)
+        {
+            return NotFound();
+        }
+
+        ViewData["CustomerId"] = customer.CustomerId;
+
+        var model = _mapper.Map<CustomerInputViewModel>(customer);
+        return View(model);
     }
 }

@@ -1,0 +1,70 @@
+﻿@model Web.ViewModels.Customers.CustomerInputViewModel
+
+@{
+    ViewData["Title"] = "Update Customer";
+    var customerId = ViewData["CustomerId"] as int?;
+}
+
+@section PageHeading {
+    <h2 class="mb-0">
+        <i class="fas fa-user-pen me-2" aria-hidden="true"></i>Update Customer
+    </h2>
+}
+
+<div class="card themed-card mb-4">
+    <h3 class="card-header h6 mb-0">Customer details</h3>
+
+    <div class="card-body">
+        <form asp-action="Edit" asp-route-id="" method="get">
+            <label for="lookup-customer-id" class="form-label">
+                <i class="fas fa-id-card form-label-icon me-2"
+                   aria-hidden="true"></i>Customer number
+            </label>
+
+            <div class="input-group">
+                <input id="lookup-customer-id"
+                       name="id"
+                       value="@customerId"
+                       type="number"
+                       min="1"
+                       class="form-control"
+                       placeholder="Enter a customer number"
+                       required />
+                <button type="submit" class="btn btn-secondary">
+                    Select customer
+                </button>
+            </div>
+        </form>
+
+        @if (customerId is int selectedCustomerId)
+        {
+            <hr />
+
+            <form asp-action="Edit" asp-route-id="@selectedCustomerId" method="post">
+                <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+
+                <partial name="_CustomerFields" model="Model" />
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary" disabled>
+                        Save changes
+                    </button>
+                    <a asp-action="CustomerDetails"
+                       asp-route-id="@selectedCustomerId"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    @if (customerId.HasValue)
+    {
+        <script src="~/js/customer-country.js" asp-append-version="true"></script>
+    }
+}

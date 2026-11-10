@@ -3,7 +3,7 @@ using Web.Validation;
 
 namespace Web.ViewModels.Customers;
 
-public class CreateCustomerViewModel
+public class CustomerInputViewModel
 {
     [Required]
     [StringLength(6)]
