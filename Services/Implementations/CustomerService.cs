@@ -42,7 +42,7 @@ namespace Services.Implementations
             string? emailAddress,
             CancellationToken cancellationToken = default)
         {
-            var customer = new CreateCustomerDTO
+            var customer = new CustomerInputDTO
             {
                 Gender = gender,
                 GivenName = givenName,

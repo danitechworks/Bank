@@ -100,26 +100,10 @@ namespace DataAccessLayer.Repositories
                .ToListAsync();
         }
 
-        public async Task<int> CreateAsync(
-    CreateCustomerDTO customer,
-    CancellationToken cancellationToken = default)
+        public async Task<int> CreateAsync(CustomerInputDTO customer, CancellationToken cancellationToken = default)
         {
-            var newCustomer = new Customer
-            {
-                Gender = customer.Gender.Trim(),
-                Givenname = customer.GivenName.Trim(),
-                Surname = customer.Surname.Trim(),
-                Streetaddress = customer.StreetAddress.Trim(),
-                City = customer.City.Trim(),
-                Zipcode = customer.Zipcode.Trim(),
-                Country = customer.Country.Trim(),
-                CountryCode = customer.CountryCode.Trim().ToUpperInvariant(),
-                Birthday = customer.Birthday,
-                NationalId = customer.NationalId?.Trim(),
-                Telephonecountrycode = customer.TelephoneCountryCode?.Trim(),
-                Telephonenumber = customer.TelephoneNumber?.Trim(),
-                Emailaddress = customer.EmailAddress?.Trim()
-            };
+            var newCustomer = new Customer();
+            ApplyCustomerInput(newCustomer, customer);
 
             newCustomer.Dispositions.Add(new Disposition
             {
@@ -137,6 +121,39 @@ namespace DataAccessLayer.Repositories
             await _context.SaveChangesAsync(cancellationToken);
 
             return newCustomer.CustomerId;
+        }
+
+        public async Task<bool> UpdateAsync(int customerId, CustomerInputDTO customer, CancellationToken cancellationToken = default)
+        {
+            var existingCustomer = await _context.Customers
+                .SingleOrDefaultAsync(c => c.CustomerId == customerId, cancellationToken);
+
+            if (existingCustomer is null)
+            {
+                return false;
+            }
+
+            ApplyCustomerInput(existingCustomer, customer);
+            await _context.SaveChangesAsync(cancellationToken);
+
+            return true;
+        }
+
+        private static void ApplyCustomerInput(Customer target, CustomerInputDTO input)
+        {
+            target.Gender = input.Gender.Trim();
+            target.Givenname = input.GivenName.Trim();
+            target.Surname = input.Surname.Trim();
+            target.Streetaddress = input.StreetAddress.Trim();
+            target.City = input.City.Trim();
+            target.Zipcode = input.Zipcode.Trim();
+            target.Country = input.Country.Trim();
+            target.CountryCode = input.CountryCode.Trim().ToUpperInvariant();
+            target.Birthday = input.Birthday;
+            target.NationalId = input.NationalId?.Trim();
+            target.Telephonecountrycode = input.TelephoneCountryCode?.Trim();
+            target.Telephonenumber = input.TelephoneNumber?.Trim();
+            target.Emailaddress = input.EmailAddress?.Trim();
         }
     }
 }

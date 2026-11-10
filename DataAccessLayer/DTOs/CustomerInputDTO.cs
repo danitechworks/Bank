@@ -1,6 +1,6 @@
 ﻿namespace DataAccessLayer.DTOs;
 
-public class CreateCustomerDTO
+public class CustomerInputDTO
 {
     public string Gender { get; set; } = string.Empty;
     public string GivenName { get; set; } = string.Empty;
