@@ -27,6 +27,31 @@ namespace Services.Implementations
         }
 
         public Task<int> CreateAsync(
+    string gender,
+    string givenName,
+    string surname,
+    string streetAddress,
+    string city,
+    string zipcode,
+    string country,
+    string countryCode,
+    DateOnly? birthday,
+    string? nationalId,
+    string? telephoneCountryCode,
+    string? telephoneNumber,
+    string? emailAddress,
+    CancellationToken cancellationToken = default)
+        {
+            var customer = BuildCustomerInput(
+                gender, givenName, surname, streetAddress, city, zipcode,
+                country, countryCode, birthday, nationalId,
+                telephoneCountryCode, telephoneNumber, emailAddress);
+
+            return _customerRepository.CreateAsync(customer, cancellationToken);
+        }
+
+        public Task<bool> UpdateAsync(
+            int customerId,
             string gender,
             string givenName,
             string surname,
@@ -42,7 +67,30 @@ namespace Services.Implementations
             string? emailAddress,
             CancellationToken cancellationToken = default)
         {
-            var customer = new CreateCustomerDTO
+            var customer = BuildCustomerInput(
+                gender, givenName, surname, streetAddress, city, zipcode,
+                country, countryCode, birthday, nationalId,
+                telephoneCountryCode, telephoneNumber, emailAddress);
+
+            return _customerRepository.UpdateAsync(customerId, customer, cancellationToken);
+        }
+
+        private static CustomerInputDTO BuildCustomerInput(
+            string gender,
+            string givenName,
+            string surname,
+            string streetAddress,
+            string city,
+            string zipcode,
+            string country,
+            string countryCode,
+            DateOnly? birthday,
+            string? nationalId,
+            string? telephoneCountryCode,
+            string? telephoneNumber,
+            string? emailAddress)
+        {
+            return new CustomerInputDTO
             {
                 Gender = gender,
                 GivenName = givenName,
@@ -58,8 +106,6 @@ namespace Services.Implementations
                 TelephoneNumber = telephoneNumber,
                 EmailAddress = emailAddress
             };
-
-            return _customerRepository.CreateAsync(customer, cancellationToken);
         }
     }
 }

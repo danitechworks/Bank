@@ -6,6 +6,7 @@ namespace DataAccessLayer.Interfaces
     {
         Task<CustomerDetailsDTO?> GetCustomerByIdAsync(int id);
         Task<List<CustomerSearchResultDTO>> SearchCustomersAsync( string? name = null, string? city = null, int page = 1);
-        Task<int> CreateAsync(CreateCustomerDTO customer, CancellationToken cancellationToken = default);
+        Task<int> CreateAsync(CustomerInputDTO customer, CancellationToken cancellationToken = default);
+        Task<bool> UpdateAsync(int customerId, CustomerInputDTO customer, CancellationToken cancellationToken = default);
     }
 }

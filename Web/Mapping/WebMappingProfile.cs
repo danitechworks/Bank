@@ -21,6 +21,7 @@ namespace Web.Mapping
             CreateMap<StaffUserSearchResultDTO, StaffUserSearchResultViewModel>();
             // Map StaffUserEditDTO to StaffUserEditViewModel, ignoring the SelectedRole  and search properties
             CreateMap<StaffUserEditDTO, StaffUserEditViewModel>().ForMember(destination => destination.SelectedRole, options => options.Ignore()).ForMember(destination => destination.Search, options => options.Ignore());
+            CreateMap<CustomerDetailsDTO, CustomerInputViewModel>();
         }
     }
 }
