@@ -301,5 +301,27 @@ namespace DataAccessLayer.Repositories
                 }
             };
         }
+
+        // IasyncEnumerable reads each row using await foreach keeps each customers rows together, for 3 day rule
+        public IAsyncEnumerable<TransactionScanRow> StreamTransactionScanRows()
+        {
+            var query =
+                from disposition in _context.Dispositions
+                from transaction in disposition.Account.Transactions
+                orderby disposition.Customer.Country,
+                        disposition.CustomerId,
+                        transaction.Date,
+                        transaction.TransactionId
+                select new TransactionScanRow(
+                    disposition.Customer.Country,
+                    disposition.CustomerId,
+                    disposition.Customer.Givenname + " " + disposition.Customer.Surname,
+                    transaction.AccountId,
+                    transaction.TransactionId,
+                    transaction.Date,
+                    transaction.Amount);
+
+            return query.AsAsyncEnumerable();
+        }
     }
 }
