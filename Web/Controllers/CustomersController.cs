@@ -119,17 +119,7 @@ public class CustomersController : Controller
     [Authorize(Roles = "Admin,Cashier")]
     public async Task<IActionResult> Create(CustomerInputViewModel model, CancellationToken cancellationToken)
     {
-        if (!CustomerCountries.Codes.TryGetValue(model.Country, out var expectedCode))
-        {
-            ModelState.AddModelError(
-                nameof(model.Country), "Select a supported country.");
-        }
-        else if (!string.Equals(
-            model.CountryCode, expectedCode, StringComparison.OrdinalIgnoreCase))
-        {
-            ModelState.AddModelError(
-                nameof(model.CountryCode), "The country code must match the selected country.");
-        }
+        ValidateCountry(model);
 
         if (!ModelState.IsValid)
         {
@@ -182,5 +172,65 @@ public class CustomersController : Controller
 
         var model = _mapper.Map<CustomerInputViewModel>(customer);
         return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Cashier")]
+    public async Task<IActionResult> Edit([FromRoute] int id,CustomerInputViewModel model, CancellationToken cancellationToken)
+    {
+        if (id <= 0)
+        {
+            return BadRequest();
+        }
+
+        ViewData["CustomerId"] = id;
+        ValidateCountry(model);
+
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var updated = await _customerService.UpdateAsync(
+            customerId: id,
+            gender: model.Gender,
+            givenName: model.GivenName,
+            surname: model.Surname,
+            streetAddress: model.StreetAddress,
+            city: model.City,
+            zipcode: model.Zipcode,
+            country: model.Country,
+            countryCode: model.CountryCode,
+            birthday: model.Birthday,
+            nationalId: model.NationalId,
+            telephoneCountryCode: model.TelephoneCountryCode,
+            telephoneNumber: model.TelephoneNumber,
+            emailAddress: model.EmailAddress,
+            cancellationToken: cancellationToken);
+
+        if (!updated)
+        {
+            return NotFound();
+        }
+
+        TempData["Success"] = "The customer details were updated.";
+        return RedirectToAction(nameof(CustomerDetails), new { id });
+    }
+
+    private void ValidateCountry(CustomerInputViewModel model)
+    {
+        if (string.IsNullOrWhiteSpace(model.Country) ||
+            !CustomerCountries.Codes.TryGetValue(model.Country, out var expectedCode))
+        {
+            ModelState.AddModelError(
+                nameof(model.Country), "Select a supported country.");
+        }
+        else if (!string.Equals(
+            model.CountryCode, expectedCode, StringComparison.OrdinalIgnoreCase))
+        {
+            ModelState.AddModelError(
+                nameof(model.CountryCode), "The country code must match the selected country.");
+        }
     }
 }
