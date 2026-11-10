@@ -5,6 +5,7 @@
 --color-primary: #0E7C7B;
 --color-primary-dark: #095F60;
 --color-primary-light: #DCEFF0;
+--color-logo-blue: #083851;
 
 /* Text Colors */
 --color-heading: #123B50;
@@ -92,16 +93,16 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Primary buttons */
 .btn-primary {
-    --bs-btn-bg: var(--color-primary);
-    --bs-btn-border-color: var(--color-primary);
-    --bs-btn-hover-color: var(--color-heading);
-    --bs-btn-hover-bg: var(--color-sage);
-    --bs-btn-hover-border-color: var(--color-sage);
-    --bs-btn-active-color: var(--color-heading);
-    --bs-btn-active-bg: var(--color-sage);
-    --bs-btn-active-border-color: var(--color-sage);
-    --bs-btn-disabled-bg: var(--color-primary);
-    --bs-btn-disabled-border-color: var(--color-primary);
+    --bs-btn-bg: var(--color-logo-blue);
+    --bs-btn-border-color: var(--color-logo-blue);
+    --bs-btn-hover-color: var(--bs-btn-color);
+    --bs-btn-hover-bg: var(--color-primary);
+    --bs-btn-hover-border-color: var(--color-primary);
+    --bs-btn-active-color: var(--bs-btn-color);
+    --bs-btn-active-bg: var(--color-primary);
+    --bs-btn-active-border-color: var(--color-primary);
+    --bs-btn-disabled-bg: var(--color-logo-blue);
+    --bs-btn-disabled-border-color: var(--color-logo-blue);
     --bs-btn-focus-shadow-rgb: 14, 124, 123;
 }
 
@@ -148,7 +149,7 @@ h1, h2, h3, h4, h5, h6 {
     object-fit: contain
 }
 .sb-topnav.navbar-light #sidebarToggle {
-    color: var(--color-heading);
+    color: var(--color-logo-blue);
     margin: 0 14px;
     padding: 8px;
     flex-shrink: 0;
@@ -163,7 +164,7 @@ h1, h2, h3, h4, h5, h6 {
     background: #eaf0f4;
     border: 1px solid #dce5ec;
     border-radius: 8px;
-    color: var(--color-text-muted);
+    color: var(--color-logo-blue);
     font-size: 13px;
 }
 .nordhaven-search input {
@@ -216,13 +217,13 @@ h1, h2, h3, h4, h5, h6 {
 #sidenavAccordion .sb-sidenav-menu .nav { gap: 2px; }
 #sidenavAccordion .sidebar-role {
     padding: 4px 10px 0;
-    color: var(--color-primary-dark);
+    color: var(--color-logo-blue);
     font-size: 18px;
     font-weight: 700;
 }
 
 #sidenavAccordion .sb-sidenav-menu-heading {
-    color: #718598;
+    color: var(--color-logo-blue);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: .035em;
@@ -241,7 +242,7 @@ h1, h2, h3, h4, h5, h6 {
     width: 20px;
     margin: 0;
     text-align: center;
-    color: #627f92;
+    color: var(--color-logo-blue);
     font-size: 15px;
 }
 #sidenavAccordion .nav-link:hover { background: #eaf2f5; color: var(--color-heading); }
@@ -256,9 +257,7 @@ h1, h2, h3, h4, h5, h6 {
     background: var(--color-primary);
     border-radius: 3px;
 }
-#sidenavAccordion .nav-link.active .sb-nav-link-icon { color: #095369; }
-#sidenavAccordion .sidebar-placeholder,
-#sidenavAccordion .sidebar-placeholder .sb-nav-link-icon {
+#sidenavAccordion .sidebar-placeholder {
     color: var(--color-text-muted);
 }
 #sidenavAccordion .sidebar-placeholder:hover {
@@ -516,6 +515,46 @@ h1, h2, h3, h4, h5, h6 {
 
 .icon-badge-receiver {
     --badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='6' width='14' height='14' rx='3'/%3E%3Cpath d='M9 6V4h6v2m-3 4v6m-3-3 3 3 3-3'/%3E%3C/svg%3E");
+}
+
+/* Footer */
+.site-footer {
+    background-color: var(--color-background);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+
+.footer-logo {
+    display: block;
+    width: 150px;
+    height: auto;
+    margin-bottom: .25rem;
+}
+
+.site-footer .footer-link {
+    color: var(--color-logo-blue);
+    text-decoration: none;
+}
+
+.footer-social-link {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--border-radius);
+    background-color: var(--color-primary-light);
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.footer-social-link:hover {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.site-footer .footer-link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
 @media (max-width: 767.98px) {
