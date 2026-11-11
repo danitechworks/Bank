@@ -319,8 +319,10 @@ namespace DataAccessLayer.Repositories
             var query =
                 from disposition in _context.Dispositions
                 from transaction in disposition.Account.Transactions
-                where transaction.TransactionId <= latestTransactionId && (transaction.TransactionId > lastProcessedId
-                    || (transaction.Date >= windowStart && transaction.Date <= today))
+                where transaction.TransactionId <= latestTransactionId
+                  && ((transaction.Date >= windowStart && transaction.Date <= today)
+                      || (transaction.TransactionId > lastProcessedId
+                          && (transaction.Amount > 15_000m || transaction.Amount < -15_000m)))
                 orderby disposition.Customer.Country,
                         disposition.CustomerId,
                         transaction.Date,
