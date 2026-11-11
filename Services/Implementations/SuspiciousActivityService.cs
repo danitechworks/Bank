@@ -29,13 +29,9 @@ public class SuspiciousActivityService
         {
             if (row.CustomerId != currentCustomerId)
             {
-                foreach (var suspiciousRow in GetSuspiciousRecentRows(recentRows))
+                foreach (var suspiciousRow in GetSuspiciousRecentRows(recentRows, lastProcessedId))
                 {
-                    // yield return returns each suspicious row to the caller, allowing them to process it immediately without waiting for the entire list to be built
-                    if (suspiciousRow.TransactionId > lastProcessedId)
-                    {
-                        yield return suspiciousRow;
-                    }
+                    yield return suspiciousRow;
                 }
 
                 recentRows.Clear();
@@ -52,17 +48,20 @@ public class SuspiciousActivityService
             }
         }
 
-        foreach (var suspiciousRow in GetSuspiciousRecentRows(recentRows))
+        foreach (var suspiciousRow in GetSuspiciousRecentRows(recentRows, lastProcessedId))
         {
             yield return suspiciousRow;
         }
     }
 
     private static IEnumerable<TransactionScanRow> GetSuspiciousRecentRows(
-        List<TransactionScanRow> recentRows)
+        List<TransactionScanRow> recentRows,
+        int lastProcessedId)
     {
         var total = recentRows.Sum(row => Math.Abs(row.Amount));
 
-        return recentRows.Where(row => total > 23_000m || Math.Abs(row.Amount) > 15_000m);
+        return recentRows.Where(row =>
+            row.TransactionId > lastProcessedId &&
+            (total > 23_000m || Math.Abs(row.Amount) > 15_000m));
     }
 }
