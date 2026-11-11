@@ -23,6 +23,8 @@ namespace Services.DependencyInjection
             services.AddScoped<IApplicationInitializer, ApplicationInitializer>();
             services.AddScoped<IStaffUserService, StaffUserService>();
 
+            services.AddScoped<SuspiciousActivityService>();
+
             return services;
         }
     }
