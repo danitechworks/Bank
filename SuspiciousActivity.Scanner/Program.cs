@@ -15,11 +15,12 @@ internal static class Program
         using var serviceProvider = services.BuildServiceProvider();
 
         Console.WriteLine("Bank services registered.");
+        Console.WriteLine("Suspicious activity scanner initialized, scan in process.");
 
         using var scope = serviceProvider.CreateScope();
         var scanner = scope.ServiceProvider.GetRequiredService<SuspiciousActivityService>();
         var checkpointPath = settings.CheckpointPath;
-        var lastProcessedId = await ScanCheckpoint.ReadAsync(checkpointPath);
+        var lastProcessedId = await ScanCheckpoint.ReadAsync(checkpointPath, settings.LegacyCheckpointPath);
         var latestTransactionId = await scanner.GetLatestTransactionIdAsync();
 
         var flaggedRows = await CountryReportWriter.WriteAsync(

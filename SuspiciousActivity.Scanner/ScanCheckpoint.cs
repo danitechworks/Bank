@@ -2,8 +2,13 @@
 
 internal static class ScanCheckpoint
 {
-    public static async Task<int> ReadAsync(string checkpointPath)
+    public static async Task<int> ReadAsync(string checkpointPath, string legacyCheckpointPath)
     {
+        if (!File.Exists(checkpointPath) && File.Exists(legacyCheckpointPath))
+        {
+            File.Move(legacyCheckpointPath, checkpointPath);
+        }
+
         if (!File.Exists(checkpointPath))
         {
             return 0;

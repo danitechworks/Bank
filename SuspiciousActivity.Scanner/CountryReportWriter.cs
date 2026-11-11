@@ -10,9 +10,13 @@ internal static class CountryReportWriter
         IAsyncEnumerable<TransactionScanRow> suspiciousRows,
         string reportsFolder)
     {
-        var scanTimestamp = DateTimeOffset.UtcNow.ToString(
-            "yyyy-MM-dd_HH-mm-ss-fff'Z'", CultureInfo.InvariantCulture);
         Directory.CreateDirectory(reportsFolder);
+        var scanTime = DateTimeOffset.Now;
+        var scanTimestamp = scanTime.ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture);
+        if (Directory.EnumerateFiles(reportsFolder, $"{scanTimestamp}_??.txt").Any())
+        {
+            scanTimestamp = scanTime.ToString("yyyy-MM-dd_HH-mm-ss.fff", CultureInfo.InvariantCulture);
+        }
 
         var writers = new Dictionary<string, StreamWriter>(StringComparer.OrdinalIgnoreCase);
         var flaggedRows = 0;
@@ -21,7 +25,7 @@ internal static class CountryReportWriter
         {
             foreach (var country in CustomerCountries.Codes)
             {
-                var reportPath = Path.Combine(reportsFolder, $"{country.Value}_{scanTimestamp}.txt");
+                var reportPath = Path.Combine(reportsFolder, $"{scanTimestamp}_{country.Value}.txt");
                 var reportStream = new FileStream(reportPath, FileMode.CreateNew, FileAccess.Write);
                 writers.Add(country.Key, new StreamWriter(reportStream));
             }
