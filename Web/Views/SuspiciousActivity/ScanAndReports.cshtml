@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Suspicious Activity";
+}
+
+<div class="card">
+    <h2 class="card-header h6 mb-0">Transaction scan</h2>
+    <div class="card-body">
+        <form asp-action="Run" method="post">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-play me-2" aria-hidden="true"></i>Run Scan
+            </button>
+        </form>
+    </div>
+</div>

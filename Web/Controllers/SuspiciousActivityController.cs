@@ -21,6 +21,12 @@ public class SuspiciousActivityController : Controller
         _environment = environment;
     }
 
+    [HttpGet]
+    public IActionResult ScanAndReports()
+    {
+        return View();
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Run()
@@ -36,7 +42,7 @@ public class SuspiciousActivityController : Controller
         if (string.IsNullOrWhiteSpace(reportsFolder))
         {
             TempData["Error"] = "Set a reports folder before running the suspicious activity scan.";
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction(nameof(ScanAndReports));
         }
 
         var connectionString = _configuration.GetConnectionString("DefaultConnection")
@@ -45,6 +51,6 @@ public class SuspiciousActivityController : Controller
         var flaggedRows = await _runner.RunAsync(reportsFolder, connectionString);
 
         TempData["Success"] = $"Scan complete. Wrote {flaggedRows:N0} customer transaction rows.";
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction(nameof(ScanAndReports));
     }
 }
