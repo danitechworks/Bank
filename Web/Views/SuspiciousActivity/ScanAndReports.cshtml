@@ -1,8 +1,10 @@
-﻿@{
+﻿@model IReadOnlyDictionary<string, string>
+
+@{
     ViewData["Title"] = "Suspicious Activity";
 }
 
-<div class="card">
+<div class="card themed-card">
     <h2 class="card-header h6 mb-0">Transaction scan</h2>
     <div class="card-body">
         <form asp-action="Run" method="post">
@@ -12,3 +14,21 @@
         </form>
     </div>
 </div>
+
+@if (Model is { Count: > 0 })
+{
+    <div class="card themed-card mt-4">
+        <h2 class="card-header h6 mb-0">Reports from your last scan</h2>
+        <ul class="list-group list-group-flush">
+            @foreach (var report in Model)
+            {
+                <li class="list-group-item">
+                    <strong>@report.Key</strong>
+                    <a asp-action="Download" asp-route-fileName="@report.Value" class="ms-2">
+                        <i class="fas fa-download me-1" aria-hidden="true"></i>Download report
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+}

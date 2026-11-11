@@ -14,7 +14,7 @@ public class SuspiciousActivityScanRunner
         _scanner = scanner;
     }
 
-    public async Task<int> RunAsync(string reportsFolder, string connectionString)
+    public async Task<ScanReportResult> RunAsync(string reportsFolder, string connectionString)
     {
         var database = new SqlConnectionStringBuilder(connectionString);
         var databaseKey = $"{database.DataSource}\n{database.InitialCatalog}".ToUpperInvariant();
@@ -26,12 +26,12 @@ public class SuspiciousActivityScanRunner
         var lastProcessedId = await ScanCheckpoint.ReadAsync(checkpointPath, legacyCheckpointPath);
         var latestTransactionId = await _scanner.GetLatestTransactionIdAsync();
 
-        var flaggedRows = await CountryReportWriter.WriteAsync(
+        var results = await CountryReportWriter.WriteAsync(
             _scanner.FindSuspiciousTransactionsAsync(lastProcessedId, latestTransactionId),
             reportsFolder);
 
         await ScanCheckpoint.SaveAsync(checkpointPath, latestTransactionId);
 
-        return flaggedRows;
+        return results;
     }
 }

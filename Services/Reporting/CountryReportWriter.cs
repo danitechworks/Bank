@@ -6,7 +6,7 @@ namespace Services.Reporting;
 
 public static class CountryReportWriter
 {
-    public static async Task<int> WriteAsync(
+    public static async Task<ScanReportResult> WriteAsync(
         IAsyncEnumerable<TransactionScanRow> suspiciousRows,
         string reportsFolder)
     {
@@ -20,12 +20,16 @@ public static class CountryReportWriter
 
         var writers = new Dictionary<string, StreamWriter>(StringComparer.OrdinalIgnoreCase);
         var flaggedRows = 0;
+        var transactionIds = new HashSet<int>();
+        var reportFiles = new Dictionary<string, string>();
 
         try
         {
             foreach (var country in CustomerCountries.Codes)
             {
-                var reportPath = Path.Combine(reportsFolder, $"{scanTimestamp}_{country.Value}.txt");
+                var fileName = $"{scanTimestamp}_{country.Value}.txt";
+                var reportPath = Path.Combine(reportsFolder, fileName);
+                reportFiles.Add(country.Key, fileName);
                 var reportStream = new FileStream(reportPath, FileMode.CreateNew, FileAccess.Write);
                 writers.Add(country.Key, new StreamWriter(reportStream));
             }
@@ -37,6 +41,7 @@ public static class CountryReportWriter
                     $"Transaction {row.TransactionId} | {row.Date:yyyy-MM-dd} | {row.Amount:N2} SEK");
 
                 flaggedRows++;
+                transactionIds.Add(row.TransactionId);
             }
         }
         finally
@@ -47,6 +52,6 @@ public static class CountryReportWriter
             }
         }
 
-        return flaggedRows;
+        return new ScanReportResult(transactionIds.Count, flaggedRows, reportFiles);
     }
 }
