@@ -6,8 +6,8 @@ using System.Text;
 
 namespace SuspiciousActivity.Scanner;
 
-internal record ScannerSettings(IConfiguration BankConfiguration, string ReportsFolder,
-    string CheckpointPath, string LegacyCheckpointPath)
+internal record ScannerSettings(IConfiguration BankConfiguration,
+    string ReportsFolder)
 {
     public static ScannerSettings Load()
     {
@@ -49,6 +49,6 @@ internal record ScannerSettings(IConfiguration BankConfiguration, string Reports
         var checkpointPath = Path.Combine(reportsFolder, $"checkpoint-{databaseHash[..12]}.txt");
         var legacyCheckpointPath = Path.Combine(reportsFolder, $"checkpoint-{databaseHash}.txt");
 
-        return new ScannerSettings(configuration, reportsFolder, checkpointPath, legacyCheckpointPath);
+        return new ScannerSettings(configuration, reportsFolder);
     }
 }

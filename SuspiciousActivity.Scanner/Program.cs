@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Services.DependencyInjection;
-using Services.Implementations;
+using Services.Reporting;
+using Microsoft.Extensions.Configuration;
 
 namespace SuspiciousActivity.Scanner;
 
@@ -18,16 +19,12 @@ internal static class Program
         Console.WriteLine("Suspicious activity scanner initialized, scan in process.");
 
         using var scope = serviceProvider.CreateScope();
-        var scanner = scope.ServiceProvider.GetRequiredService<SuspiciousActivityService>();
-        var checkpointPath = settings.CheckpointPath;
-        var lastProcessedId = await ScanCheckpoint.ReadAsync(checkpointPath, settings.LegacyCheckpointPath);
-        var latestTransactionId = await scanner.GetLatestTransactionIdAsync();
+        var runner = scope.ServiceProvider.GetRequiredService<SuspiciousActivityScanRunner>();
+        var connectionString = settings.BankConfiguration.GetConnectionString("DefaultConnection")
+            ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
-        var flaggedRows = await CountryReportWriter.WriteAsync(
-            scanner.FindSuspiciousTransactionsAsync(lastProcessedId, latestTransactionId),
-            settings.ReportsFolder);
-        await ScanCheckpoint.SaveAsync(checkpointPath, latestTransactionId);
-
+        var flaggedRows = await runner.RunAsync(settings.ReportsFolder, connectionString);
+        
         Console.WriteLine($"Scan complete. Wrote {flaggedRows:N0} customer transaction rows.");
         Console.WriteLine($"Reports saved to {settings.ReportsFolder}");
     }
