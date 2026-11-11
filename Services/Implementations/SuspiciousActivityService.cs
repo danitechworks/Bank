@@ -12,7 +12,12 @@ public class SuspiciousActivityService
         _accountRepository = accountRepository;
     }
 
-    public async IAsyncEnumerable<TransactionScanRow> FindSuspiciousTransactionsAsync()
+    public Task<int> GetLatestTransactionIdAsync()
+    {
+        return _accountRepository.GetLatestTransactionIdAsync();
+    }
+
+    public async IAsyncEnumerable<TransactionScanRow> FindSuspiciousTransactionsAsync(int lastProcessedId = 0, int latestTransactionId = int.MaxValue)
     {
         var today = DateOnly.FromDateTime(DateTime.Today);
         var windowStart = today.AddDays(-2);
@@ -20,14 +25,17 @@ public class SuspiciousActivityService
         int? currentCustomerId = null;
         var recentRows = new List<TransactionScanRow>();
 
-        await foreach (var row in _accountRepository.StreamTransactionScanRows())
+        await foreach (var row in _accountRepository.StreamTransactionScanRows(lastProcessedId, latestTransactionId, windowStart, today))
         {
             if (row.CustomerId != currentCustomerId)
             {
                 foreach (var suspiciousRow in GetSuspiciousRecentRows(recentRows))
                 {
                     // yield return returns each suspicious row to the caller, allowing them to process it immediately without waiting for the entire list to be built
-                    yield return suspiciousRow;
+                    if (suspiciousRow.TransactionId > lastProcessedId)
+                    {
+                        yield return suspiciousRow;
+                    }
                 }
 
                 recentRows.Clear();

@@ -302,12 +302,25 @@ namespace DataAccessLayer.Repositories
             };
         }
 
+        public async Task<int> GetLatestTransactionIdAsync()
+        {
+            var latestId = await _context.Transactions
+                .MaxAsync(transaction => (int?)transaction.TransactionId);
+
+            return latestId ?? 0;
+        }
+
         // IasyncEnumerable reads each row using await foreach keeps each customers rows together, for 3 day rule
-        public IAsyncEnumerable<TransactionScanRow> StreamTransactionScanRows()
+        public IAsyncEnumerable<TransactionScanRow> StreamTransactionScanRows(int lastProcessedId,
+            int latestTransactionId,
+            DateOnly windowStart,
+            DateOnly today)
         {
             var query =
                 from disposition in _context.Dispositions
                 from transaction in disposition.Account.Transactions
+                where transaction.TransactionId <= latestTransactionId && (transaction.TransactionId > lastProcessedId
+                    || (transaction.Date >= windowStart && transaction.Date <= today))
                 orderby disposition.Customer.Country,
                         disposition.CustomerId,
                         transaction.Date,
