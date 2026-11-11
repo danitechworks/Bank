@@ -1,8 +1,9 @@
 ﻿using DataAccessLayer.DependencyInjection;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Services.Implementations;
 using Services.Interfaces;
-using Microsoft.Extensions.Configuration;
+using Services.Reporting;
 
 namespace Services.DependencyInjection
 {
@@ -24,6 +25,7 @@ namespace Services.DependencyInjection
             services.AddScoped<IStaffUserService, StaffUserService>();
 
             services.AddScoped<SuspiciousActivityService>();
+            services.AddScoped<SuspiciousActivityScanRunner>();
 
             return services;
         }

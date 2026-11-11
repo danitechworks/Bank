@@ -129,12 +129,12 @@
             @if (isAdmin)
             {
                 <div class="sb-sidenav-menu-heading">Suspicious Activity</div>
-                <span class="nav-link sidebar-placeholder" aria-disabled="true">
+                <a class="nav-link" asp-controller="SuspiciousActivity" asp-action="ScanAndReports">
                     <span class="sb-nav-link-icon">
                         <i class="fas fa-terminal" aria-hidden="true"></i>
                     </span>
-                    Launch Console App
-                </span>
+                    Scan and Reports
+                </a>
             }
         </div>
     </div>
