@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
+using System.ComponentModel.DataAnnotations;
 
 namespace Web.ViewModels.Accounts
 {
@@ -20,6 +21,7 @@ namespace Web.ViewModels.Accounts
 
         public List<string> CustomerNames { get; set; } = new();
 
+        [BindNever]
         public decimal Balance { get; set; }
     }
 }
