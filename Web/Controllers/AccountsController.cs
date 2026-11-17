@@ -11,6 +11,9 @@ namespace Web.Controllers
     {
         private readonly IAccountService _accountService;
         private readonly IMapper _mapper;
+        private const int TransactionPageSize = 20;
+        private const int MaxTransactionPage = int.MaxValue / TransactionPageSize + 1;
+
         public AccountsController(IAccountService accountService, IMapper mapper)
         {
             _accountService = accountService;
@@ -20,6 +23,11 @@ namespace Web.Controllers
         [Authorize(Roles = "Admin, Cashier")]
         public async Task<IActionResult> AccountDetails(int id, int page = 1)
         {
+            if (!ModelState.IsValid || page > MaxTransactionPage)
+            {
+                return BadRequest("Invalid page number.");
+            }
+
             var accountDetails = await _accountService.GetAccountByIdAsync(id, page);
 
             if (accountDetails == null)
@@ -34,9 +42,9 @@ namespace Web.Controllers
         [Authorize(Roles = "Admin, Cashier")]
         public async Task<IActionResult> Transactions(int id, int page = 2)
         {
-            if (id <= 0 || page < 1)
+            if (!ModelState.IsValid || id <= 0 || page < 1 || page > MaxTransactionPage)
             {
-                return BadRequest();
+                return BadRequest("Invalid account ID or page number.");
             }
 
             var account = await _accountService.GetAccountByIdAsync(id, page);

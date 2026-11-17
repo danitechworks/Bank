@@ -23,9 +23,8 @@ internal static class Program
         var connectionString = settings.BankConfiguration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
-        var flaggedRows = await runner.RunAsync(settings.ReportsFolder, connectionString);
-        
-        Console.WriteLine($"Scan complete. Wrote {flaggedRows:N0} customer transaction rows.");
+        var result = await runner.RunAsync(settings.ReportsFolder, connectionString);
+        Console.WriteLine($"Scan complete. Wrote {result.ReportRows:N0} customer transaction rows.");
         Console.WriteLine($"Reports saved to {settings.ReportsFolder}");
     }
 }
