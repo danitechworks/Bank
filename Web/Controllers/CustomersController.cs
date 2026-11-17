@@ -84,6 +84,14 @@ public class CustomersController : Controller
     [Authorize(Roles = "Admin,Cashier")]
     public async Task<IActionResult> CustomerSearch(string? name = null, string? city = null,int page = 1)
     {
+        const int pageSize = 50;
+        const int maxPage = int.MaxValue / pageSize + 1;
+
+        if (!ModelState.IsValid || page > maxPage)
+        {
+            return BadRequest("Invalid page number.");
+        }
+
         page = Math.Max(1, page);
 
         var model = new CustomerSearchViewModel
