@@ -18,7 +18,7 @@ namespace DataAccessLayer.Repositories
             _context = context;
         }   
 
-        public async Task<AccountDetailsDTO?> GetAccountByIdAsync(int id, int page = 1)
+        public async Task<AccountDetailsDTO?> GetAccountByIdAsync(int id, int page = 1, bool oldestFirst = false)
         {
             page = Math.Max(1, page);
 
@@ -41,12 +41,16 @@ namespace DataAccessLayer.Repositories
                 .Select(d => d.Customer.Givenname + " " + d.Customer.Surname)
                 .Distinct()
                 .ToListAsync();
-
-            account.Transactions = await _context.Transactions
+            var transactions = _context.Transactions
                 .AsNoTracking()
-                .Where(t => t.AccountId == id)
-                .OrderByDescending(t => t.Date)
-                .ThenByDescending(t => t.TransactionId)
+                .Where(t => t.AccountId == id);
+
+            var orderedTransactions = oldestFirst
+                ? transactions.OrderBy(t => t.Date).ThenBy(t => t.TransactionId)
+                : transactions.OrderByDescending(t => t.Date)
+                              .ThenByDescending(t => t.TransactionId);
+
+            account.Transactions = await orderedTransactions
                 .Skip((page - 1) * 20)
                 .Take(21)
                 .Select(t => new AccountTransactionDTO

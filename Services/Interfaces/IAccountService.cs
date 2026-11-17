@@ -4,7 +4,7 @@ namespace Services.Interfaces
 {
     public interface IAccountService
     {
-        Task<AccountDetailsDTO?> GetAccountByIdAsync(int id, int page = 1);
+        Task<AccountDetailsDTO?> GetAccountByIdAsync(int id, int page = 1, bool oldestFirst = false);
 
         Task<AccountTransactionDTO?> DepositAsync(int accountId, decimal amount, string operation);
 

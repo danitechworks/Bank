@@ -12,9 +12,9 @@ namespace Services.Implementations
             _accountRepository = accountRepository;
         }
 
-        public Task<AccountDetailsDTO?> GetAccountByIdAsync(int id, int page = 1)
+        public Task<AccountDetailsDTO?> GetAccountByIdAsync(int id, int page = 1, bool oldestFirst = false)
         {
-            return _accountRepository.GetAccountByIdAsync(id, page);
+            return _accountRepository.GetAccountByIdAsync(id, page, oldestFirst);
         }
 
         public Task<AccountTransactionDTO?> DepositAsync(int accountId, decimal amount, string operation)
