@@ -4,8 +4,19 @@
     ViewData["Title"] = "Suspicious Activity";
 }
 
+@section PageHeading {
+    <h1 class="mb-0"><i class="fas fa-shield-halved me-2" aria-hidden="true"></i>@ViewData["Title"]</h1>
+}
+
+@if (TempData["ScanSuccess"] is string scanSuccess)
+{
+    <div class="alert scan-complete-alert" role="status">@scanSuccess</div>
+}
+
 <div class="card themed-card">
-    <h2 class="card-header h6 mb-0">Transaction scan</h2>
+    <h2 class="card-header h6 mb-0">
+        <i class="fas fa-magnifying-glass me-2" aria-hidden="true"></i>Transaction scan
+    </h2>
     <div class="card-body">
         <form asp-action="Run" method="post">
             <button type="submit" class="btn btn-primary">
@@ -18,13 +29,17 @@
 @if (Model is { Count: > 0 })
 {
     <div class="card themed-card mt-4">
-        <h2 class="card-header h6 mb-0">Reports from your last scan</h2>
+        <h2 class="card-header h6 mb-0">
+            <i class="fas fa-file-lines me-2" aria-hidden="true"></i>Reports from your last scan
+        </h2>
         <ul class="list-group list-group-flush">
             @foreach (var report in Model)
             {
-                <li class="list-group-item">
+                <li class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <strong>@report.Key</strong>
-                    <a asp-action="Download" asp-route-fileName="@report.Value" class="ms-2">
+                    <a asp-action="Download" asp-route-fileName="@report.Value"
+                       class="btn btn-secondary btn-sm"
+                       aria-label="Download report for @report.Key">
                         <i class="fas fa-download me-1" aria-hidden="true"></i>Download report
                     </a>
                 </li>

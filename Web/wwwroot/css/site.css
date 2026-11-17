@@ -69,7 +69,8 @@ h1, h2, h3, h4, h5, h6 {
     --bs-pagination-active-border-color: var(--color-primary-dark);
 }
 
-.account-summary {
+.account-summary,
+.scan-complete-alert {
     --bs-alert-color: var(--color-heading);
     --bs-alert-bg: #eee6dd;
     --bs-alert-border-color: var(--color-sand);
