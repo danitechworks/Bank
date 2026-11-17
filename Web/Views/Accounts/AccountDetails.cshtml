@@ -3,6 +3,19 @@
 <h2><i class="fas fa-wallet me-2" aria-hidden="true"></i>Account: @Model.AccountId - @string.Join(", ", Model.CustomerNames)</h2>
 <p>Balance: @SekCurrency.Format(Model.Balance)</p>
 
+<form asp-controller="Accounts" asp-action="AccountDetails"
+      asp-route-id="@Model.AccountId" method="get"
+      class="d-flex flex-wrap align-items-end gap-2 mb-3">
+    <div>
+        <label for="oldestFirst" class="form-label">Sort by date</label>
+        <select id="oldestFirst" name="oldestFirst" class="form-select">
+            <option value="false" selected="@(!Model.OldestFirst)">Newest first</option>
+            <option value="true" selected="@Model.OldestFirst">Oldest first</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Apply</button>
+</form>
+
 <div class="card mb-4 transactions-card">
     <table class="table">
         <thead>
@@ -36,7 +49,7 @@
                 type="button"
                 class="btn btn-primary"
                 data-url="@Url.Action("Transactions", "Accounts",
-                                      new { id = Model.AccountId })"
+                                      new { id = Model.AccountId, oldestFirst = Model.OldestFirst })"
                 data-next-page="2">
             Load more
         </button>

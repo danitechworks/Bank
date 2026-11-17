@@ -21,14 +21,14 @@ namespace Web.Controllers
         }
 
         [Authorize(Roles = "Admin, Cashier")]
-        public async Task<IActionResult> AccountDetails(int id, int page = 1)
+        public async Task<IActionResult> AccountDetails(int id, int page = 1, bool oldestFirst = false)
         {
             if (!ModelState.IsValid || page > MaxTransactionPage)
             {
                 return BadRequest("Invalid page number.");
             }
 
-            var accountDetails = await _accountService.GetAccountByIdAsync(id, page);
+            var accountDetails = await _accountService.GetAccountByIdAsync(id, page, oldestFirst);
 
             if (accountDetails == null)
             {
@@ -36,18 +36,19 @@ namespace Web.Controllers
             }
 
             var model = _mapper.Map<AccountDetailsViewModel>(accountDetails);
+            model.OldestFirst = oldestFirst;
             return View(model);
         }
 
         [Authorize(Roles = "Admin, Cashier")]
-        public async Task<IActionResult> Transactions(int id, int page = 2)
+        public async Task<IActionResult> Transactions(int id, int page = 2, bool oldestFirst = false)
         {
             if (!ModelState.IsValid || id <= 0 || page < 1 || page > MaxTransactionPage)
             {
                 return BadRequest("Invalid account ID or page number.");
             }
 
-            var account = await _accountService.GetAccountByIdAsync(id, page);
+            var account = await _accountService.GetAccountByIdAsync(id, page, oldestFirst);
 
             if (account is null)
             {
