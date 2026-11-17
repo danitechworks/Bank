@@ -80,7 +80,7 @@ public class SuspiciousActivityController : Controller
 
         var results = await _runner.RunAsync(reportsFolder, connectionString);
 
-        TempData["Success"] = $"Scan complete. Flagged transactions: {results.FlaggedTransactions:N0}. Report rows: {results.ReportRows:N0}.";
+        TempData["ScanSuccess"] = $"Scan complete. Flagged transactions: {results.FlaggedTransactions:N0}. Report rows: {results.ReportRows:N0}.";
 
         TempData["ScanReportFiles"] = JsonSerializer.Serialize(results.ReportFiles);
         return RedirectToAction(nameof(ScanAndReports));
