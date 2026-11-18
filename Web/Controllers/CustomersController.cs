@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 using Web.ViewModels.Customers;
 using Services.Validation;
+using System.Text.RegularExpressions;
 
 namespace Web.Controllers;
 
@@ -127,7 +128,7 @@ public class CustomersController : Controller
     [Authorize(Roles = "Admin,Cashier")]
     public async Task<IActionResult> Create(CustomerInputViewModel model, CancellationToken cancellationToken)
     {
-        ValidateCountry(model);
+        ValidateCustomerDetails(model);
 
         if (!ModelState.IsValid)
         {
@@ -193,7 +194,7 @@ public class CustomersController : Controller
         }
 
         ViewData["CustomerId"] = id;
-        ValidateCountry(model);
+        ValidateCustomerDetails(model);
 
         if (!ModelState.IsValid)
         {
@@ -226,19 +227,34 @@ public class CustomersController : Controller
         return RedirectToAction(nameof(CustomerDetails), new { id });
     }
 
-    private void ValidateCountry(CustomerInputViewModel model)
+    private void ValidateCustomerDetails(CustomerInputViewModel model)
     {
+        if (model.Birthday is DateOnly birthday &&
+            (birthday < CustomerInputViewModel.EarliestBirthday ||
+             birthday > DateOnly.FromDateTime(DateTime.Today)))
+        {
+            ModelState.AddModelError(nameof(model.Birthday), CustomerInputViewModel.BirthdayError);
+        }
+
         if (string.IsNullOrWhiteSpace(model.Country) ||
             !CustomerCountries.Codes.TryGetValue(model.Country, out var expectedCode))
         {
             ModelState.AddModelError(
                 nameof(model.Country), "Select a supported country.");
+            return;
         }
-        else if (!string.Equals(
+
+        if (!string.Equals(
             model.CountryCode, expectedCode, StringComparison.OrdinalIgnoreCase))
         {
             ModelState.AddModelError(
                 nameof(model.CountryCode), "The country code must match the selected country.");
+        }
+
+        if (!string.IsNullOrWhiteSpace(model.Zipcode) &&
+            !Regex.IsMatch(model.Zipcode.Trim(), CustomerCountries.PostalCodePattern(expectedCode)))
+        {
+            ModelState.AddModelError(nameof(model.Zipcode), CustomerInputViewModel.PostalCodeError);
         }
     }
 }

@@ -1,26 +1,33 @@
 ﻿@model Web.ViewModels.Customers.CustomerInputViewModel
 @using Services.Validation
+@using Web.ViewModels.Customers
+
+<p class="form-text mt-0 mb-3"><span class="text-danger" aria-hidden="true">*</span> Required fields</p>
 
 <div class="row g-3">
     <div class="col-12 col-md-6">
         <label asp-for="GivenName" class="form-label">
             <i class="fas fa-user form-label-icon me-2" aria-hidden="true"></i>First name
+            <span class="text-danger" aria-hidden="true">*</span>
         </label>
-        <input asp-for="GivenName" class="form-control" autocomplete="given-name" />
+        <input asp-for="GivenName" class="form-control" autocomplete="given-name" aria-required="true" />
         <span asp-validation-for="GivenName" class="text-danger"></span>
     </div>
 
     <div class="col-12 col-md-6">
         <label asp-for="Surname" class="form-label">
             <i class="fas fa-user form-label-icon me-2" aria-hidden="true"></i>Last name
+            <span class="text-danger" aria-hidden="true">*</span>
         </label>
-        <input asp-for="Surname" class="form-control" autocomplete="family-name" />
+        <input asp-for="Surname" class="form-control" autocomplete="family-name" aria-required="true" />
         <span asp-validation-for="Surname" class="text-danger"></span>
     </div>
 
     <div class="col-12 col-md-6">
-        <label asp-for="Gender" class="form-label"></label>
-        <select asp-for="Gender" class="form-select">
+        <label asp-for="Gender" class="form-label">
+            @Html.DisplayNameFor(model => model.Gender) <span class="text-danger" aria-hidden="true">*</span>
+        </label>
+        <select asp-for="Gender" class="form-select" aria-required="true">
             <option value="">Select gender</option>
             <option value="Male">Male</option>
             <option value="Female">Female</option>
@@ -32,7 +39,10 @@
         <label asp-for="Birthday" class="form-label">
             <i class="fas fa-calendar form-label-icon me-2" aria-hidden="true"></i>Date of birth
         </label>
-        <input asp-for="Birthday" class="form-control" autocomplete="bday" />
+        <input asp-for="Birthday" class="form-control" autocomplete="bday"
+               min="@CustomerInputViewModel.EarliestBirthday.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)"
+               max="@DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)"
+               data-val="true" data-val-birthday="@CustomerInputViewModel.BirthdayError" />
         <span asp-validation-for="Birthday" class="text-danger"></span>
     </div>
 
@@ -55,35 +65,43 @@
     <div class="col-12">
         <label asp-for="StreetAddress" class="form-label">
             <i class="fas fa-house form-label-icon me-2" aria-hidden="true"></i>Street address
+            <span class="text-danger" aria-hidden="true">*</span>
         </label>
-        <input asp-for="StreetAddress" class="form-control" autocomplete="street-address" />
+        <input asp-for="StreetAddress" class="form-control" autocomplete="street-address" aria-required="true" />
         <span asp-validation-for="StreetAddress" class="text-danger"></span>
     </div>
 
     <div class="col-12 col-md-6">
         <label asp-for="City" class="form-label">
             <i class="fas fa-location-dot form-label-icon me-2" aria-hidden="true"></i>City
+            <span class="text-danger" aria-hidden="true">*</span>
         </label>
-        <input asp-for="City" class="form-control" autocomplete="address-level2" />
+        <input asp-for="City" class="form-control" autocomplete="address-level2" aria-required="true" />
         <span asp-validation-for="City" class="text-danger"></span>
     </div>
 
     <div class="col-12 col-md-6">
-        <label asp-for="Zipcode" class="form-label"></label>
-        <input asp-for="Zipcode" class="form-control" autocomplete="postal-code" />
+        <label asp-for="Zipcode" class="form-label">
+            @Html.DisplayNameFor(model => model.Zipcode) <span class="text-danger" aria-hidden="true">*</span>
+        </label>
+        <input asp-for="Zipcode" class="form-control" autocomplete="postal-code" inputmode="numeric"
+               aria-required="true"
+               data-val-postalcode="@CustomerInputViewModel.PostalCodeError" />
         <span asp-validation-for="Zipcode" class="text-danger"></span>
     </div>
 
     <div class="col-12 col-md-6">
         <label asp-for="Country" class="form-label">
             <i class="fas fa-globe form-label-icon me-2" aria-hidden="true"></i>Country
+            <span class="text-danger" aria-hidden="true">*</span>
         </label>
-        <select asp-for="Country" class="form-select">
+        <select asp-for="Country" class="form-select" aria-required="true">
             <option value="">Select a country</option>
 
             @foreach (var country in CustomerCountries.Codes)
             {
-                <option value="@country.Key" data-country-code="@country.Value">
+                <option value="@country.Key" data-country-code="@country.Value"
+                        data-postal-code-pattern="@CustomerCountries.PostalCodePattern(country.Value)">
                     @country.Key
                 </option>
             }
@@ -92,7 +110,9 @@
     </div>
 
     <div class="col-12 col-md-6">
-        <label asp-for="CountryCode" class="form-label"></label>
+        <label asp-for="CountryCode" class="form-label">
+            @Html.DisplayNameFor(model => model.CountryCode) <span class="fw-normal text-muted">(auto-filled)</span>
+        </label>
         <input asp-for="CountryCode"
                class="form-control"
                readonly />
