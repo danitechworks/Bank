@@ -13,4 +13,12 @@ public static class CustomerCountries
                 ["Norway"] = "NO",
                 ["Sweden"] = "SE"
             });
+
+    public static string PostalCodePattern(string countryCode) => countryCode switch
+    {
+        "DK" or "NO" => @"^[0-9]{4}$",
+        "FI" => @"^[0-9]{5}$",
+        "SE" => @"^[0-9]{3} ?[0-9]{2}$",
+        _ => throw new ArgumentOutOfRangeException(nameof(countryCode))
+    };
 }
