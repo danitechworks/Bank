@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Web.ViewModels.Customers
+﻿namespace Web.ViewModels.Customers
 {
     public class TopCustomerViewModel
     {
