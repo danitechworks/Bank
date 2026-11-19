@@ -37,5 +37,5 @@ namespace Services.Interfaces
             string? telephoneNumber,
             string? emailAddress,
             CancellationToken cancellationToken = default);
-        }
+    }
 }

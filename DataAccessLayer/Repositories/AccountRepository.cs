@@ -16,7 +16,7 @@ namespace DataAccessLayer.Repositories
         public AccountRepository(BankDbContext context)
         {
             _context = context;
-        }   
+        }
 
         public async Task<AccountDetailsDTO?> GetAccountByIdAsync(int id, int page = 1, bool oldestFirst = false)
         {
@@ -61,12 +61,12 @@ namespace DataAccessLayer.Repositories
                     Operation = t.Operation,
                     Amount = t.Amount,
                     Balance = t.Balance,
-                        
-                })                  
-                    
+
+                })
+
                 .ToListAsync();
-                account.HasMore = account.Transactions.Count > 20;
-                account.Transactions = account.Transactions.Take(20).ToList();
+            account.HasMore = account.Transactions.Count > 20;
+            account.Transactions = account.Transactions.Take(20).ToList();
 
             return account;
         }
@@ -167,7 +167,7 @@ namespace DataAccessLayer.Repositories
             if (withdrawal.Amount > account.Balance)
             {
                 return null;
-            }            
+            }
 
             account.Balance -= withdrawal.Amount;
 

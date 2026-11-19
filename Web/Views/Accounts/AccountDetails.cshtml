@@ -1,4 +1,46 @@
-﻿@model Web.ViewModels.Accounts.AccountDetailsViewModel
+@model Web.ViewModels.Accounts.AccountDetailsViewModel
+
+@{ ViewData["HasPageHeader"] = true; }
+
+<div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mt-4 mb-4">
+    <h1 class="mb-0">@ViewData["Title"]</h1>
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+            Perform Transactions
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+                <a class="dropdown-item"
+                   asp-controller="Accounts"
+                   asp-action="Deposit"
+                   asp-route-id="@Model.AccountId">
+                    Deposit
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item"
+                   asp-controller="Accounts"
+                   asp-action="Withdrawal"
+                   asp-route-id="@Model.AccountId">
+                    Withdrawal
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item"
+                   asp-controller="Accounts"
+                   asp-action="Transfer"
+                   asp-route-id="@Model.AccountId">
+                    Transfer
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+<partial name="_Alerts" />
 
 <h2><i class="fas fa-wallet me-2" aria-hidden="true"></i>Account: @Model.AccountId - @string.Join(", ", Model.CustomerNames)</h2>
 <p>Balance: @SekCurrency.Format(Model.Balance)</p>
@@ -57,44 +99,5 @@
 
     <p id="transaction-error" role="alert" class="text-danger"></p>
 
-@section Scripts {
-    <script src="~/js/account-transactions.js"
-            asp-append-version="true"></script>
-}
-@section PageActions {
-    <div class="dropdown">
-        <button class="btn btn-primary dropdown-toggle"
-                type="button"
-                data-bs-toggle="dropdown"
-                aria-expanded="false">
-            Perform Transactions
-        </button>
-
-        <ul class="dropdown-menu dropdown-menu-end">
-            <li>
-                <a class="dropdown-item"
-                   asp-controller="Accounts"
-                   asp-action="Deposit"
-                   asp-route-id="@Model.AccountId">
-                    Deposit
-                </a>
-            </li>
-            <li>
-                <a class="dropdown-item"
-                   asp-controller="Accounts"
-                   asp-action="Withdrawal"
-                   asp-route-id="@Model.AccountId">
-                    Withdrawal
-                </a>
-            </li>
-            <li>
-                <a class="dropdown-item"
-                   asp-controller="Accounts"
-                   asp-action="Transfer"
-                   asp-route-id="@Model.AccountId">
-                    Transfer
-                </a>
-            </li>
-        </ul>
-    </div>
-}
+<script src="~/js/account-transactions.js"
+        asp-append-version="true"></script>

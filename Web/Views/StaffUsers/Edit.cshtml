@@ -1,4 +1,4 @@
-﻿@model Web.ViewModels.StaffUsers.StaffUserEditViewModel
+@model Web.ViewModels.StaffUsers.StaffUserEditViewModel
 
 @{
     var hasSelectedUser = !string.IsNullOrWhiteSpace(Model.UserId);
@@ -111,8 +111,6 @@
         </form>
     </div>
 </div>
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-    <script src="~/js/account-lookup.js" asp-append-version="true"></script>
-    <script src="~/js/staff-user-confirmation.js" asp-append-version="true"></script>
-}
+<partial name="_ValidationScriptsPartial" />
+<script src="~/js/account-lookup.js" asp-append-version="true"></script>
+<script src="~/js/staff-user-confirmation.js" asp-append-version="true"></script>

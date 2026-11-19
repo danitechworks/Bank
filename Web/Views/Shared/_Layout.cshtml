@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -24,19 +24,15 @@
         <div id="layoutSidenav_content">
             <main>
                 <div class="container-fluid px-4">
-                    <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mt-4 @(IsSectionDefined("PageHeading") ? "mb-3" : "mb-4")">
-                        @if (IsSectionDefined("PageHeading"))
-                        {
-                            @await RenderSectionAsync("PageHeading")
-                        }
-                        else
-                        {
+                    @if (ViewData["HasPageHeader"] is not true)
+                    {
+                        <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mt-4 mb-4">
                             <h1 class="mb-0">@ViewData["Title"]</h1>
-                        }
-
-                        @await RenderSectionAsync("PageActions", required: false)
-                    </div>
-                    <partial name="_Alerts" />
+                        </div>
+                        <partial name="_Alerts" />
+                    }
+                    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+                    <script src="~/js/currency.js" asp-append-version="true"></script>
                     @RenderBody()
                 </div>
             </main>
@@ -44,12 +40,9 @@
         </div>
     </div>
     <partial name="_Confirmation" />
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/lib/sb-admin/js/scripts.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-    <script src="~/js/currency.js" asp-append-version="true"></script>
     <script src="~/js/confirmation.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

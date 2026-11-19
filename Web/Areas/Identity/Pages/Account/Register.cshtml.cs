@@ -106,7 +106,7 @@ public class RegisterModel : PageModel
 
 
     public async Task OnGetAsync(string? returnUrl = null)
-    {        
+    {
         ReturnUrl = returnUrl;
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
     }
