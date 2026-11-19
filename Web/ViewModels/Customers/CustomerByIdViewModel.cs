@@ -1,8 +1,6 @@
-using Microsoft.AspNetCore.Mvc;
-
 namespace Web.ViewModels.Customers
 {
-    public class CustomerByIdViewModel 
+    public class CustomerByIdViewModel
     {
         public int CustomerId { get; set; }
         public string Gender { get; set; } = "";

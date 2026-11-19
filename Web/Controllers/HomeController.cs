@@ -4,7 +4,6 @@ using Web.Models;
 using AutoMapper;
 using Services.Interfaces;
 using Web.ViewModels.Home;
-using Microsoft.AspNetCore.Authorization;
 
 namespace Web.Controllers
 {

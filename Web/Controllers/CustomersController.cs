@@ -51,7 +51,7 @@ public class CustomersController : Controller
     [Authorize(Roles = "Admin, Cashier")]
     public async Task<IActionResult> CustomerDetails(int id)
     {
-        if (!ModelState.IsValid ||id <= 0)
+        if (!ModelState.IsValid || id <= 0)
         {
             ModelState.AddModelError(
                 "id",
@@ -83,7 +83,7 @@ public class CustomersController : Controller
     }
 
     [Authorize(Roles = "Admin,Cashier")]
-    public async Task<IActionResult> CustomerSearch(string? name = null, string? city = null,int page = 1)
+    public async Task<IActionResult> CustomerSearch(string? name = null, string? city = null, int page = 1)
     {
         const int pageSize = 50;
         const int maxPage = int.MaxValue / pageSize + 1;
@@ -186,7 +186,7 @@ public class CustomersController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin,Cashier")]
-    public async Task<IActionResult> Edit([FromRoute] int id,CustomerInputViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Edit([FromRoute] int id, CustomerInputViewModel model, CancellationToken cancellationToken)
     {
         if (id <= 0)
         {

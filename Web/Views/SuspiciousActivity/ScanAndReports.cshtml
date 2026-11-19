@@ -1,12 +1,15 @@
-﻿@model IReadOnlyDictionary<string, string>
+@model IReadOnlyDictionary<string, string>
 
 @{
     ViewData["Title"] = "Suspicious Activity";
 }
 
-@section PageHeading {
+@{ ViewData["HasPageHeader"] = true; }
+
+<div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mt-4 mb-3">
     <h1 class="mb-0"><i class="fas fa-shield-halved me-2" aria-hidden="true"></i>@ViewData["Title"]</h1>
-}
+</div>
+<partial name="_Alerts" />
 
 @if (TempData["ScanSuccess"] is string scanSuccess)
 {
@@ -18,6 +21,12 @@
         <i class="fas fa-magnifying-glass me-2" aria-hidden="true"></i>Transaction scan
     </h2>
     <div class="card-body">
+        <p class="mb-2">The scan flags transactions that meet either of these rules.</p>
+        <ul class="mb-2">
+            <li><strong>Single transaction.</strong> The amount is over <strong>15,000 SEK</strong> in either direction.</li>
+            <li><strong>Combined activity.</strong> The total volume across a customer's linked accounts is over <strong>23,000 SEK</strong> for today and the previous two calendar days combined.</li>
+        </ul>
+        <p>Deposits and withdrawals both count at their full amount. Each rule only triggers when its threshold is exceeded.</p>
         <form asp-action="Run" method="post">
             <button type="submit" class="btn btn-primary">
                 <i class="fas fa-play me-2" aria-hidden="true"></i>Run Scan

@@ -79,7 +79,7 @@ namespace DataAccessLayer.Repositories
 
                 query = query.Where(c => c.City.Contains(city));
             }
-                        
+
 
             return await query
                .OrderBy(c => c.CustomerId)

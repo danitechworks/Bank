@@ -13,7 +13,7 @@ namespace Web.Mapping
         {
             CreateMap<CountryStatsDTO, CountryStatsViewModel>();
             CreateMap<TopCustomerDTO, TopCustomerViewModel>();
-            CreateMap<CustomerDetailsDTO, CustomerByIdViewModel>(); 
+            CreateMap<CustomerDetailsDTO, CustomerByIdViewModel>();
             CreateMap<CustomerAccountDTO, CustomerAccountViewModel>();
             CreateMap<CustomerSearchResultDTO, CustomerSearchResultViewModel>();
             CreateMap<AccountDetailsDTO, AccountDetailsViewModel>();

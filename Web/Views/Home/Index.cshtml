@@ -1,4 +1,4 @@
-﻿@model Web.ViewModels.Home.HomeIndexViewModel
+@model Web.ViewModels.Home.HomeIndexViewModel
 
 @{
 }
@@ -52,18 +52,15 @@
     </div>
 </div>
 
+<script id="customer-chart-data" type="application/json">
+    @Json.Serialize(new {
+        labels = Model.Countries.Select(c => c.Country),
+        customers = Model.Countries.Select(c => c.CustomerCount),
+        accounts = Model.Countries.Select(c => c.AccountCount),
+        balances = Model.Countries.Select(c => c.TotalBalance)
+    })
+</script>
 
-@section Scripts {
-    <script id="customer-chart-data" type="application/json">
-        @Json.Serialize(new {
-            labels = Model.Countries.Select(c => c.Country),
-            customers = Model.Countries.Select(c => c.CustomerCount),
-            accounts = Model.Countries.Select(c => c.AccountCount),
-            balances = Model.Countries.Select(c => c.TotalBalance)
-        })
-    </script>
-
-    <script src="~/lib/chart.js/Chart.min.js"></script>
-    <script src="~/js/customer-chart.js"
-            asp-append-version="true"></script>
-}
+<script src="~/lib/chart.js/Chart.min.js"></script>
+<script src="~/js/customer-chart.js"
+        asp-append-version="true"></script>

@@ -1,9 +1,6 @@
 ﻿using DataAccessLayer.Context;
 using DataAccessLayer.DTOs;
 using DataAccessLayer.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Repositories

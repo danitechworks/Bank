@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Services.Reporting;
-using static Microsoft.CodeAnalysis.CSharp.SyntaxTokenParser;
 using System.Text.Json;
 
 namespace Web.Controllers;

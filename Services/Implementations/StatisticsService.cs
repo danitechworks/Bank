@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using DataAccessLayer.DTOs;
+﻿using DataAccessLayer.DTOs;
 using Services.Interfaces;
-using Microsoft.EntityFrameworkCore;
 using DataAccessLayer.Interfaces;
 
 namespace Services.Implementations

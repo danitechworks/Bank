@@ -1,4 +1,4 @@
-﻿@model Web.ViewModels.Customers.CustomerInputViewModel
+@model Web.ViewModels.Customers.CustomerInputViewModel
 
 <h2 class="mb-3">
     <i class="fas fa-user-plus me-2" aria-hidden="true"></i>Create Customer
@@ -31,8 +31,6 @@
     </div>
 </div>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-    <script src="~/js/customer-country.js" asp-append-version="true"></script>
-    <script src="~/js/customer-confirmation.js" asp-append-version="true"></script>
-}
+<partial name="_ValidationScriptsPartial" />
+<script src="~/js/customer-country.js" asp-append-version="true"></script>
+<script src="~/js/customer-confirmation.js" asp-append-version="true"></script>

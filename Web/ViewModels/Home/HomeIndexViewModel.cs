@@ -7,6 +7,6 @@
 
         public int TotalAccounts => Countries.Sum(c => c.AccountCount);
 
-        public decimal TotalBalance => Countries.Sum(c => c.TotalBalance);  
+        public decimal TotalBalance => Countries.Sum(c => c.TotalBalance);
     }
 }
